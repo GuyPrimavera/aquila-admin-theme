@@ -1,0 +1,18 @@
+/* Tooltips stay readable without extending the mobile editor's document width. */
+@media (max-width: 782px) {
+    body.aquila-admin #seopress_cpt .sp-tooltip {
+        position: static;
+    }
+    body.aquila-admin #seopress_cpt .sp-tooltip .sp-tooltiptext {
+        left: 12px;
+        right: 12px;
+        top: auto;
+        width: auto;
+        max-width: 350px;
+        box-sizing: border-box;
+        margin-top: 25px;
+        background: var(--aq-surface);
+        color: var(--aq-text);
+        border-color: var(--aq-border);
+    }
+}

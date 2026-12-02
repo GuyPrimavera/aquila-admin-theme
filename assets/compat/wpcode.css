@@ -1,0 +1,16 @@
+/* WPCode panels need to fit the shared toolbar flyout. */
+@media (max-width: 1100px) {
+    #wpadminbar #wp-admin-bar-aquila-more .wpcode-admin-bar-submenu-upsell {
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+}
+@media (max-width: 782px) {
+    #wpadminbar #wp-admin-bar-aquila-more .wpcode-admin-bar-submenu-upsell {
+        box-sizing: border-box;
+        min-width: 0;
+        max-width: 100%;
+        padding: 14px;
+    }
+}

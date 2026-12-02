@@ -1,0 +1,607 @@
+.aq-settings {
+    max-width: 1100px;
+}
+.aq-settings-heading {
+    padding: 14px 0 22px;
+}
+.aq-settings-heading h1 {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.8px;
+    margin: 8px 0 12px;
+    line-height: 1.2;
+}
+.aq-settings-heading p {
+    color: var(--aq-muted);
+    font-size: 14px;
+}
+.aq-eyebrow {
+    font-size: 11px;
+    font-weight: 650;
+    letter-spacing: 1.5px;
+    color: var(--aq-link);
+}
+.aq-settings .nav-tab-wrapper {
+    border: 0;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+.aq-settings .nav-tab {
+    border: 1px solid var(--aq-border);
+    border-radius: 8px;
+    background: var(--aq-surface);
+    padding: 9px 18px;
+    margin: 0;
+    color: var(--aq-muted);
+    font-size: 12px;
+}
+.aq-settings .nav-tab-active {
+    background: var(--aq-primary);
+    color: var(--aq-active-text);
+    border-color: var(--aq-primary);
+}
+.aq-settings-form {
+    border: 1px solid var(--aq-border);
+    border-radius: var(--aq-radius);
+    padding: 16px var(--aq-panel-inset, 24px);
+    background: var(--aq-surface);
+}
+.aq-settings-form .form-table th {
+    width: 28%;
+    padding: 20px 10px 20px 0;
+    font-weight: 500;
+    color: var(--aq-text);
+}
+.aq-settings-form .form-table col.aq-field-label {
+    width: 28%;
+}
+.aq-settings-form .form-table tr + tr {
+    border-top: 1px solid var(--aq-border);
+}
+.aq-settings-form input.regular-text {
+    max-width: 100%;
+}
+.aq-settings-form input[type='checkbox'] {
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+}
+.aq-settings-form .wp-picker-container {
+    display: inline-block;
+}
+.aq-settings-form .submit {
+    margin-bottom: 0;
+}
+.aq-logo-preview {
+    display: block;
+    grid-column: 1 / -1;
+    width: min(230px, 100%);
+    height: 90px;
+    max-width: 230px;
+    max-height: 90px;
+    object-fit: contain;
+    padding: 16px;
+    background: var(--aq-menu);
+    border-radius: 8px;
+    margin: 0;
+    box-sizing: border-box;
+}
+.aq-logo-preview[hidden] {
+    display: none;
+}
+.aq-logo-field .button {
+    margin-top: 0;
+}
+.aq-settings-form .wp-picker-holder {
+    position: absolute;
+    z-index: 5;
+}
+@media (max-width: 782px) {
+    .aq-settings-form {
+        padding: 8px 18px;
+    }
+    .aq-settings-form .form-table th {
+        width: auto;
+        padding-top: 18px;
+    }
+    .aq-settings-heading h1 {
+        font-size: 26px;
+    }
+    .aq-settings .nav-tab {
+        padding: 8px 12px;
+    }
+}
+/* Previews occupy a separate grid row only when an image is present. */
+.aq-logo-field {
+    position: relative;
+    padding-bottom: 0;
+}
+
+/* Keep Aquila's own controls independent of core colour schemes and theme links. */
+#wpbody-content .aq-settings .nav-tab {
+    color: var(--aq-text);
+    text-decoration: none;
+    line-height: 1.5;
+}
+#wpbody-content .aq-settings .nav-tab:is(:hover, :focus-visible) {
+    background: var(--aq-background);
+    color: var(--aq-link);
+    border-color: var(--aq-primary);
+}
+#wpbody-content .aq-settings .nav-tab-active:is(a, :hover, :focus, :active) {
+    background: var(--aq-primary);
+    color: var(--aq-active-text);
+    border-color: var(--aq-primary);
+}
+#wpbody-content .aq-settings .aq-form-navigation a {
+    color: var(--aq-link);
+    text-decoration: none;
+    line-height: 1.5;
+}
+#wpbody-content .aq-settings .aq-form-navigation a:is(:hover, :focus-visible) {
+    background: color-mix(in srgb, var(--aq-primary) 8%, var(--aq-surface));
+    border-color: var(--aq-primary);
+}
+#wpbody-content .aq-settings .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    box-sizing: border-box;
+    min-height: var(--aq-control-height, 36px);
+    margin-block: 0;
+    padding: 6px 12px;
+    line-height: 1.5;
+    color: var(--aq-text);
+    background: var(--aq-surface);
+    border: 1px solid var(--aq-border);
+    text-decoration: none;
+    vertical-align: middle;
+}
+#wpbody-content .aq-settings .button:is(:hover, :focus-visible) {
+    color: var(--aq-link);
+    border-color: var(--aq-primary);
+    background: var(--aq-background);
+}
+#wpbody-content .aq-settings .button-primary:is(input, button, a, :hover, :focus, :active) {
+    color: var(--aq-active-text);
+    background: var(--aq-primary);
+    border-color: var(--aq-primary);
+}
+#wpbody-content
+    .aq-settings
+    :is(select, input.regular-text, input[type='number'], input[type='url']) {
+    box-sizing: border-box;
+    min-height: var(--aq-control-height, 36px);
+    margin: 0;
+    color: var(--aq-text);
+    background-color: var(--aq-surface);
+    border-color: var(--aq-border);
+    vertical-align: middle;
+}
+#wpbody-content .aq-settings select {
+    color-scheme: inherit;
+    appearance: auto;
+    background-image: none;
+    padding-inline-end: 12px;
+}
+#wpbody-content .aq-settings select option {
+    color: var(--aq-text);
+    background: var(--aq-surface);
+}
+#wpbody-content .aq-settings .form-table :is(th, td) {
+    vertical-align: middle;
+}
+#wpbody-content .aq-settings .form-table th label {
+    display: inline-flex;
+    align-items: center;
+    min-height: 22px;
+    line-height: 1.5;
+}
+#wpbody-content .aq-settings .form-table td > input[type='checkbox'] {
+    margin: 0;
+}
+#wpbody-content .aq-settings .aq-section-heading td {
+    padding-inline: 0;
+}
+#wpbody-content .aq-settings .aq-logo-field {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+#wpbody-content .aq-settings .aq-logo-field input {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    line-height: 1.5;
+}
+#wpbody-content .aq-settings .aq-logo-field .button {
+    flex: 0 0 auto;
+    margin: 0;
+}
+#wpbody-content .aq-settings .aq-appearance-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+#wpbody-content
+    .aq-settings
+    .aq-appearance-tools
+    > :is(p, .aq-colour-preview, #aq-contrast-results) {
+    flex: 0 0 100%;
+    box-sizing: border-box;
+    margin-block: 4px 0;
+    min-width: 0;
+}
+#wpbody-content .aq-settings .aq-appearance-tools > label {
+    line-height: 1.5;
+}
+#wpbody-content .aq-settings .wp-color-result.button {
+    display: inline-flex;
+    align-items: stretch;
+    padding: 0;
+    padding-inline-start: 30px;
+    vertical-align: top;
+}
+#wpbody-content .aq-settings .wp-color-result-text {
+    color: var(--aq-text);
+    background: var(--aq-surface);
+    border-color: var(--aq-border);
+    line-height: calc(var(--aq-control-height, 36px) - 2px);
+}
+@media (max-width: 782px) {
+    #wpbody-content .aq-settings .button,
+    #wpbody-content .aq-settings :is(select, input.regular-text) {
+        min-height: 44px;
+    }
+    #wpbody-content .aq-settings .form-table th {
+        padding-bottom: 6px;
+    }
+    #wpbody-content .aq-settings .form-table td {
+        padding-top: 4px;
+    }
+    #wpbody-content .aq-settings .aq-logo-field {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+    #wpbody-content .aq-settings .aq-logo-field input {
+        grid-column: 1 / -1;
+    }
+    #wpbody-content .aq-settings .aq-logo-field .aq-upload {
+        justify-self: start;
+    }
+}
+/* Keep labels centred on their fields, including branding rows with previews. */
+#wpbody-content .aq-settings .form-table :is(th, td) {
+    padding-block: var(--aq-settings-row-padding, 16px);
+}
+#wpbody-content .aq-settings .form-table tr:has(.aq-logo-field) th {
+    vertical-align: top;
+}
+#wpbody-content .aq-settings .form-table tr:has(.aq-logo-field) th label {
+    min-height: var(--aq-control-height, 36px);
+}
+#wpbody-content .aq-settings .aq-logo-field {
+    padding-bottom: 0;
+}
+#wpbody-content .aq-settings .aq-section-heading td {
+    padding-block: 12px 4px;
+}
+@media (max-width: 782px) {
+    #wpbody-content .aq-settings .form-table th {
+        padding-bottom: 6px;
+    }
+    #wpbody-content .aq-settings .form-table td {
+        padding-top: 4px;
+    }
+    #wpbody-content .aq-settings .form-table tr:has(.aq-logo-field) th label {
+        min-height: 22px;
+    }
+}
+
+/* Anchor open pickers to the full field width in either direction, above sticky actions. */
+#wpbody-content .aq-settings .wp-picker-container {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 6px;
+    width: 100%;
+    max-width: 100%;
+}
+#wpbody-content .aq-settings .wp-picker-holder {
+    top: 100%;
+    inset-inline-start: 0;
+    inset-inline-end: auto;
+    z-index: 40;
+}
+#wpbody-content .aq-settings .wp-picker-input-wrap .wp-color-picker {
+    box-sizing: border-box;
+    height: var(--aq-control-height, 36px);
+    min-height: var(--aq-control-height, 36px);
+}
+@media (max-width: 782px) {
+    #wpbody-content .aq-settings .wp-picker-input-wrap .wp-color-picker {
+        height: 44px;
+        min-height: 44px;
+    }
+}
+/* Network policy controls remain readable without JavaScript or on narrow screens. */
+.aq-network-section {
+    border-block-start: 1px solid var(--aq-border);
+    margin-block: 16px;
+    padding-block-start: 12px;
+}
+.aq-network-section > summary {
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+.aq-network-rule {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin-block-end: 10px;
+}
+.aq-network-rule > label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+.aq-network-rule input[type='checkbox'] {
+    margin: 0;
+}
+.aq-json-review {
+    max-height: 360px;
+    overflow: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    padding: 12px;
+    border: 1px solid var(--aq-border);
+}
+.aq-settings fieldset[disabled] {
+    opacity: 0.75;
+}
+
+/* Search is outside the save form: no hidden/disabled fields or accidental submissions. */
+.aq-settings-search {
+    margin-block: 16px;
+}
+.aq-settings-search > label {
+    display: block;
+    font-weight: 600;
+    margin-block-end: 6px;
+}
+.aq-settings-search input {
+    width: min(100%, 36rem);
+}
+#aq-settings-results {
+    max-height: 20rem;
+    overflow: auto;
+    padding: 12px;
+    background: var(--aq-surface);
+    border: 1px solid var(--aq-border);
+    border-radius: 8px;
+}
+#aq-settings-results a {
+    display: block;
+    padding: 6px;
+}
+.aq-setting-source {
+    font-size: 12px;
+}
+.aq-settings :is(input, select, textarea)[id] {
+    scroll-margin-block: calc(var(--aq-toolbar-height, 64px) + 24px);
+}
+.aq-settings [hidden] {
+    display: none !important;
+}
+/* Source/help copy belongs below the control, without moving its label off centre. */
+#wpbody-content .aq-settings .form-table tr:has(.aq-setting-source) > :is(th, td) {
+    vertical-align: top;
+}
+#wpbody-content .aq-settings .form-table tr:has(.aq-setting-source) th label {
+    min-height: var(--aq-control-height, 36px);
+}
+#wpbody-content .aq-settings .form-table tr:has(.aq-setting-source) td > input[type='checkbox'],
+#wpbody-content
+    .aq-settings
+    .form-table
+    tr:has(.aq-setting-source)
+    td
+    > fieldset
+    > input[type='checkbox'] {
+    margin-block: calc((var(--aq-control-height, 36px) - 20px) / 2);
+}
+@media (max-width: 782px) {
+    #wpbody-content .aq-settings .form-table tr:has(.aq-setting-source) th label {
+        min-height: 22px;
+    }
+}
+.aq-display-summary {
+    margin-block: 16px;
+}
+.aq-display-summary caption {
+    text-align: start;
+    font-weight: 600;
+    margin-block-end: 8px;
+}
+.aq-display-summary :is(th, td) {
+    overflow-wrap: anywhere;
+}
+
+/* Presets show a miniature sidebar, toolbar, content card and primary action. */
+#wpbody-content .aq-settings .aq-preset-grid:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    flex: 0 0 100%;
+    gap: 12px;
+    min-width: 0;
+}
+#wpbody-content .aq-settings .aq-preset-card {
+    display: block;
+    padding: 6px;
+    min-width: 0;
+    border: 2px solid #c3c4c7;
+    border-radius: 10px;
+    background: #fff;
+    color: #1d2327;
+    cursor: pointer;
+    text-align: start;
+    font: inherit;
+    box-shadow: none;
+}
+#wpbody-content .aq-settings .aq-preset-card:hover {
+    border-color: #50575e;
+}
+#wpbody-content .aq-settings .aq-preset-card[aria-pressed='true'] {
+    border-color: #2271b1;
+    box-shadow: 0 0 0 1px #2271b1;
+}
+#wpbody-content .aq-settings .aq-preset-card:focus-visible {
+    outline: 3px solid #2271b1;
+    outline-offset: 3px;
+}
+.aq-preset-name {
+    display: block;
+    padding: 7px 3px 2px;
+    font-weight: 600;
+}
+.aq-preset-mini {
+    display: flex;
+    height: 86px;
+    overflow: hidden;
+    border: 1px solid rgb(0 0 0 / 12%);
+    border-radius: 5px;
+    background: var(--aq-background);
+}
+.aq-preset-mini-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 25%;
+    padding: 12px 5px;
+    background: var(--aq-menu);
+}
+.aq-preset-mini-sidebar i {
+    height: 4px;
+    background: var(--aq-menu-text);
+    opacity: 0.8;
+}
+.aq-preset-mini-sidebar i:first-child {
+    background: var(--aq-primary);
+    opacity: 1;
+}
+.aq-preset-mini-page {
+    flex: 1;
+    min-width: 0;
+}
+.aq-preset-mini-toolbar {
+    display: block;
+    height: 13px;
+    background: var(--aq-toolbar);
+    border-bottom: 1px solid var(--aq-border);
+}
+.aq-preset-mini-content {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 9px;
+    padding: 8px;
+    border: 1px solid var(--aq-border);
+    border-radius: 4px;
+    background: var(--aq-surface);
+}
+.aq-preset-mini-content i {
+    height: 3px;
+    width: 75%;
+    background: var(--aq-text);
+}
+.aq-preset-mini-content i + i {
+    width: 90%;
+    background: var(--aq-muted);
+}
+.aq-preset-mini-content b {
+    width: 40%;
+    height: 8px;
+    background: var(--aq-primary);
+    border-radius: 2px;
+}
+#wpbody-content .aq-settings .aq-appearance-tools > h2 {
+    flex: 0 0 100%;
+    margin: 0;
+}
+#wpbody-content .aq-settings .aq-colour-preview {
+    display: grid;
+    grid-template-columns: minmax(85px, 1fr) 3fr;
+    overflow: hidden;
+    border: 1px solid var(--aq-border);
+    border-radius: 8px;
+    background: var(--aq-surface);
+    color: var(--aq-text);
+}
+#wpbody-content .aq-settings .aq-colour-preview h3 {
+    color: var(--aq-text);
+}
+#wpbody-content .aq-settings .aq-colour-preview p {
+    color: var(--aq-muted);
+}
+#wpbody-content .aq-settings .aq-colour-preview a {
+    color: var(--aq-link);
+}
+.aq-colour-preview > div {
+    padding: 20px;
+    min-width: 0;
+}
+.aq-preview-nav {
+    padding: 20px 12px;
+    background: var(--aq-menu);
+    color: var(--aq-menu-text);
+    overflow-wrap: anywhere;
+}
+.aq-preview-button {
+    display: inline-block;
+    padding: 8px 12px;
+    border-radius: 6px;
+    background: var(--aq-primary);
+    color: var(--aq-active-text);
+}
+
+.aq-settings .aq-page-colour-controls {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+.aq-settings .aq-page-colour-controls:disabled {
+    opacity: 1;
+}
+/* Core clears disabled button backgrounds; keep the saved swatch visible. */
+#wpbody-content .aq-settings .aq-page-colour-controls:disabled .wp-color-result {
+    background: var(--aq-saved-colour) !important;
+    opacity: 1;
+    cursor: default;
+}
+.aq-settings .aq-page-colour-controls:disabled input {
+    cursor: default;
+}
+
+/* Translated button labels can span multiple lines on narrow screens. */
+.aq-settings button.button {
+    max-width: 100%;
+    height: auto;
+    white-space: normal;
+    text-align: center;
+}
+
+/* Native upload controls must fit translated import forms on narrow screens. */
+.aq-settings input[type='file'] {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+}

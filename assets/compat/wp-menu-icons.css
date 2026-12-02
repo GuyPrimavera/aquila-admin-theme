@@ -1,0 +1,37 @@
+/* Keep the plugin's notice buttons inside the current viewport. */
+.aquila-admin .notice .notice-content {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.aquila-admin .notice .notice-content > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.aquila-admin #menu-to-edit > li .menu-item-bar .menu-item-wpmi_open {
+    width: 42px;
+}
+.aquila-admin #menu-to-edit > li .menu-item-bar .item-title {
+    margin-inline-start: 38px;
+}
+.aquila-admin .wpmi__icon-map .attachment-preview {
+    background: var(--aq-surface);
+}
+.aquila-admin .wpmi__icon-map .thumbnail > i {
+    color: var(--aq-text);
+}
+
+/* Larger controls need a matching gap above the native scrollable icon grid. */
+.aquila-admin .wpmi__modal .attachments.wpmi__modal__sidebar--right {
+    position: absolute;
+    top: var(--aq-icon-filter-height, 116px);
+    right: 300px;
+    bottom: 0;
+    height: auto;
+    overflow: auto;
+}
+@media (max-width: 640px) {
+    .aquila-admin .wpmi__modal .attachments.wpmi__modal__sidebar--right {
+        right: 0;
+    }
+}

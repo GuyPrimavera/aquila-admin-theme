@@ -1,0 +1,688 @@
+/* Workspace enhancements are scoped to the admin shell, never the editor content canvas. */
+body.aquila-admin {
+    font-size: var(--aq-font-size, 13px);
+    color-scheme: inherit;
+}
+.aquila-admin
+    :is(.form-table, .wp-list-table, .tablenav, .subsubsub, .notice, .description, .form-table p) {
+    font-size: inherit;
+}
+.aquila-admin :is(input.regular-text, input.small-text, textarea, select) {
+    font-size: inherit;
+}
+.aquila-admin .wp-list-table :is(td, th) {
+    line-height: 1.6;
+}
+.aquila-admin.aq-density-compact .wp-list-table :is(td, th) {
+    padding-block: 7px;
+}
+.aquila-admin.aq-density-compact .form-table :is(td, th) {
+    padding-block: 12px;
+}
+.aquila-admin .wp-list-table tr.aq-row-selected {
+    background: color-mix(in srgb, var(--aq-primary) 12%, var(--aq-surface));
+}
+.aquila-admin .wp-list-table tr:focus-within {
+    outline: 2px solid var(--aq-primary);
+    outline-offset: -2px;
+}
+.aquila-admin .aq-selection-status {
+    margin: 8px 0;
+    padding: 8px 12px;
+    border-inline-start: 3px solid var(--aq-primary);
+    background: var(--aq-surface);
+}
+.aquila-admin .tablenav .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+.aquila-admin .tablenav .actions :is(select, .button) {
+    margin-inline: 0;
+}
+.aquila-admin .subsubsub {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+@media (min-width: 783px) {
+    .aquila-admin.aq-sticky-tables .wp-list-table > thead > tr > th,
+    .aquila-admin.aq-sticky-tables .wp-list-table > thead > tr > td {
+        position: sticky;
+        top: var(--wp-admin--admin-bar--height, 64px);
+        z-index: 11;
+        background: var(--aq-surface);
+        box-shadow: 0 1px 0 var(--aq-border);
+    }
+}
+.aq-choice-list {
+    max-width: 720px;
+    margin-block: 12px 24px;
+}
+.aq-choice-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 12px;
+    margin: 0;
+    border-bottom: 1px solid var(--aq-border);
+}
+.aq-choice-list label {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    overflow-wrap: anywhere;
+}
+.aq-sort-list li {
+    background: var(--aq-background);
+}
+.aq-sort-buttons {
+    display: inline-flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+.aq-sort-buttons .button {
+    min-width: 36px;
+}
+.aq-settings-form > :is(h2, h3) {
+    margin-block: 28px 12px;
+}
+.aq-settings-form > h2:first-child {
+    margin-top: 12px;
+}
+.aq-section-heading h2 {
+    margin: 8px 0;
+    scroll-margin-top: 90px;
+}
+.aq-section-heading td {
+    padding: 10px 0 0;
+}
+.aq-settings-form .form-table td {
+    overflow-wrap: anywhere;
+}
+.aq-settings-form .submit {
+    position: sticky;
+    bottom: 8px;
+    z-index: 15;
+    width: auto;
+    max-width: 100%;
+    padding: 12px 0;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    border-top: 1px solid var(--aq-border);
+    border-radius: 10px;
+    background: var(--aq-surface);
+    box-shadow: var(--aq-shadow);
+}
+.aq-save-status {
+    color: var(--aq-muted);
+    font-size: 13px;
+}
+.aq-form-dirty .aq-save-status {
+    color: var(--aq-warning);
+}
+.aq-form-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-block: 10px;
+    margin-block: 8px;
+}
+.aq-form-navigation a {
+    background: var(--aq-surface);
+    color: var(--aq-link);
+    padding: 7px 10px;
+    border: 1px solid var(--aq-border);
+    border-radius: 8px;
+}
+.aq-settings-form h2 {
+    scroll-margin-top: 90px;
+}
+.aq-reset-form {
+    margin-block: 20px;
+}
+.aq-backup-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--aq-border);
+}
+.aq-settings-form + .aq-settings-form {
+    margin-top: 20px;
+}
+.aq-appearance-tools {
+    padding: 16px;
+    border: 1px solid var(--aq-border);
+    border-radius: 10px;
+    margin-bottom: 16px;
+}
+.aq-colour-preview {
+    display: grid;
+    grid-template-columns: minmax(80px, 1fr) 3fr;
+    margin-top: 14px;
+    border: 1px solid var(--aq-border);
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--aq-surface);
+    color: var(--aq-text);
+}
+.aq-colour-preview > div {
+    padding: 20px;
+}
+.aq-colour-preview p {
+    color: var(--aq-muted);
+}
+.aq-colour-preview a {
+    color: var(--aq-link);
+}
+.aq-preview-nav {
+    padding: 20px 12px;
+    background: var(--aq-menu);
+    color: var(--aq-menu-text);
+}
+.aq-preview-button {
+    display: inline-block;
+    padding: 8px 12px;
+    margin-top: 10px;
+    border-radius: 6px;
+    background: var(--aq-primary);
+    color: var(--aq-active-text);
+}
+.aq-contrast-list {
+    display: grid;
+    gap: 6px;
+    padding: 0;
+}
+.aq-contrast-list li {
+    padding: 6px 10px;
+    border-inline-start: 3px solid var(--aq-success);
+}
+.aq-contrast-list li.aq-low-contrast {
+    border-color: var(--aq-warning);
+}
+.aq-notices-panel {
+    margin: 18px 0;
+    background: var(--aq-surface);
+    border: 1px solid var(--aq-border);
+    border-radius: var(--aq-radius);
+}
+.aq-notices-panel > summary {
+    padding: 14px;
+    color: var(--aq-text);
+    cursor: pointer;
+    font-weight: 600;
+}
+.aq-notices-content {
+    padding: 0 14px 14px;
+}
+.aq-notices-content > * {
+    box-sizing: border-box;
+    max-width: 100%;
+}
+.aquila-admin .aq-personal-dashboard > :is(.aq-welcome, .aq-stats) {
+    grid-column: 1 / -1;
+}
+.aquila-admin .aq-personal-dashboard > .aq-stats {
+    margin-bottom: 0;
+}
+.aq-analytics {
+    padding: 20px;
+}
+.aq-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+.aq-metrics dd {
+    font-size: 24px;
+    font-weight: 600;
+    margin: 5px 0;
+}
+.aquila-admin
+    :is(
+        .update-message,
+        .update-messages,
+        .upgrader,
+        #update-plugins-table,
+        .upload-errors,
+        .media-uploader-status
+    ) {
+    overflow-wrap: anywhere;
+}
+.aquila-admin .media-uploader-status .upload-errors {
+    padding: 12px;
+    border-inline-start: 3px solid var(--aq-error);
+    background: var(--aq-surface);
+    color: var(--aq-text);
+}
+.aquila-admin .media-modal :is(input, button, textarea, select):focus-visible {
+    outline: 2px solid var(--aq-primary);
+    outline-offset: 2px;
+}
+.aquila-admin .media-sidebar .attachment-details :is(input, textarea) {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+.aquila-admin
+    :is(.interface-interface-skeleton, .components-modal__frame)
+    :is(button, a, input, select):focus-visible {
+    outline-color: var(--aq-primary);
+}
+@media (max-width: 782px) {
+    .aq-choice-list li {
+        padding-inline: 6px;
+    }
+    .aq-sort-buttons .button {
+        min-height: 40px;
+        min-width: 40px;
+    }
+    .aq-colour-preview {
+        grid-template-columns: 1fr;
+    }
+    .aq-preview-nav {
+        padding: 10px 16px;
+    }
+    .aq-appearance-tools {
+        padding: 10px;
+    }
+    .aquila-admin .tablenav {
+        height: auto;
+        min-height: 40px;
+        display: flow-root;
+    }
+    .aquila-admin .tablenav .actions {
+        max-width: 100%;
+    }
+    .aquila-admin .tablenav .actions select {
+        max-width: 100%;
+    }
+}
+/* Keep focused fields clear when floating actions would consume a small viewport. */
+@media (max-width: 782px), (max-height: 480px) {
+    .aq-settings-form .submit {
+        position: static;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .aq-sort-list *,
+    .aq-form-navigation * {
+        scroll-behavior: auto;
+        transition: none;
+    }
+}
+@media (forced-colors: active) {
+    .aq-preview-button,
+    .aq-row-selected {
+        border: 1px solid Highlight;
+    }
+    .aq-notices-panel,
+    .aq-colour-preview {
+        border-color: CanvasText;
+    }
+}
+/* The recovery settings remain readable when the full theme is disabled. */
+body:not(.aquila-admin) .aq-settings {
+    background: var(--aq-background);
+    color: var(--aq-text);
+    padding: 20px;
+    border-radius: var(--aq-radius);
+}
+body:not(.aquila-admin) .aq-settings :is(h1, h2, h3, legend) {
+    color: var(--aq-text);
+}
+body:not(.aquila-admin) .aq-settings a {
+    color: var(--aq-link);
+}
+
+.aquila-admin #wpcontent .button-primary {
+    color: var(--aq-active-text);
+    background: var(--aq-accent-fill);
+    border-color: var(--aq-primary);
+}
+.aq-settings-form .submit .aq-save-status {
+    margin: 0;
+}
+
+.aquila-admin #adminmenu :is(.wp-menu-name, .wp-submenu a, .collapse-button-label) {
+    font-size: var(--aq-font-size, 13px);
+}
+.aquila-admin #adminmenu .wp-menu-name {
+    overflow-wrap: anywhere;
+}
+.aquila-admin .aq-settings-heading p,
+.aq-settings-form label {
+    font-size: var(--aq-font-size, 13px);
+}
+/* Readable native fields also when core or a theme adds stronger control colours. */
+body.aquila-admin
+    #wpbody
+    :is(
+        select,
+        input[type='text'],
+        input[type='url'],
+        input[type='email'],
+        input[type='number'],
+        input[type='search'],
+        input[type='password'],
+        textarea
+    ) {
+    color: var(--aq-text);
+    background-color: var(--aq-surface);
+    border-color: var(--aq-border);
+}
+body.aquila-admin #wpbody select {
+    color-scheme: inherit;
+}
+body.aquila-admin #wpbody :is(.description, .howto) {
+    color: var(--aq-muted);
+}
+body.aquila-admin #wpbody .notice {
+    color: var(--aq-text);
+}
+/* Density changes whitespace, rather than reducing the user's chosen text size. */
+
+body.aquila-admin.aq-density-compact #wpcontent {
+    padding-inline: var(--aq-page-gutter);
+}
+body.aquila-admin.aq-density-compact #wpbody-content {
+    padding-bottom: 48px;
+}
+body.aquila-admin.aq-density-compact .wrap {
+    margin-top: var(--aq-page-gap);
+}
+body.aquila-admin.aq-density-compact .aq-settings-heading {
+    padding-block: 8px 12px;
+}
+body.aquila-admin.aq-density-compact .aq-settings-heading h1 {
+    font-size: 26px;
+    margin-block: 6px;
+}
+body.aquila-admin.aq-density-compact .aq-settings .nav-tab-wrapper {
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+}
+body.aquila-admin.aq-density-compact .aq-settings-form {
+    padding: 12px var(--aq-panel-inset);
+}
+body.aquila-admin.aq-density-compact .form-table :is(th, td) {
+    padding-block: 8px;
+}
+body.aquila-admin.aq-density-compact .aq-section-heading h2 {
+    margin-block: 4px;
+}
+body.aquila-admin.aq-density-compact .aq-settings-form > :is(h2, h3) {
+    margin-block: 18px 8px;
+}
+body.aquila-admin.aq-density-compact .aq-choice-list li {
+    padding-block: 6px;
+}
+body.aquila-admin.aq-density-compact .aq-form-navigation {
+    padding-block: 6px;
+    margin-block: 4px;
+}
+body.aquila-admin.aq-density-compact .aq-settings-form .submit {
+    padding-block: 8px;
+}
+body.aquila-admin.aq-density-compact .aq-welcome {
+    padding: var(--aq-panel-inset);
+    gap: 16px;
+}
+body.aquila-admin.aq-density-compact .aq-welcome h2 {
+    font-size: 25px;
+}
+body.aquila-admin.aq-density-compact .aq-welcome p {
+    margin-bottom: 10px;
+}
+body.aquila-admin.aq-density-compact :is(.aq-stats, .aq-overview-grid) {
+    gap: 10px;
+    margin-top: 10px;
+}
+body.aquila-admin.aq-density-compact .aq-stat {
+    padding: 12px;
+    gap: 10px;
+}
+body.aquila-admin.aq-density-compact .aq-overview-grid > .aq-card {
+    padding: 12px;
+}
+body.aquila-admin.aq-density-compact .aq-quick-actions a {
+    padding-block: 12px;
+}
+body.aquila-admin.aq-density-compact .aq-card h2 {
+    margin-bottom: 10px;
+}
+@media (min-width: 783px) {
+    body.aquila-admin.aq-density-compact #adminmenu li.menu-top {
+        margin: 0 0 var(--aq-nav-item-gap);
+    }
+    body.aquila-admin.aq-density-compact #adminmenu a.menu-top {
+        min-height: var(--aq-nav-row);
+    }
+    body.aquila-admin.aq-density-compact #adminmenu a.menu-top > .wp-menu-name {
+        padding-block: 8px;
+    }
+    body.aquila-admin.aq-density-compact #adminmenu .wp-submenu a {
+        padding-block: 6px;
+    }
+    body.aquila-admin.aq-density-compact #adminmenu .aq-brand img {
+        max-height: 32px;
+    }
+    body.aquila-admin.aq-density-compact
+        #wpbody-content
+        .aq-settings
+        :is(.button, select, input.regular-text, input[type='number'], input[type='url']) {
+        min-height: 32px;
+        padding-block: 4px;
+    }
+    body.aquila-admin.aq-density-compact #wpbody-content .aq-settings .wp-color-result.button {
+        padding: 0;
+        padding-inline-start: 30px;
+    }
+    body.aquila-admin.aq-density-compact #wpbody-content .aq-settings .wp-color-result-text {
+        line-height: 30px;
+    }
+}
+@media (max-width: 782px) {
+    body.aquila-admin,
+    body.aquila-admin.aq-density-compact {
+        --aq-page-gutter: 16px;
+        --aq-page-gap: 16px;
+        --aq-panel-inset: 16px;
+        --aq-control-height: 44px;
+        --aq-nav-row: 44px;
+        --aq-submenu-row: 44px;
+    }
+    body.aquila-admin.aq-density-compact #wpcontent {
+        padding-inline: var(--aq-page-gutter);
+    }
+}
+body.aquila-admin.aq-density-compact .aq-settings {
+    --aq-settings-row-padding: 8px;
+}
+body.aquila-admin.aq-density-compact #wpbody-content .aq-settings .aq-logo-field {
+    padding-bottom: 0;
+}
+body.aquila-admin.aq-density-compact #wpbody-content .aq-settings .aq-logo-preview {
+    height: 72px;
+    max-height: 72px;
+}
+@media (min-width: 783px) {
+    body.aquila-admin.aq-density-compact
+        #wpbody-content
+        .aq-settings
+        .form-table
+        tr:has(.aq-logo-field)
+        th
+        label {
+        min-height: 32px;
+    }
+}
+body.aquila-admin.aq-density-compact.is-fullscreen-mode #wpcontent {
+    padding: 0;
+}
+/* Crowded native tables retain readable columns inside a keyboard-accessible viewport. */
+.aq-dense-table {
+    display: contents;
+}
+.aq-table-hint[hidden] {
+    display: none;
+}
+.aq-table-hint {
+    color: var(--aq-muted);
+    margin: 8px 0;
+}
+.aq-dense-table.aq-table-scroll {
+    display: block;
+    max-width: 100%;
+    overflow: auto;
+    max-height: min(70vh, 720px);
+    border: 1px solid var(--aq-border);
+    border-radius: var(--aq-radius);
+    overscroll-behavior-inline: contain;
+}
+.aq-table-scroll:focus-visible {
+    outline: 2px solid var(--aq-primary);
+    outline-offset: 2px;
+}
+.aquila-admin .aq-table-scroll > .wp-list-table {
+    min-width: 1100px;
+    table-layout: auto;
+    border: 0;
+}
+.aquila-admin .aq-table-scroll > .wp-list-table .column-primary {
+    min-width: 200px;
+}
+.aquila-admin.aq-sticky-tables .aq-table-scroll > .wp-list-table > thead > tr > :is(th, td) {
+    top: 0;
+}
+
+@media (min-width: 783px) {
+    body.aquila-admin.aq-density-compact
+        #wpbody-content
+        .aq-settings
+        .wp-picker-input-wrap
+        .wp-color-picker {
+        height: 32px;
+        min-height: 32px;
+    }
+}
+
+/* Shared rhythm for native list actions and classic form controls. */
+.aquila-admin .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    box-sizing: border-box;
+    min-height: var(--aq-control-height, 36px);
+    padding-block: 4px;
+    line-height: 1.5;
+    vertical-align: middle;
+}
+.aquila-admin .button > .dashicons {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+body.aquila-admin :is(.tablenav, .search-box, .form-table) .button {
+    min-height: var(--aq-control-height, 36px);
+}
+.aquila-admin .wrap > h1.wp-heading-inline {
+    vertical-align: middle;
+}
+.aquila-admin .wrap > .page-title-action,
+.aquila-admin .wrap > .page-title-action:active {
+    display: inline-flex;
+    align-items: center;
+    position: static;
+    box-sizing: border-box;
+    min-height: var(--aq-control-height, 36px);
+    padding: 4px 12px;
+    margin-bottom: 16px;
+    margin-inline-start: 12px;
+    vertical-align: middle;
+    line-height: 1.5;
+}
+.aquila-admin .tablenav {
+    height: auto;
+    min-height: var(--aq-control-height, 36px);
+    margin-block: 12px;
+}
+.aquila-admin .tablenav .actions :is(select, input[type='text']),
+.aquila-admin .search-box input[type='search'] {
+    box-sizing: border-box;
+    min-height: var(--aq-control-height, 36px);
+    margin-block: 0;
+}
+.aquila-admin .search-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+.aquila-admin .search-box :is(input, .button) {
+    margin: 0;
+}
+.aquila-admin .tablenav .tablenav-pages {
+    margin-block: 0;
+}
+.aquila-admin .tablenav-pages:not(.one-page) .pagination-links,
+.aquila-admin .tablenav-pages .paging-input {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    vertical-align: middle;
+}
+.aquila-admin .tablenav-pages .pagination-links :is(a, .button, .current-page) {
+    box-sizing: border-box;
+    min-height: var(--aq-control-height, 36px);
+    line-height: 1.5;
+}
+.aquila-admin .wrap > form:has(> .form-table):not(.aq-settings-form) {
+    padding: var(--aq-panel-inset, 24px);
+}
+.aquila-admin .form-table th,
+.aquila-admin .form-table td {
+    padding-block: var(--aq-row-inset, 16px);
+}
+.aquila-admin .form-table :is(input.regular-text, input[type='number'], input[type='url'], select) {
+    min-height: var(--aq-control-height, 36px);
+    box-sizing: border-box;
+}
+.aquila-admin .aq-settings {
+    --aq-settings-row-padding: var(--aq-row-inset, 16px);
+}
+.aquila-admin .aq-settings .form-table {
+    table-layout: fixed;
+    width: 100%;
+}
+.aquila-admin .aq-settings .form-table th {
+    overflow-wrap: anywhere;
+}
+.aquila-admin .aq-overview-grid,
+.aquila-admin .aq-stats {
+    gap: 16px;
+}
+.aquila-admin.aq-density-compact .aq-overview-grid,
+.aquila-admin.aq-density-compact .aq-stats {
+    gap: 8px;
+}
+@media (max-width: 782px) {
+    .aquila-admin .wrap > .page-title-action,
+    .aquila-admin .wrap > .page-title-action:active {
+        margin-inline-start: 8px;
+    }
+    .aquila-admin .aq-settings .form-table {
+        table-layout: auto;
+    }
+    .aquila-admin .aq-settings .form-table th {
+        width: auto;
+    }
+}

@@ -1,0 +1,8 @@
+/node_modules/
+/tests/artifacts/
+
+/vendor/
+/build/
+
+__pycache__/
+*.pyc

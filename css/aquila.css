@@ -417,11 +417,11 @@ body.folded ul#adminmenu .wp-submenu .wp-submenu-head {
     min-height: 36px;
   }
   body.auto-fold ul#adminmenu .opensub .wp-submenu,
-body.auto-fold ul#adminmenu .wp-has-current-submenu .wp-submenu.sub-open,
-body.auto-fold ul#adminmenu .wp-has-current-submenu a.menu-top:focus + .wp-submenu,
-body.auto-fold ul#adminmenu .wp-has-current-submenu.opensub .wp-submenu,
-body.auto-fold ul#adminmenu .wp-submenu.sub-open,
-body.auto-fold ul#adminmenu a.menu-top:focus + .wp-submenu {
+  body.auto-fold ul#adminmenu .wp-has-current-submenu .wp-submenu.sub-open,
+  body.auto-fold ul#adminmenu .wp-has-current-submenu a.menu-top:focus + .wp-submenu,
+  body.auto-fold ul#adminmenu .wp-has-current-submenu.opensub .wp-submenu,
+  body.auto-fold ul#adminmenu .wp-submenu.sub-open,
+  body.auto-fold ul#adminmenu a.menu-top:focus + .wp-submenu {
     left: 50px;
   }
 }
@@ -434,16 +434,16 @@ body.auto-fold ul#adminmenu a.menu-top:focus + .wp-submenu {
     display: none;
   }
   body.auto-fold ul#adminmenu .opensub .wp-submenu,
-body.auto-fold ul#adminmenu .wp-has-current-submenu .wp-submenu.sub-open,
-body.auto-fold ul#adminmenu .wp-has-current-submenu a.menu-top:focus + .wp-submenu,
-body.auto-fold ul#adminmenu .wp-has-current-submenu.opensub .wp-submenu,
-body.auto-fold ul#adminmenu .wp-submenu.sub-open,
-body.auto-fold ul#adminmenu a.menu-top:focus + .wp-submenu, body ul#adminmenu .opensub .wp-submenu,
-body ul#adminmenu .wp-has-current-submenu .wp-submenu.sub-open,
-body ul#adminmenu .wp-has-current-submenu a.menu-top:focus + .wp-submenu,
-body ul#adminmenu .wp-has-current-submenu.opensub .wp-submenu,
-body ul#adminmenu .wp-submenu.sub-open,
-body ul#adminmenu a.menu-top:focus + .wp-submenu {
+  body.auto-fold ul#adminmenu .wp-has-current-submenu .wp-submenu.sub-open,
+  body.auto-fold ul#adminmenu .wp-has-current-submenu a.menu-top:focus + .wp-submenu,
+  body.auto-fold ul#adminmenu .wp-has-current-submenu.opensub .wp-submenu,
+  body.auto-fold ul#adminmenu .wp-submenu.sub-open,
+  body.auto-fold ul#adminmenu a.menu-top:focus + .wp-submenu, body ul#adminmenu .opensub .wp-submenu,
+  body ul#adminmenu .wp-has-current-submenu .wp-submenu.sub-open,
+  body ul#adminmenu .wp-has-current-submenu a.menu-top:focus + .wp-submenu,
+  body ul#adminmenu .wp-has-current-submenu.opensub .wp-submenu,
+  body ul#adminmenu .wp-submenu.sub-open,
+  body ul#adminmenu a.menu-top:focus + .wp-submenu {
     left: -1px;
   }
 }
@@ -734,9 +734,6 @@ ul#aquilaHelp li a h4 {
   opacity: 1;
 }
 
-body.wp-admin {
-  /* In small screens with resposive menu expanded there is small white space. */
-}
 body.wp-admin .edit-post-header {
   /* Set left position when auto-fold is not on the body element. */
   left: 0;
@@ -772,6 +769,9 @@ body.wp-admin.folded .edit-post-header {
   body.wp-admin.auto-fold .wp-responsive-open .edit-post-header {
     left: 210px;
   }
+}
+body.wp-admin {
+  /* In small screens with resposive menu expanded there is small white space. */
 }
 @media (max-width: 600px) {
   body.wp-admin.auto-fold .wp-responsive-open .edit-post-header {
@@ -855,4 +855,4 @@ body[class*=page_aioseo].admin-bar .aioseo-header, body[class*=page_aioseo].admi
 
 body[class*=page_aioseo] .aioseo-header, body[class*=page_aioseo] .aioseo-notifications .overlay {
   left: 210px;
-}
+}/*# sourceMappingURL=aquila.css.map */

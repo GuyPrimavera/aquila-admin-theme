@@ -1,0 +1,690 @@
+/* One box model for all menu widths: core's folded 36px items must not survive in a 64px rail. */
+body.aquila-admin #adminmenu li.menu-top {
+    width: auto;
+}
+body.aquila-admin #adminmenu a.menu-top {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: var(--aq-nav-row, 44px);
+    height: auto;
+    padding: 0 12px;
+    column-gap: 12px;
+    line-height: 1.4;
+}
+body.aquila-admin #adminmenu a.menu-top > div.wp-menu-image {
+    position: static;
+    float: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 24px;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    margin-inline-end: 0;
+}
+body.aquila-admin #adminmenu a.menu-top > div.wp-menu-image::before {
+    position: static;
+    padding: 0;
+    width: 24px;
+    height: 24px;
+    font-size: 20px;
+    line-height: 24px;
+}
+body.aquila-admin #adminmenu a.menu-top > div.wp-menu-image img {
+    padding: 0;
+    max-width: 24px;
+    max-height: 24px;
+    object-fit: contain;
+}
+body.aquila-admin #adminmenu a.menu-top > div.wp-menu-name {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    flex: 1;
+    min-width: 0;
+    padding: 12px 0;
+    line-height: 1.5;
+}
+/* Slider Revolution styles every element with its page class, including the menu row. */
+body.aquila-admin #adminmenumain #adminmenu li.toplevel_page_revslider {
+    background: transparent;
+}
+body.aquila-admin #adminmenu a {
+    box-shadow: none;
+}
+body.aquila-admin #adminmenu a:focus-visible {
+    outline: 2px solid var(--aq-menu-text);
+    outline-offset: -3px;
+}
+body.aquila-admin #adminmenu .wp-submenu {
+    box-sizing: border-box;
+    border: 0;
+    border-radius: 10px;
+    padding: 4px 0;
+}
+body.aquila-admin #adminmenu li.wp-not-current-submenu > .wp-submenu {
+    left: auto;
+    right: auto;
+    inset-inline-start: calc(var(--aq-menu-width) - 12px + var(--aq-flyout-gap, 8px));
+    width: clamp(208px, calc(var(--aq-menu-width) - 24px), 288px);
+    max-width: calc(100vw - var(--aq-sidebar-space) - 16px);
+}
+body.aquila-admin #adminmenu li.wp-has-current-submenu > .wp-submenu {
+    width: 100%;
+    min-width: 0;
+}
+body.aquila-admin #adminmenu li.menu-top .wp-submenu > .wp-submenu-head {
+    margin: 0 0 4px;
+    padding: 8px 12px;
+    border: 0;
+    border-bottom: 1px solid var(--aq-menu);
+    background: var(--aq-menu-hover);
+    color: var(--aq-menu-text);
+    font-weight: 600;
+    line-height: 1.4;
+}
+body.aquila-admin #adminmenu li.menu-top .wp-submenu a {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0 6px;
+    box-sizing: border-box;
+    min-height: var(--aq-submenu-row, 36px);
+    padding: 8px 12px;
+    line-height: 1.5;
+}
+body.aquila-admin #adminmenu li.wp-not-current-submenu::after {
+    display: none;
+}
+/* Explicit and automatic collapse share exactly the same rail and flyout geometry. */
+@media (min-width: 783px) {
+    body.aquila-admin.folded #adminmenu li.menu-top {
+        width: 50px;
+    }
+    body.aquila-admin.folded #adminmenu a.menu-top {
+        justify-content: center;
+        padding: 0;
+    }
+    body.aquila-admin.folded #adminmenu a.menu-top > div.wp-menu-image {
+        flex-basis: 24px;
+        width: 24px;
+        height: 24px;
+        margin: 0;
+    }
+    body.aquila-admin.folded #adminmenu a.menu-top > div.wp-menu-name {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+    body.aquila-admin.folded #adminmenu .aq-brand {
+        padding-inline: 16px;
+    }
+    body.aquila-admin.folded #adminmenu .aq-brand-compact {
+        max-width: 32px;
+        max-height: 32px;
+    }
+    body.aquila-admin.folded #adminmenu li.menu-top > .wp-submenu {
+        left: auto;
+        right: auto;
+        inset-inline-start: calc(57px + var(--aq-flyout-gap, 8px));
+        width: clamp(208px, calc(var(--aq-menu-width) - 24px), 288px);
+        min-width: 0;
+        max-width: calc(100vw - 80px);
+    }
+    body.aquila-admin.folded #adminmenu li.wp-has-submenu::after {
+        display: block;
+        content: '';
+        position: absolute;
+        inset-inline-start: 100%;
+        top: 0;
+        width: calc(7px + var(--aq-flyout-gap, 8px));
+        height: 100%;
+        border: 0;
+        pointer-events: auto;
+    }
+}
+@media (min-width: 783px) and (max-width: 960px) {
+    body.aquila-admin.auto-fold #adminmenu li.menu-top {
+        width: 50px;
+    }
+    body.aquila-admin.auto-fold #adminmenu a.menu-top {
+        justify-content: center;
+        padding: 0;
+    }
+    body.aquila-admin.auto-fold #adminmenu a.menu-top > div.wp-menu-image {
+        flex-basis: 24px;
+        width: 24px;
+        height: 24px;
+        margin: 0;
+    }
+    body.aquila-admin.auto-fold #adminmenu a.menu-top > div.wp-menu-name {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+    body.aquila-admin.auto-fold #adminmenu .aq-brand {
+        padding-inline: 16px;
+    }
+    body.aquila-admin.auto-fold #adminmenu li.menu-top > .wp-submenu {
+        left: auto;
+        right: auto;
+        inset-inline-start: calc(57px + var(--aq-flyout-gap, 8px));
+        width: clamp(208px, calc(var(--aq-menu-width) - 24px), 288px);
+        min-width: 0;
+        max-width: calc(100vw - 80px);
+    }
+    body.aquila-admin.auto-fold #adminmenu li.wp-has-submenu::after {
+        display: block;
+        content: '';
+        position: absolute;
+        inset-inline-start: 100%;
+        top: 0;
+        width: calc(7px + var(--aq-flyout-gap, 8px));
+        height: 100%;
+        border: 0;
+        pointer-events: auto;
+    }
+}
+@media (max-width: 782px) {
+    body.aquila-admin #adminmenu,
+    body.aquila-admin #adminmenuwrap,
+    body.aquila-admin #adminmenuback {
+        width: var(--aq-menu-width);
+    }
+    body.aquila-admin #adminmenu li.menu-top {
+        width: auto;
+    }
+    body.aquila-admin #adminmenu a.menu-top > div.wp-menu-name {
+        position: static;
+        width: auto;
+        height: auto;
+        clip-path: none;
+        overflow: visible;
+    }
+    body.aquila-admin #adminmenu li.menu-top > .wp-submenu {
+        left: auto;
+        right: auto;
+        inset-inline-start: auto;
+        min-width: 0;
+        width: 100%;
+        max-width: 100%;
+    }
+    body.aquila-admin #adminmenu .aq-brand-name,
+    body.aquila-admin #adminmenu .aq-version {
+        display: inline;
+    }
+    body.aquila-admin #adminmenu .aq-brand-compact {
+        display: none;
+    }
+    body.aquila-admin #adminmenu .aq-brand-full {
+        display: block;
+    }
+}
+/* Plugin menu branding must not replace the workspace's hover/selected states. */
+.aquila-admin #adminmenumain #adminmenu li.menu-top > a.menu-top:is(:hover, :focus) {
+    background: var(--aq-menu-hover);
+    color: var(--aq-menu-text);
+}
+.aquila-admin #adminmenumain #adminmenu li:is(.current, .wp-has-current-submenu) > a.menu-top {
+    background: var(--aq-accent-fill);
+    color: var(--aq-active-text);
+}
+/* Core's current/focused submenu rules must use the same palette as flyouts. */
+body.aquila-admin #adminmenumain #adminmenu .wp-submenu,
+body.aquila-admin #adminmenumain #adminmenu a:focus + .wp-submenu {
+    background: var(--aq-menu-hover);
+    color: var(--aq-menu-text);
+}
+body.aquila-admin #adminmenumain #adminmenu .wp-submenu a {
+    color: var(--aq-menu-text);
+    text-decoration: none;
+    background: transparent;
+}
+body.aquila-admin #adminmenumain #adminmenu .wp-submenu a:is(:hover, :focus) {
+    color: var(--aq-menu-text);
+    background: color-mix(in srgb, var(--aq-menu-text) 9%, var(--aq-menu-hover));
+    text-decoration: none;
+}
+/* Keep the actual Dashicon (::after) and label in one flex row. */
+body.aquila-admin #adminmenumain #adminmenu #collapse-button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    box-sizing: border-box;
+    min-height: var(--aq-nav-row, 44px);
+    height: auto;
+    padding: calc((var(--aq-nav-row, 44px) - 24px) / 2) 12px;
+    color: var(--aq-menu-text);
+    background: transparent;
+    border: 0;
+    border-radius: 8px;
+}
+body.aquila-admin #adminmenumain #adminmenu #collapse-button:is(:hover, :focus) {
+    color: var(--aq-menu-text);
+    background: var(--aq-menu-hover);
+    box-shadow: none;
+}
+body.aquila-admin #adminmenumain #adminmenu #collapse-button:focus-visible {
+    outline: 2px solid var(--aq-menu-text);
+    outline-offset: -3px;
+}
+body.aquila-admin #adminmenumain #adminmenu #collapse-button .collapse-button-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 24px;
+    width: 24px;
+    height: 24px;
+    position: static;
+    inset: auto;
+    margin: 0;
+    padding: 0;
+    color: inherit;
+}
+body.aquila-admin #adminmenumain #adminmenu #collapse-button .collapse-button-icon::after {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: static;
+    inset: auto;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    padding: 0;
+    color: inherit;
+}
+body.aquila-admin #adminmenumain #adminmenu #collapse-button .collapse-button-label {
+    position: static;
+    inset: auto;
+    margin: 0;
+    padding: 0;
+    line-height: 1.5;
+    text-align: start;
+    min-width: 0;
+    flex: 1 1 auto;
+    overflow-wrap: anywhere;
+}
+@media (min-width: 783px) {
+    body.aquila-admin.folded #adminmenumain #adminmenu #collapse-button {
+        justify-content: center;
+        padding-inline: 0;
+        gap: 0;
+    }
+}
+@media (min-width: 783px) and (max-width: 960px) {
+    body.aquila-admin.auto-fold #adminmenumain #adminmenu #collapse-button {
+        justify-content: center;
+        padding-inline: 0;
+        gap: 0;
+    }
+}
+@media (max-width: 782px) {
+    body.aquila-admin #adminmenumain #adminmenu #collapse-button {
+        min-height: 44px;
+    }
+}
+@media (forced-colors: active) {
+    body.aquila-admin #adminmenumain #adminmenu #collapse-button:focus-visible {
+        outline-color: Highlight;
+    }
+}
+
+/* Centre core, font and inline SVG icons in the same slot; no vendor margins survive. */
+body.aquila-admin #adminmenumain #adminmenu a.menu-top > .wp-menu-image {
+    align-self: center;
+    padding: 0;
+    line-height: 24px;
+    color: var(--aq-menu-icon);
+}
+body.aquila-admin #adminmenumain #adminmenu a.menu-top > .wp-menu-image::before {
+    color: inherit;
+}
+body.aquila-admin #adminmenumain #adminmenu a.menu-top > .wp-menu-image > :is(span, i, svg, img) {
+    display: block;
+    position: static;
+    float: none;
+    flex: 0 0 auto;
+    max-width: 24px;
+    max-height: 24px;
+    margin: 0;
+    padding: 0;
+    line-height: 24px;
+}
+body.aquila-admin #adminmenumain #adminmenu a.menu-top > .wp-menu-image > :is(span, i, svg) {
+    color: inherit;
+}
+body.aquila-admin #adminmenumain #adminmenu li:is(:hover, .opensub) > a.menu-top > .wp-menu-image,
+body.aquila-admin #adminmenumain #adminmenu a.menu-top:is(:hover, :focus) > .wp-menu-image {
+    color: var(--aq-menu-icon-hover);
+}
+body.aquila-admin
+    #adminmenumain
+    #adminmenu
+    li:is(.current, .wp-has-current-submenu)
+    > a.menu-top
+    > .wp-menu-image {
+    color: var(--aq-menu-icon-active);
+}
+
+/* Keep floating menus at a consistent distance with an uninterrupted pointer path. */
+@media (min-width: 961px) {
+    body.aquila-admin:not(.folded) #adminmenu li.wp-not-current-submenu.wp-has-submenu::after {
+        display: block;
+        content: '';
+        position: absolute;
+        inset-inline-start: 100%;
+        top: 0;
+        width: calc(12px + var(--aq-flyout-gap, 8px));
+        height: 100%;
+        border: 0;
+        pointer-events: auto;
+    }
+    body.aquila-admin:not(.folded) #adminmenu li.wp-has-current-submenu > .wp-submenu a {
+        padding-inline-start: 48px;
+    }
+}
+body.aquila-admin #adminmenu :is(.menu-counter, .awaiting-mod, .update-plugins) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: static;
+    min-width: 20px;
+    height: 20px;
+    min-height: 20px;
+    margin: 0;
+    margin-inline-start: 6px;
+    margin-inline-end: 2px;
+    padding: 0 6px;
+    box-sizing: border-box;
+    border-radius: 999px;
+    line-height: 1;
+    font-size: 11px;
+    vertical-align: middle;
+}
+body.aquila-admin #adminmenu :is(.menu-counter, .awaiting-mod, .update-plugins) > span {
+    display: block;
+    font: inherit;
+    line-height: 1;
+}
+body.aquila-admin #adminmenu :is(.menu-counter, .awaiting-mod, .update-plugins).count-0 {
+    display: none;
+}
+body.aquila-admin #adminmenu .aq-brand img {
+    max-height: min(40px, calc(var(--wp-admin--admin-bar--height, 64px) - 16px));
+}
+@media (max-width: 782px) {
+    body.aquila-admin #adminmenu {
+        display: flex;
+        flex-direction: column;
+    }
+    body.aquila-admin #adminmenu .aq-brand {
+        position: relative;
+        inset: auto;
+        order: -1;
+        flex-shrink: 0;
+        height: 56px;
+        margin-bottom: 8px;
+        padding-inline: 20px;
+    }
+    body.aquila-admin #adminmenu .aq-brand .aq-brand-toggle {
+        height: 100%;
+    }
+    body.aquila-admin #adminmenu .wp-menu-name {
+        padding-block: 12px;
+    }
+    body.aquila-admin #adminmenu li.menu-top .wp-submenu a {
+        min-height: 44px;
+        padding-inline-start: 48px;
+    }
+}
+
+@media (min-width: 783px) {
+    body.aquila-admin.aq-density-compact #adminmenu {
+        padding-inline: 8px;
+    }
+    body.aquila-admin.aq-density-compact #adminmenu a.menu-top {
+        padding-inline: 8px;
+        column-gap: 6px;
+    }
+    body.aquila-admin.aq-density-compact #adminmenu li.menu-top .wp-submenu a {
+        padding-block: 6px;
+    }
+}
+
+/* Compact menus reserve room for icons and counts while labels remain on one line. */
+body.aquila-admin.aq-density-compact #adminmenu a.menu-top > .wp-menu-name,
+body.aquila-admin.aq-density-compact #adminmenu li.menu-top .wp-submenu a,
+body.aquila-admin.aq-density-compact #adminmenu .wp-submenu-head {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow-wrap: normal;
+    font-size: max(12px, calc(var(--aq-font-size, 13px) - 1px));
+    line-height: 1.5;
+}
+body.aquila-admin.aq-density-compact #adminmenu a.menu-top > .wp-menu-name,
+body.aquila-admin.aq-density-compact #adminmenu li.menu-top .wp-submenu a {
+    display: block;
+}
+body.aquila-admin.aq-density-compact #adminmenu a.menu-top > .wp-menu-name:has(> .aq-menu-label),
+body.aquila-admin.aq-density-compact #adminmenu li.menu-top .wp-submenu a:has(> .aq-menu-label) {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0;
+}
+body.aquila-admin.aq-density-compact #adminmenu .aq-menu-label {
+    display: block;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+body.aquila-admin.aq-density-compact #adminmenu :is(.menu-counter, .awaiting-mod, .update-plugins) {
+    flex: 0 0 auto;
+    min-width: 18px;
+    height: 18px;
+    min-height: 18px;
+    padding-inline: 5px;
+    font-size: 10px;
+}
+body.aquila-admin.aq-density-compact #adminmenu li.menu-top .wp-submenu a {
+    padding-inline: 10px;
+}
+body.aquila-admin.aq-density-compact #adminmenu .wp-submenu a[aria-current='page'] {
+    font-weight: 600;
+}
+body.aquila-admin.aq-density-compact #adminmenu .collapse-button-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: max(12px, calc(var(--aq-font-size, 13px) - 1px));
+}
+@media (min-width: 783px) {
+    body.aquila-admin.aq-density-compact #adminmenu a.menu-top {
+        column-gap: 6px;
+        padding-inline: 6px;
+    }
+    body.aquila-admin.aq-density-compact #adminmenumain #adminmenu a.menu-top > .wp-menu-image {
+        flex-basis: 20px;
+        width: 20px;
+        height: 20px;
+    }
+    body.aquila-admin.aq-density-compact #adminmenu a.menu-top > .wp-menu-image::before {
+        width: 20px;
+        height: 20px;
+        font-size: 18px;
+        line-height: 20px;
+    }
+    body.aquila-admin.aq-density-compact #adminmenu a.menu-top > .wp-menu-name {
+        padding-block: 7px;
+    }
+    body.aquila-admin.aq-density-compact #adminmenu li.menu-top .wp-submenu a {
+        min-height: 30px;
+        padding-block: 5px;
+    }
+    body.aquila-admin.aq-density-compact #adminmenu li.wp-menu-separator {
+        height: 6px;
+        margin-block: 4px;
+    }
+    body.aquila-admin.aq-density-compact #adminmenu .aq-brand {
+        padding: 4px 10px;
+    }
+    body.aquila-admin.aq-density-compact #adminmenu .aq-brand .aq-brand-toggle {
+        height: 100%;
+        min-width: 0;
+        gap: 8px;
+    }
+    body.aquila-admin.aq-density-compact #adminmenu .aq-brand :is(img, .dashicons) {
+        flex-shrink: 0;
+        max-width: 100%;
+        max-height: 24px;
+    }
+    body.aquila-admin.aq-density-compact #adminmenu .aq-brand .dashicons {
+        width: 24px;
+        height: 24px;
+        font-size: 24px;
+    }
+    body.aquila-admin.aq-density-compact #adminmenu .aq-brand-name {
+        min-width: 0;
+        font-size: 13px;
+    }
+    body.aquila-admin.aq-density-compact #adminmenu .aq-version {
+        display: none;
+    }
+    body.aquila-admin.aq-density-compact.folded #adminmenu .aq-brand .aq-brand-toggle {
+        justify-content: center;
+    }
+    body.aquila-admin.aq-density-compact.folded #adminmenu li.menu-top {
+        width: auto;
+    }
+}
+@media (min-width: 783px) and (max-width: 960px) {
+    body.aquila-admin.aq-density-compact.auto-fold #adminmenu .aq-brand .aq-brand-toggle {
+        justify-content: center;
+    }
+    body.aquila-admin.aq-density-compact.auto-fold #adminmenu li.menu-top {
+        width: auto;
+    }
+}
+
+/* Compact sidebar padding differs from the comfortable menu's flyout origin. */
+body.aquila-admin.aq-density-compact #adminmenu li.wp-not-current-submenu > .wp-submenu {
+    inset-inline-start: calc(var(--aq-menu-width) - 8px + var(--aq-flyout-gap, 8px));
+}
+@media (min-width: 783px) {
+    body.aquila-admin.aq-density-compact.folded #adminmenu li.menu-top > .wp-submenu {
+        inset-inline-start: calc(56px + var(--aq-flyout-gap, 8px));
+    }
+    body.aquila-admin.aq-density-compact.folded #adminmenu li.wp-has-submenu::after {
+        width: calc(8px + var(--aq-flyout-gap, 8px));
+    }
+}
+@media (min-width: 783px) and (max-width: 960px) {
+    body.aquila-admin.aq-density-compact.auto-fold #adminmenu li.menu-top > .wp-submenu {
+        inset-inline-start: calc(56px + var(--aq-flyout-gap, 8px));
+    }
+    body.aquila-admin.aq-density-compact.auto-fold #adminmenu li.wp-has-submenu::after {
+        width: calc(8px + var(--aq-flyout-gap, 8px));
+    }
+}
+@media (max-width: 782px) {
+    body.aquila-admin.aq-density-compact #adminmenu li.menu-top > .wp-submenu {
+        inset-inline-start: auto;
+    }
+}
+
+/* Site identity also opens the WordPress information and Aquila settings links. */
+body.aquila-admin #adminmenu .aq-brand .aq-brand-toggle {
+    width: 100%;
+    border: 0;
+    border-radius: 6px;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+    outline-offset: 3px;
+}
+body.aquila-admin #adminmenu .aq-brand-toggle:focus-visible {
+    outline: 2px solid var(--aq-menu-text);
+}
+body.aquila-admin #wpadminbar .aq-brand-menu-source {
+    display: none !important;
+}
+body.aquila-admin #adminmenu .aq-brand-menu {
+    display: none;
+    position: fixed;
+    z-index: 100000;
+    width: 300px;
+    max-width: calc(100vw - 24px);
+    max-height: calc(100vh - var(--wp-admin--admin-bar--height) - 12px);
+    overflow: auto;
+    box-sizing: border-box;
+    padding: 8px;
+    border: 1px solid var(--aq-border);
+    border-radius: 12px;
+    background: var(--aq-surface);
+    color: var(--aq-text);
+    box-shadow: 0 6px 18px #0003;
+}
+body.aquila-admin
+    #adminmenu
+    .aq-brand:not(.aq-brand-ready):is(:hover, :focus-within)
+    .aq-brand-menu,
+body.aquila-admin #adminmenu .aq-brand-open .aq-brand-menu {
+    display: block;
+}
+body.aquila-admin #adminmenu .aq-brand-menu :is(ul, li) {
+    position: static;
+    float: none;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background: transparent;
+}
+body.aquila-admin #adminmenu .aq-brand-menu #wp-admin-bar-wp-logo-external {
+    margin-top: 4px;
+    padding-top: 4px;
+    border-top: 1px solid var(--aq-border);
+}
+body.aquila-admin #adminmenu .aq-brand-menu a {
+    display: block;
+    min-height: 36px;
+    height: auto;
+    box-sizing: border-box;
+    padding: 9px 12px;
+    border-radius: 6px;
+    color: var(--aq-text);
+    background: transparent;
+    box-shadow: none;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.5;
+    text-decoration: none;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+body.aquila-admin #adminmenu .aq-brand-menu a:is(:hover, :focus-visible) {
+    color: var(--aq-text);
+    background: var(--aq-background);
+    outline: 2px solid var(--aq-primary);
+    outline-offset: -2px;
+}
+
+body.aquila-admin #adminmenu .aq-brand:not(.aq-brand-ready) .aq-brand-menu {
+    position: absolute;
+    top: 100%;
+    inset-inline-start: 12px;
+}

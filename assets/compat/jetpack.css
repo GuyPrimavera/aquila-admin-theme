@@ -1,0 +1,47 @@
+/* My Jetpack injects fixed 160/36px sidebar and 32px toolbar offsets after load.
+ * The extra shell ID keeps this override above those late-injected selectors.
+ * Preserve Jetpack's scrolling layout and its independent full-screen onboarding.
+ */
+body.aquila-admin:is(.jetpack_page_my-jetpack, .admin_page_my-jetpack):not(
+        .jetpack-admin-full-screen
+    )
+    #wpcontent
+    #wpbody-content {
+    inset-inline-start: var(--aq-sidebar-space);
+    top: var(--wp-admin--admin-bar--height, 64px);
+}
+body.aquila-admin:is(.jetpack_page_my-jetpack, .admin_page_my-jetpack):not(
+        .jetpack-admin-full-screen
+    )
+    #wpbody-content
+    > :is(.notice, .updated, .error, #wf-onboarding-banner) {
+    flex-shrink: 0;
+}
+/* The WordPress app stage is otherwise a second fixed canvas behind notices. */
+body.aquila-admin:is(.jetpack_page_my-jetpack, .admin_page_my-jetpack):not(
+        .jetpack-admin-full-screen
+    )
+    #wpbody-content
+    > .boot-layout-container:has(.jp-admin-page),
+body.aquila-admin:is(.jetpack_page_my-jetpack, .admin_page_my-jetpack):not(
+        .jetpack-admin-full-screen
+    )
+    #wpbody-content
+    > .boot-layout-container
+    :has(.jp-admin-page) {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+    min-width: 0;
+}
+body.aquila-admin:is(.jetpack_page_my-jetpack, .admin_page_my-jetpack):not(
+        .jetpack-admin-full-screen
+    )
+    #wpbody-content
+    .boot-layout__stage:has(.jp-admin-page) {
+    position: relative;
+    inset: auto;
+    width: auto;
+    height: auto;
+}

@@ -1,0 +1,13 @@
+.aq-import-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+}
+.aq-import-scroll:focus-visible {
+    outline: 2px solid var(--aq-primary);
+    outline-offset: 2px;
+}
+@media (max-width: 782px) {
+    .aquila-admin .pmxi-admin-imports {
+        min-width: 680px;
+    }
+}

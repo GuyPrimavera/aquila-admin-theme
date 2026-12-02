@@ -1,0 +1,20 @@
+/* Keep Akismet's activation artwork, form and handlers; pair its text and surfaces. */
+body.aquila-admin .akismet-activate {
+    color: var(--aq-text);
+    background-color: var(--aq-surface);
+    border-color: var(--aq-success);
+    border-radius: var(--aq-radius);
+}
+body.aquila-admin .akismet-activate .akismet-activate__description {
+    color: var(--aq-text);
+}
+body.aquila-admin .akismet-activate .akismet-activate__button {
+    color: var(--aq-active-text);
+    background-color: var(--aq-primary);
+    border-color: var(--aq-primary);
+}
+body.aquila-admin .akismet-activate .akismet-activate__button:is(:hover, :focus-visible) {
+    color: var(--aq-active-text);
+    background-color: var(--aq-primary);
+    border-color: var(--aq-link);
+}

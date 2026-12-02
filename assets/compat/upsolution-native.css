@@ -1,0 +1,18 @@
+/* Zephyr's fixed settings header assumes the core 32px toolbar and 160px menu. */
+@media (min-width: 783px) {
+    body.aquila-admin.aq-content-native.toplevel_page_us-theme-options .usof-header {
+        top: var(--aq-toolbar-height, 32px);
+        left: var(--aq-sidebar-space, 160px);
+    }
+    body.rtl.aquila-admin.aq-content-native.toplevel_page_us-theme-options .usof-header {
+        left: 0;
+        right: var(--aq-sidebar-space, 160px);
+    }
+    body.aquila-admin.aq-content-native.toplevel_page_us-theme-options .us-migration {
+        left: var(--aq-sidebar-space, 160px);
+    }
+    body.rtl.aquila-admin.aq-content-native.toplevel_page_us-theme-options .us-migration {
+        left: 0;
+        right: var(--aq-sidebar-space, 160px);
+    }
+}

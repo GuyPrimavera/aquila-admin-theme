@@ -1,0 +1,24 @@
+{
+  "name": "guyprimavera/aquila-admin-theme",
+  "description": "Configurable WordPress administration workspace.",
+  "type": "wordpress-plugin",
+  "license": "GPL-2.0-or-later",
+  "require": {
+    "php": ">=7.4"
+  },
+  "require-dev": {
+    "wp-coding-standards/wpcs": "^3.2",
+    "phpcompatibility/phpcompatibility-wp": "^2.1"
+  },
+  "config": {
+    "allow-plugins": {
+      "dealerdirect/phpcodesniffer-composer-installer": true
+    },
+    "sort-packages": true
+  },
+  "scripts": {
+    "lint": "phpcs",
+    "compatibility": "phpcs --standard=PHPCompatibilityWP --runtime-set testVersion 7.4- --extensions=php aquila-admin-theme.php includes",
+    "format": "phpcbf"
+  }
+}

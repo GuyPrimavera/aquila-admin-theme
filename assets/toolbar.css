@@ -1,0 +1,723 @@
+/* The same toolbar design in admin and on authenticated public pages. */
+#wpadminbar {
+    height: var(--aq-toolbar-height, 64px);
+    background: var(--aq-toolbar);
+    color: var(--aq-toolbar-text);
+    width: 100%;
+    inset: 0 0 auto;
+    box-shadow: 0 1px 0 var(--aq-border);
+}
+#wpadminbar #wp-toolbar {
+    padding: calc((var(--aq-toolbar-height, 64px) - 40px) / 2) 18px;
+    box-sizing: border-box;
+}
+#wpadminbar .ab-top-menu > li > .ab-item,
+#wpadminbar .ab-top-menu > li > .ab-empty-item {
+    height: 40px;
+    line-height: 40px;
+    color: var(--aq-toolbar-text);
+}
+#wpadminbar .ab-icon::before,
+#wpadminbar .ab-item::before {
+    color: var(--aq-toolbar-text);
+}
+#wpadminbar .ab-icon {
+    margin-top: 4px;
+}
+#wpadminbar .ab-sub-wrapper,
+#wpadminbar .ab-top-menu > li.hover > .ab-item,
+#wpadminbar .ab-top-menu > li:hover > .ab-item,
+#wpadminbar .ab-top-menu > li > .ab-item:focus {
+    background: var(--aq-surface);
+    color: var(--aq-link);
+}
+#wpadminbar .ab-submenu .ab-item,
+#wpadminbar #wp-admin-bar-user-info .display-name {
+    color: var(--aq-text);
+}
+#wpadminbar .quicklinks .ab-sub-wrapper .menupop.hover > a {
+    background: var(--aq-background);
+    color: var(--aq-link);
+}
+#wpadminbar #wp-admin-bar-my-account.with-avatar > .ab-item img {
+    width: 30px;
+    height: 30px;
+    border: 0;
+    border-radius: 50%;
+    margin: 0 0 0 12px;
+    vertical-align: middle;
+}
+.aq-toolbar-logo {
+    height: 25px;
+    width: 30px;
+    object-fit: contain;
+    vertical-align: middle;
+}
+#wpadminbar .aq-toolbar-logo {
+    width: 30px;
+    height: 25px;
+    max-width: 30px;
+    max-height: 25px;
+    object-fit: contain;
+}
+#wpadminbar .ab-sub-wrapper {
+    border: 1px solid var(--aq-border);
+    border-radius: 10px;
+    box-shadow: var(--aq-shadow);
+}
+#wpadminbar .ab-submenu .ab-item:hover,
+#wpadminbar .ab-submenu .ab-item:focus {
+    color: var(--aq-link);
+    background: var(--aq-background);
+}
+#wpadminbar #wp-admin-bar-top-secondary {
+    display: flex;
+    flex-direction: row-reverse;
+}
+#wpadminbar .ab-submenu .ab-item {
+    height: auto;
+    line-height: 1.7;
+    padding-block: 6px;
+}
+#wpadminbar #wp-admin-bar-user-info .username,
+#wpadminbar #wp-admin-bar-user-info .display-name {
+    color: var(--aq-toolbar-text);
+}
+#wpadminbar .ab-submenu .ab-item:focus-visible,
+#wpadminbar > #wp-toolbar .ab-item:focus-visible {
+    outline: 2px solid var(--aq-primary);
+    outline-offset: -2px;
+}
+#wpadminbar .screen-reader-text,
+#aq-toolbar-toggle .screen-reader-text {
+    border: 0;
+    clip-path: inset(50%);
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    padding: 0;
+    position: absolute;
+    width: 1px;
+    white-space: nowrap;
+}
+#wpadminbar .screen-reader-text:focus {
+    clip-path: none;
+    height: auto;
+    width: auto;
+}
+#wpadminbar #wp-toolbar {
+    display: flex;
+    justify-content: space-between;
+}
+#wpadminbar #wp-admin-bar-root-default {
+    min-width: 0;
+    flex: 1;
+}
+#wpadminbar #wp-admin-bar-top-secondary {
+    flex-shrink: 0;
+}
+#aq-toolbar-toggle {
+    display: none;
+    position: fixed;
+    z-index: 99998;
+    inset-inline-start: 14px;
+    bottom: 14px;
+    place-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--aq-border);
+    border-radius: 12px;
+    background: var(--aq-toolbar);
+    color: var(--aq-toolbar-text);
+    box-shadow: var(--aq-shadow);
+    cursor: pointer;
+}
+body.aq-toolbar-ready #aq-toolbar-toggle {
+    display: grid;
+}
+body.aq-toolbar-ready.aq-toolbar-collapsed #wpadminbar {
+    display: none;
+}
+body.aq-toolbar-ready.aq-toolbar-open #wpadminbar {
+    display: block;
+}
+#aq-toolbar-toggle .dashicons {
+    font-size: 26px;
+    width: 26px;
+    height: 26px;
+}
+#aq-toolbar-toggle:focus-visible {
+    outline: 3px solid var(--aq-primary);
+    outline-offset: 3px;
+}
+html.aq-toolbar-hidden {
+    margin-top: 0 !important;
+    --wp-admin--admin-bar--height: 0px;
+}
+@media (min-width: 783px) and (max-width: 1000px) {
+    body.aquila-admin #wpadminbar #wp-toolbar #wp-admin-bar-site-name > .ab-item {
+        justify-content: center;
+        width: 40px;
+        padding-inline: 0;
+        font-size: 0;
+    }
+}
+@media (max-width: 782px) {
+    #wpadminbar {
+        position: fixed;
+        height: 46px;
+    }
+    #wpadminbar #wp-toolbar {
+        padding: 0 5px;
+    }
+    #wpadminbar .ab-top-menu > li > .ab-item,
+    #wpadminbar .ab-top-menu > li > .ab-empty-item {
+        height: 46px;
+        line-height: 46px;
+    }
+    #wpadminbar .ab-icon {
+        margin-top: 0;
+    }
+    #wpadminbar .ab-sub-wrapper {
+        max-width: calc(100vw - 16px);
+    }
+}
+@media (max-width: 600px) {
+    body.aquila-admin
+        #wpadminbar
+        #wp-toolbar
+        #wp-admin-bar-root-default
+        > li:not(#wp-admin-bar-menu-toggle):not(#wp-admin-bar-site-name):not(
+            #wp-admin-bar-aquila-more
+        ) {
+        display: none;
+    }
+    body.aquila-admin
+        #wpadminbar
+        #wp-toolbar
+        #wp-admin-bar-root-default:has(> #wp-admin-bar-aquila-more:not([hidden]))
+        > #wp-admin-bar-site-name {
+        display: none;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    #wpadminbar *,
+    #aq-toolbar-toggle {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+@media (forced-colors: active) {
+    #wpadminbar {
+        border-bottom: 1px solid CanvasText;
+    }
+}
+#wpadminbar #wp-admin-bar-my-account.with-avatar > .ab-item img {
+    margin: 0;
+    margin-inline-start: 12px;
+}
+#wpadminbar #wp-admin-bar-my-account > .ab-item .display-name {
+    display: inline-block;
+    max-width: 160px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: middle;
+}
+#wpadminbar #wp-admin-bar-site-name > .ab-item {
+    max-width: 230px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+@media (max-width: 782px) {
+    #wpadminbar #wp-admin-bar-my-account > .ab-item .display-name {
+        display: none;
+    }
+}
+/* Core toolbar labels and the native public search control also need light-surface colours. */
+#wpadminbar .ab-label {
+    color: inherit;
+}
+#wpadminbar #adminbarsearch::before {
+    color: var(--aq-toolbar-text);
+}
+#wpadminbar #adminbarsearch .adminbar-input {
+    color: var(--aq-toolbar-text);
+    border-radius: 7px;
+}
+#wpadminbar #adminbarsearch .adminbar-input:focus {
+    background: var(--aq-surface);
+    color: var(--aq-text);
+    outline: 2px solid var(--aq-primary);
+}
+#wpadminbar .ab-top-menu > li:hover > .ab-item .ab-icon::before,
+#wpadminbar .ab-top-menu > li.hover > .ab-item .ab-icon::before {
+    color: var(--aq-link);
+}
+#wpadminbar > #wp-toolbar span.ab-label,
+#wpadminbar > #wp-toolbar span.noticon {
+    color: inherit;
+}
+#wpadminbar
+    #wp-toolbar
+    #wp-admin-bar-top-secondary
+    #wp-admin-bar-search
+    #adminbarsearch
+    input.adminbar-input {
+    color: var(--aq-toolbar-text);
+    border-radius: 7px;
+}
+#wpadminbar
+    #wp-toolbar
+    #wp-admin-bar-top-secondary
+    #wp-admin-bar-search
+    #adminbarsearch
+    input.adminbar-input:focus {
+    color: var(--aq-text);
+    background-color: var(--aq-surface);
+    outline: 2px solid var(--aq-primary);
+}
+#wpadminbar li:hover #adminbarsearch::before,
+#wpadminbar li #adminbarsearch.adminbar-focused::before {
+    color: var(--aq-link);
+}
+/* WP 7.1 colour schemes and plugin styles use stronger hover selectors than core defaults. */
+#wpadminbar #wp-toolbar .ab-top-menu > li:is(:hover, .hover) > :is(.ab-item, .ab-empty-item),
+#wpadminbar #wp-toolbar .ab-top-menu > li > .ab-item:focus,
+#wpadminbar #wp-toolbar .ab-sub-wrapper,
+#wpadminbar #wp-toolbar .ab-sub-wrapper .ab-sub-wrapper {
+    background: var(--aq-surface);
+    color: var(--aq-text);
+    border-color: var(--aq-border);
+}
+#wpadminbar #wp-toolbar .ab-submenu .ab-item,
+#wpadminbar #wp-toolbar .ab-submenu .ab-item .ab-label {
+    color: var(--aq-text);
+}
+#wpadminbar #wp-toolbar .ab-submenu .ab-item:is(:hover, :focus) {
+    background: var(--aq-background);
+    color: var(--aq-link);
+}
+#wpadminbar #wp-toolbar .ab-sub-wrapper {
+    border-radius: 10px;
+    padding-block: 6px;
+}
+#wpadminbar #wp-toolbar .ab-submenu {
+    padding-block: 0;
+}
+#wpadminbar #wp-toolbar .ab-top-menu > li > .ab-item {
+    box-sizing: border-box;
+    vertical-align: middle;
+}
+#wpadminbar #wp-toolbar .ab-top-menu > li > .ab-item > .ab-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    padding-block: 0;
+    margin-block: 0;
+}
+#wpadminbar #wp-toolbar .ab-top-menu > li > .ab-item > .ab-icon::before {
+    top: 0;
+}
+#wpadminbar #wp-toolbar .aq-more-icon {
+    display: inline-block;
+    font-size: 23px;
+    line-height: inherit;
+    vertical-align: top;
+    margin-inline-end: 5px;
+}
+@media (max-width: 1280px) and (min-width: 783px) {
+    #wpadminbar #wp-admin-bar-site-name > .ab-item {
+        max-width: 170px;
+    }
+    #wpadminbar #wp-admin-bar-my-account > .ab-item .display-name {
+        max-width: 96px;
+    }
+}
+@media (max-width: 782px) {
+    #wpadminbar #wp-toolbar .ab-top-menu > li > .ab-item > .ab-icon {
+        height: 46px;
+    }
+}
+/* A flex row avoids the baseline/descent gap created by 40px inline icon boxes. */
+#wpadminbar #wp-toolbar .ab-top-menu > li > .ab-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+#wpadminbar #wp-toolbar .ab-top-menu > li > .ab-item > .ab-icon {
+    flex: 0 0 24px;
+    width: 24px;
+    height: 24px;
+}
+#wpadminbar #wp-toolbar .ab-top-menu > li > .ab-item > .ab-label {
+    height: auto;
+    line-height: 1.4;
+}
+#wpadminbar #wp-toolbar .ab-top-menu > li > .ab-item::before {
+    top: 0;
+    line-height: 20px;
+}
+#wpadminbar #wp-toolbar .aq-more-icon {
+    width: 24px;
+    height: 24px;
+    line-height: 24px;
+    margin: 0;
+    text-align: center;
+}
+#wpadminbar #wp-toolbar #wp-admin-bar-my-account.with-avatar > .ab-item img {
+    margin: 0;
+}
+#wpadminbar #wp-toolbar .ab-top-menu > li > .ab-item > .ab-icon {
+    margin: 0;
+}
+#wpadminbar #wp-admin-bar-aquila-more .ab-sub-wrapper .ab-item {
+    height: auto;
+    min-width: 150px;
+    line-height: 1.6;
+    padding-block: 7px;
+}
+#wpadminbar #wp-toolbar #wp-admin-bar-aquila-more > .ab-sub-wrapper > .ab-submenu > li {
+    position: relative;
+}
+#wpadminbar #wp-toolbar #wp-admin-bar-aquila-more > .ab-sub-wrapper > .ab-submenu > li > .ab-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    box-sizing: border-box;
+}
+#wpadminbar #wp-toolbar #wp-admin-bar-aquila-more .ab-submenu .ab-item > .ab-icon {
+    box-sizing: border-box;
+    padding: 0;
+}
+/* WPForms positions its counter for a top-level 32px item; More uses centred rows. */
+#wpadminbar
+    #wp-toolbar
+    #wp-admin-bar-aquila-more
+    #wp-admin-bar-wpforms-menu
+    .wpforms-menu-notification-counter {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    margin: 0 !important;
+    line-height: 1 !important;
+}
+/* WooCommerce's top-level status badge needs a normal row after moving into More. */
+#wpadminbar #wp-toolbar #wp-admin-bar-aquila-more #wp-admin-bar-woocommerce-site-visibility-badge {
+    padding: 0;
+}
+#wpadminbar
+    #wp-toolbar
+    #wp-admin-bar-aquila-more
+    #wp-admin-bar-woocommerce-site-visibility-badge
+    > .ab-item {
+    box-sizing: border-box;
+    height: auto;
+    min-height: 40px;
+    padding: 7px 10px;
+    border-radius: 0;
+    background: transparent;
+    color: var(--aq-text);
+    font: inherit;
+    line-height: 1.6;
+}
+#wpadminbar
+    #wp-toolbar
+    #wp-admin-bar-aquila-more
+    #wp-admin-bar-woocommerce-site-visibility-badge
+    > .ab-item:is(:hover, :focus) {
+    background: var(--aq-background);
+    color: var(--aq-link);
+}
+@media (min-width: 1101px) {
+    #wpadminbar #wp-toolbar #wp-admin-bar-aquila-more > .ab-sub-wrapper {
+        top: calc(100% + (var(--aq-toolbar-height, 64px) - 40px) / 2);
+    }
+    #wpadminbar #wp-toolbar #wp-admin-bar-aquila-more::after {
+        content: '';
+        position: absolute;
+        inset-inline: 0;
+        top: 100%;
+        height: calc((var(--aq-toolbar-height, 64px) - 40px) / 2);
+    }
+    body.aquila-admin.aq-density-compact
+        #wpadminbar
+        #wp-toolbar
+        #wp-admin-bar-aquila-more
+        > .ab-sub-wrapper {
+        top: calc(100% + 2px);
+    }
+    body.aquila-admin.aq-density-compact #wpadminbar #wp-toolbar #wp-admin-bar-aquila-more::after {
+        height: 2px;
+    }
+    body.aq-toolbar-native-height
+        #wpadminbar
+        #wp-toolbar
+        #wp-admin-bar-aquila-more
+        > .ab-sub-wrapper {
+        top: 100%;
+    }
+    body.aq-toolbar-native-height #wpadminbar #wp-toolbar #wp-admin-bar-aquila-more::after {
+        height: 0;
+    }
+}
+@media (max-width: 782px) {
+    #wpadminbar #wp-admin-bar-aquila-more {
+        display: block;
+    }
+    #wpadminbar #wp-admin-bar-aquila-more > .ab-sub-wrapper {
+        right: 0;
+        left: auto;
+        min-width: min(320px, calc(100vw - 16px));
+        max-width: calc(100vw - 16px);
+        max-height: calc(100vh - 62px);
+        overflow-y: auto;
+    }
+    #wpadminbar #wp-admin-bar-aquila-more .ab-sub-wrapper .ab-sub-wrapper {
+        position: static;
+        left: auto;
+        right: auto;
+        width: auto;
+        min-width: 0;
+        max-width: 100%;
+        margin: 4px 8px;
+        border: 0;
+        border-inline-start: 2px solid var(--aq-border);
+        box-shadow: none;
+    }
+    #wpadminbar #wp-admin-bar-aquila-more .ab-sub-wrapper .ab-item {
+        min-width: 0;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+}
+/* Wide plugin flyouts open toward the available viewport space. */
+#wpadminbar #wp-admin-bar-aquila-more .ab-submenu .menupop > .ab-sub-wrapper {
+    left: auto;
+    right: auto;
+    inset-inline-start: auto;
+    inset-inline-end: 100%;
+}
+@media (min-width: 1101px) and (min-height: 601px) {
+    #wpadminbar #wp-toolbar #wp-admin-bar-aquila-more .ab-submenu .menupop > .ab-sub-wrapper {
+        top: 0;
+        margin: 0;
+    }
+}
+@media (max-width: 1100px) {
+    #wpadminbar #wp-admin-bar-aquila-more > .ab-sub-wrapper {
+        position: fixed;
+        top: var(--aq-toolbar-height, 64px);
+        left: calc(var(--aq-sidebar-space, 0px) + 8px);
+        right: 8px;
+        width: auto;
+        min-width: 0;
+        max-width: none;
+        max-height: calc(100vh - var(--aq-toolbar-height, 64px) - 16px);
+        overflow-y: auto;
+    }
+    #wpadminbar #wp-admin-bar-aquila-more .ab-submenu .menupop > .ab-sub-wrapper {
+        position: static;
+        inset: auto;
+        width: auto;
+        min-width: 0;
+        max-width: 100%;
+        margin: 4px 8px;
+        border: 0;
+        border-inline-start: 2px solid var(--aq-border);
+        box-shadow: none;
+    }
+}
+@media (max-width: 782px) {
+    #wpadminbar #wp-admin-bar-aquila-more > .ab-sub-wrapper {
+        top: 46px;
+        left: 8px;
+        right: 8px;
+        max-height: calc(100vh - 62px);
+    }
+}
+/* Keep mobile actions distinct and large enough to tap, even for icon-only nodes. */
+@media (max-width: 782px) {
+    #wpadminbar #wp-toolbar #wp-admin-bar-menu-toggle {
+        width: 44px;
+        height: 46px;
+    }
+    #wpadminbar #wp-toolbar #wp-admin-bar-menu-toggle > .ab-item {
+        width: 44px;
+        height: 46px;
+        margin: 0;
+    }
+    #wpadminbar #wp-toolbar #wp-admin-bar-menu-toggle .ab-icon::before {
+        padding: 0;
+    }
+    #wpadminbar #wp-toolbar .ab-top-menu > li > .ab-item {
+        min-width: 44px;
+        padding-inline: 6px;
+        justify-content: center;
+        gap: 0;
+    }
+    #wpadminbar #wp-toolbar .ab-top-menu > li > .ab-item > .ab-icon::before,
+    #wpadminbar #wp-toolbar .ab-top-menu > li > .ab-item::before {
+        font-size: 24px;
+        width: 24px;
+        height: 24px;
+        line-height: 24px;
+        flex-shrink: 0;
+    }
+    /* Core gives this pseudo-element an important 46px height. */
+    #wpadminbar #wp-toolbar #wp-admin-bar-new-content > .ab-item > .ab-icon::before {
+        height: 24px !important;
+    }
+    #wpadminbar #wp-toolbar #wp-admin-bar-site-name > .ab-item {
+        font-size: 0;
+        text-indent: 0;
+        width: 44px;
+    }
+    #wpadminbar #wp-admin-bar-aquila-more > .ab-item > .ab-label {
+        display: block;
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        clip-path: inset(50%);
+        overflow: hidden;
+        white-space: nowrap;
+    }
+}
+/* Progressive pins stay inside More when JavaScript is unavailable or space is limited. */
+#wpadminbar #wp-toolbar .aq-toolbar-pinned > .ab-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 40px;
+}
+#wpadminbar #wp-toolbar .aq-toolbar-pinned > .ab-sub-wrapper {
+    left: auto;
+    right: auto;
+    inset-inline-end: 0;
+    max-width: calc(100vw - 16px);
+}
+#wpadminbar #wp-toolbar .aq-environment {
+    padding: 3px 7px;
+    border-radius: 6px;
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--aq-toolbar-text);
+    background: var(--aq-background);
+    border: 1px solid var(--aq-border);
+}
+#wpadminbar #wp-toolbar .aq-environment-staging,
+#wpadminbar #wp-toolbar .aq-environment-development {
+    border-color: var(--aq-warning);
+}
+#wpadminbar #wp-toolbar .aq-environment-production {
+    border-color: var(--aq-success);
+}
+@media (max-width: 782px) {
+    #wpadminbar #wp-toolbar #wp-admin-bar-aquila-environment {
+        display: none;
+    }
+}
+#wpadminbar #wp-toolbar #wp-admin-bar-aquila-more[hidden] {
+    display: none !important;
+}
+#wpadminbar #wp-toolbar .aq-toolbar-pinned > .ab-item > .wp-admin-bar-arrow {
+    display: none;
+}
+
+#wpadminbar #wp-toolbar :is(.ab-item, .ab-label, .display-name, .ab-label kbd) {
+    font-size: var(--aq-font-size, 13px);
+}
+/* The WordPress external-links group has its own core dark background. */
+#wpadminbar #wp-toolbar :is(.ab-submenu, .ab-sub-secondary) {
+    background: var(--aq-surface);
+    color: var(--aq-text);
+}
+#wpadminbar #wp-toolbar .ab-submenu .ab-item :is(.ab-icon, .ab-label, .display-name),
+#wpadminbar #wp-toolbar .ab-submenu .ab-item::before {
+    color: inherit;
+}
+#wpadminbar #wp-toolbar #wp-admin-bar-user-info :is(.display-name, .username) {
+    color: var(--aq-text);
+}
+#wpadminbar #wp-toolbar .ab-submenu .ab-item > .ab-icon {
+    float: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    flex-shrink: 0;
+}
+#wpadminbar #wp-toolbar .ab-submenu .ab-item > .ab-icon::before {
+    top: auto;
+    color: inherit;
+}
+/* Short desktop windows need the same accessible, contained menus as narrow ones. */
+@media (min-width: 1101px) and (max-height: 600px) {
+    #wpadminbar #wp-toolbar .ab-top-menu > .menupop > .ab-sub-wrapper {
+        max-height: calc(100vh - var(--aq-toolbar-height, 64px) - 16px);
+        overflow: auto;
+    }
+    #wpadminbar #wp-toolbar #wp-admin-bar-aquila-more > .ab-sub-wrapper {
+        min-width: 220px;
+    }
+    #wpadminbar #wp-toolbar .ab-top-menu .ab-submenu .menupop > .ab-sub-wrapper {
+        position: static;
+        inset: auto;
+        width: auto;
+        min-width: 0;
+        max-width: 100%;
+        margin: 4px 8px;
+        border: 0;
+        border-inline-start: 2px solid var(--aq-border);
+        box-shadow: none;
+    }
+    #wpadminbar #wp-toolbar .ab-submenu .ab-item {
+        box-sizing: border-box;
+        min-width: 0;
+        max-width: 100%;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+}
+
+/* Optional public-theme compatibility: all controls fit the native-height bar. */
+body.aq-toolbar-native-height #wpadminbar #wp-toolbar {
+    padding-block: 0;
+}
+body.aq-toolbar-native-height #wpadminbar #wp-toolbar .ab-top-menu > li > .ab-item {
+    height: 32px;
+    min-height: 0;
+    line-height: 32px;
+}
+@media (max-width: 782px) {
+    body.aq-toolbar-native-height #wpadminbar #wp-toolbar .ab-top-menu > li > .ab-item {
+        height: 46px;
+        line-height: 46px;
+    }
+}
+
+@media (min-width: 783px) {
+    body.aquila-admin.aq-density-compact #wpadminbar #wp-toolbar {
+        padding-block: 0;
+    }
+    body.aquila-admin.aq-density-compact
+        #wpadminbar
+        .ab-top-menu
+        > li
+        > :is(.ab-item, .ab-empty-item) {
+        height: 28px;
+        margin-block: 1px;
+    }
+}
+
+@media (max-width: 782px) {
+    html.wp-toolbar {
+        --aq-toolbar-height: 46px !important;
+    }
+}

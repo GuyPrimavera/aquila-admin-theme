@@ -1,0 +1,19 @@
+/* Allow the Duplicate Post welcome notice's fixed-width logo/form to wrap on narrow screens. */
+body.aquila-admin #duplicate-post-notice {
+    flex-wrap: wrap;
+    box-sizing: border-box;
+    max-width: 100%;
+}
+body.aquila-admin #duplicate-post-notice > div {
+    flex: 1 1 220px;
+    min-width: 0;
+}
+body.aquila-admin #duplicate-post-notice input[type='email'] {
+    box-sizing: border-box;
+    max-width: 100%;
+}
+
+/* The vendor writes a fixed pink foreground directly onto this heading. */
+body.aquila-admin #duplicate-post-notice h1 {
+    color: var(--aq-text) !important;
+}
