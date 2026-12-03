@@ -90,6 +90,35 @@ const { session, writeResults } = require('./helpers.cjs');
                     }
                 );
             }
+        await check('Long translated dropdown options stay inside the personal form', async () => {
+            await page.setViewportSize({ width: 320, height: 900 });
+            await go('index.php?page=aquilaWorkspace');
+            const field = page.locator('#aq-pref-group_notices');
+            // Stress native option sizing independently of the runner's fonts and widget theme.
+            await field.locator('option[value=off]').evaluate((option) => {
+                option.textContent = Array(4).fill(option.textContent).join(' ');
+            });
+            await field.selectOption('off');
+            assert.equal(await field.inputValue(), 'off');
+            const bounds = await field.evaluate((element) => {
+                const form = element.closest('form');
+                const box = form.getBoundingClientRect();
+                const style = getComputedStyle(form);
+                const control = element.getBoundingClientRect();
+                return {
+                    left: control.left,
+                    right: control.right,
+                    innerLeft: box.left + parseFloat(style.paddingLeft),
+                    innerRight: box.right - parseFloat(style.paddingRight)
+                };
+            });
+            assert.ok(
+                bounds.left >= bounds.innerLeft - 1 && bounds.right <= bounds.innerRight + 1,
+                JSON.stringify(bounds)
+            );
+            await fits();
+            await field.selectOption('inherit');
+        });
         await context.setExtraHTTPHeaders({});
         await page.setViewportSize({ width: 1440, height: 1000 });
         await check(

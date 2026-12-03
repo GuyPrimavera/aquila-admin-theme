@@ -6,6 +6,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const base = process.env.AQUILA_TEST_URL;
 const engine = process.env.AQUILA_BROWSER || 'chromium';
+// Let WordPress's native preferences requests finish before navigating again in Firefox.
+const navigation = { waitUntil: engine === 'firefox' ? 'networkidle' : 'domcontentloaded' };
 if (
     !base ||
     !process.env.AQUILA_TEST_STORAGE ||
@@ -29,7 +31,25 @@ fs.mkdirSync(directory, { recursive: true });
     });
     const page = await context.newPage();
     let errors = [],
+        rejections = [],
         dialogs = 0;
+    await page.addInitScript(() => {
+        window.addEventListener('unhandledrejection', (event) => {
+            const reason = event.reason;
+            console.error(
+                'AQUILA_REJECTION ' +
+                    JSON.stringify({
+                        message: reason?.message || String(reason),
+                        code: reason?.code,
+                        stack: reason?.stack
+                    })
+            );
+        });
+    });
+    page.on('console', (message) => {
+        if (message.text().startsWith('AQUILA_REJECTION '))
+            rejections.push(JSON.parse(message.text().slice('AQUILA_REJECTION '.length)));
+    });
     page.on('pageerror', (error) => errors.push(error.message));
     page.on('dialog', async (dialog) => {
         if (dialog.type() === 'beforeunload') dialogs++;
@@ -43,14 +63,17 @@ fs.mkdirSync(directory, { recursive: true });
         )
             return;
         errors = [];
+        rejections = [];
         try {
             await run();
             assert.deepEqual(errors, []);
             results.push({ name, pass: true });
             console.log('PASS: ' + name);
         } catch (error) {
-            results.push({ name, pass: false, error: error.message });
+            results.push({ name, pass: false, error: error.message, rejections });
             console.log('FAIL: ' + name + ': ' + error.message);
+            if (rejections.length)
+                console.log('Unhandled rejections: ' + JSON.stringify(rejections));
             await page
                 .screenshot({ path: path.join(directory, 'failure-' + results.length + '.png') })
                 .catch(() => {});
@@ -59,7 +82,7 @@ fs.mkdirSync(directory, { recursive: true });
     async function go(url) {
         const response = await page.goto(base + '/wp-admin/' + url, {
             waitUntil:
-                engine === 'webkit' && url.startsWith('index.php')
+                engine === 'firefox' || (engine === 'webkit' && url.startsWith('index.php'))
                     ? 'networkidle'
                     : 'domcontentloaded'
         });
@@ -80,7 +103,7 @@ fs.mkdirSync(directory, { recursive: true });
     }
     async function save(selector = 'form.aq-settings-form input[type=submit]') {
         await Promise.all([
-            page.waitForNavigation({ waitUntil: 'domcontentloaded' }),
+            page.waitForNavigation(navigation),
             page.locator(selector).first().click()
         ]);
     }
@@ -155,7 +178,7 @@ fs.mkdirSync(directory, { recursive: true });
             buffer: Buffer.from(JSON.stringify(document))
         });
         const response = await Promise.all([
-            page.waitForNavigation({ waitUntil: 'domcontentloaded' }),
+            page.waitForNavigation(navigation),
             page.getByRole('button', { name: 'Preview import', exact: true }).click()
         ]);
         return response[0];
@@ -325,7 +348,7 @@ fs.mkdirSync(directory, { recursive: true });
             );
             await fits(800);
             await page.setViewportSize({ width: 1440, height: 1000 });
-            await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
+            await page.goto(base + '/', navigation);
             await page.waitForFunction(
                 () =>
                     document.querySelector('#wp-admin-bar-aquila-demo-a').parentElement.id ===
@@ -537,13 +560,13 @@ fs.mkdirSync(directory, { recursive: true });
             );
             assert.ok(await page.getByText('#123456', { exact: false }).count());
             await Promise.all([
-                page.waitForNavigation({ waitUntil: 'domcontentloaded' }),
+                page.waitForNavigation(navigation),
                 page.getByRole('button', { name: 'Apply reviewed import', exact: true }).click()
             ]);
             assert.equal(await value('--aq-primary'), '#123456');
             assert.ok(await page.locator('.aq-backup-row').count());
             await Promise.all([
-                page.waitForNavigation({ waitUntil: 'domcontentloaded' }),
+                page.waitForNavigation(navigation),
                 page.locator('.aq-backup-row input[type=submit]').first().click()
             ]);
             assert.notEqual(await value('--aq-primary'), '#123456');
@@ -561,12 +584,12 @@ fs.mkdirSync(directory, { recursive: true });
             const radius = await other.locator('#menu_width').inputValue();
             await other.locator('#menu_width').fill(radius === '232' ? '240' : '232');
             await Promise.all([
-                other.waitForNavigation({ waitUntil: 'domcontentloaded' }),
+                other.waitForNavigation(navigation),
                 other.locator('form.aq-settings-form input[type=submit]').first().click()
             ]);
             await other.close();
             const response = await Promise.all([
-                page.waitForNavigation({ waitUntil: 'domcontentloaded' }),
+                page.waitForNavigation(navigation),
                 page.getByRole('button', { name: 'Apply reviewed import', exact: true }).click()
             ]);
             assert.equal(response[0].status(), 409);
@@ -589,7 +612,7 @@ fs.mkdirSync(directory, { recursive: true });
             await page.locator('.aq-reset-form > summary').click();
             await page.locator('[name=confirm_reset]').check();
             await Promise.all([
-                page.waitForNavigation({ waitUntil: 'domcontentloaded' }),
+                page.waitForNavigation(navigation),
                 page.getByRole('button', { name: 'Reset this section', exact: true }).click()
             ]);
             await go('options-general.php?page=aquilaSettings');

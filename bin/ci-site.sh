@@ -31,5 +31,7 @@ cat > "$site/wp-content/mu-plugins/aquila-ci.php" <<'PHP'
 add_filter('pre_wp_mail', '__return_false');
 add_filter('automatic_updater_disabled', '__return_true');
 add_filter('action_scheduler_allow_async_request_runner', '__return_false');
+// Test the requested integration screen, not WooCommerce's first-admin-visit redirect.
+add_filter('woocommerce_prevent_automatic_wizard_redirect', '__return_true');
 PHP
 nohup env PHP_CLI_SERVER_WORKERS=4 php -S 127.0.0.1:8080 -t "$site" >/tmp/aquila-server.log 2>&1 &

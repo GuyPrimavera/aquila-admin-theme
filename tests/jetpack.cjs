@@ -49,6 +49,11 @@ const fixture = JSON.parse(fs.readFileSync(process.env.AQUILA_TEST_FIXTURE));
         });
         await page.setViewportSize({ width: 1440, height: 1000 });
         await page.goto(route, { waitUntil: 'domcontentloaded', timeout: 60000 });
+        assert.equal(
+            new URL(page.url()).searchParams.get('page'),
+            'my-jetpack',
+            'The requested Jetpack page must not be redirected to another plugin'
+        );
         await app.waitFor({ state: 'visible' });
         await page.getByText("You're working in Offline Mode", { exact: true }).waitFor();
         // Native controls, rather than a particular REST transport, define page readiness.
