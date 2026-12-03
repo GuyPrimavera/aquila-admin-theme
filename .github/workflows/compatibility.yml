@@ -259,5 +259,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: All required release checks must succeed
-        env: {RESULTS: '${{ join(needs.*.result, ",") }}'}
+        env:
+          RESULTS: ${{ join(needs.*.result, ',') }}
         run: test "$RESULTS" = "success,success,success,success,success,success"
