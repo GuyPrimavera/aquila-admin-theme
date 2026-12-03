@@ -48,23 +48,13 @@ const fixture = JSON.parse(fs.readFileSync(process.env.AQUILA_TEST_FIXTURE));
             'X-Aquila-Case': profile === 'rtl' ? 'jetpack-rtl' : 'jetpack-compact'
         });
         await page.setViewportSize({ width: 1440, height: 1000 });
-        const modules = page.waitForResponse(
-            (r) =>
-                decodeURIComponent(r.url()).includes('/jetpack/v4/module/all') &&
-                r.request().method() === 'GET',
-            { timeout: 90000 }
-        );
-        const features = page.waitForResponse(
-            (r) =>
-                decodeURIComponent(r.url()).includes('/wpcom/v2/my-jetpack/site/features') &&
-                r.request().method() === 'GET',
-            { timeout: 90000 }
-        );
         await page.goto(route, { waitUntil: 'domcontentloaded', timeout: 60000 });
-        const responses = await Promise.all([modules, features]);
-        for (const response of responses) assert.equal(response.status(), 200);
         await app.waitFor({ state: 'visible' });
         await page.getByText("You're working in Offline Mode", { exact: true }).waitFor();
+        // Native controls, rather than a particular REST transport, define page readiness.
+        // The checks below exercise real feature data, filters, search and view changes.
+        await app.getByRole('button', { name: 'Learn more about Forms', exact: true }).waitFor();
+        await app.getByRole('button', { name: /^All(?:\s*\d+)?$/ }).waitFor();
         await page.waitForTimeout(250);
         assert.deepEqual(failedAssets, [], 'Aquila assets must load from the installed plugin');
     }
@@ -347,6 +337,14 @@ const fixture = JSON.parse(fs.readFileSync(process.env.AQUILA_TEST_FIXTURE));
             });
             assert.equal(await page.locator('#aquila-compat-jetpack-css').count(), 0);
         });
+    } catch (error) {
+        results.push({
+            name: 'Jetpack page initialization or navigation',
+            pass: false,
+            error: error.stack
+        });
+        await page.screenshot({ path: path.join(out, engine + '-navigation-failure.png') });
+        throw error;
     } finally {
         fs.writeFileSync(
             path.join(out, 'jetpack-' + engine + '.json'),

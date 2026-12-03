@@ -306,8 +306,15 @@ if ( in_array( $aquila_test_case, array( 'visual-light', 'visual-dark', 'visual-
 		3
 	);
 }
-if ( in_array( $aquila_test_case, array( 'locale-it_IT', 'locale-en_US', 'locale-en_GB', 'locale-ar' ), true ) ) {
-	$aquila_fixture_locale = substr( $aquila_test_case, 7 );
+$aquila_fixture_locales = array(
+	'locale-it_it' => 'it_IT',
+	'locale-en_us' => 'en_US',
+	'locale-en_gb' => 'en_GB',
+	'locale-ar'    => 'ar',
+);
+if ( isset( $aquila_fixture_locales[ $aquila_test_case ] ) ) {
+	// sanitize_key() lowercases the request case; WordPress locale IDs retain their region case.
+	$aquila_fixture_locale = $aquila_fixture_locales[ $aquila_test_case ];
 	if ( 'ar' === $aquila_fixture_locale ) {
 		add_action(
 			'init',

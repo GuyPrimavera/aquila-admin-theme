@@ -29,6 +29,8 @@ module.exports = defineConfig({
     },
     use: {
         browserName: 'chromium',
+        // Match grayscale text in the reviewed baselines across Linux fontconfig defaults.
+        launchOptions: { args: ['--disable-lcd-text'] },
         locale: 'en-US',
         colorScheme: 'light',
         reducedMotion: 'reduce',
