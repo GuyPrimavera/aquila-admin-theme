@@ -1,10 +1,21 @@
 <?php
-/** Optional, capability-aware analytics providers. No tracking or remote calls at startup. */
+/**
+ * Optional, capability-aware analytics providers. No tracking or remote calls at startup.
+ *
+ * @package Aquila_Admin_Theme
+ */
+
 namespace Aquila\Admin;
 
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * Expose allowlisted analytics integrations.
+ */
 final class Analytics {
+	/**
+	 * Return the available analytics provider definitions.
+	 */
 	public static function providers() {
 		$providers = array();
 		if ( defined( 'GOOGLESITEKIT_VERSION' ) ) {
@@ -33,6 +44,9 @@ final class Analytics {
 		);
 	}
 
+	/**
+	 * Return the permitted choices for this control.
+	 */
 	public static function choices() {
 		$choices = array();
 		foreach ( self::providers() as $id => $provider ) {
@@ -41,6 +55,9 @@ final class Analytics {
 		return $choices;
 	}
 
+	/**
+	 * Render the component for the current user.
+	 */
 	public static function render() {
 		$id        = Settings::get( 'aquilaWorkspaceSettings', 'analytics_provider' );
 		$providers = self::providers();

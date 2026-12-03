@@ -1,5 +1,10 @@
 <?php
-/** Code-review regressions. Disposable local databases only. */
+/**
+ * Code-review regressions. Disposable local databases only.
+ *
+ * @package Aquila_Admin_Theme
+ */
+
 use Aquila\Admin\Analytics;
 use Aquila\Admin\Appearance;
 use Aquila\Admin\Backups;
@@ -15,12 +20,12 @@ if ( ! defined( 'WP_CLI' ) || ! WP_CLI || '1' !== getenv( 'AQUILA_TEST_SITE' ) |
 $checks   = 0;
 $assert   = static function ( $ok, $message ) use ( &$checks ) {
 	if ( ! $ok ) {
-		throw new RuntimeException( $message );
+		throw new RuntimeException( esc_html( $message ) );
 	}
 	++$checks;
 };
-$invoke   = static function ( $class, $method, ...$args ) {
-	$reflection = new ReflectionMethod( $class, $method );
+$invoke   = static function ( $class_name, $method, ...$args ) {
+	$reflection = new ReflectionMethod( $class_name, $method );
 	$reflection->setAccessible( true );
 	return $reflection->invoke( null, ...$args );
 };
@@ -53,9 +58,10 @@ $state                      = static function ( $changes ) use ( $token ) {
 };
 try {
 	$loaded = AQUILA_ADMIN_THEME_FILE;
+	// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_set_error_handler -- Convert PHP diagnostics into failures in this guarded regression test.
 	set_error_handler(
 		static function ( $level, $message ) {
-			throw new RuntimeException( $message );
+			throw new RuntimeException( esc_html( $message ) );
 		}
 	);
 	try {
@@ -63,11 +69,11 @@ try {
 	} finally {
 		restore_error_handler();
 	}
-	$assert( $loaded === AQUILA_ADMIN_THEME_FILE, 'Loading the bootstrap twice must be harmless.' );
+	$assert( AQUILA_ADMIN_THEME_FILE === $loaded, 'Loading the bootstrap twice must be harmless.' );
 	$palettes                                   = Appearance::presets();
 	$original_accent                            = $palettes['light']['aquila_primary_colour'];
 	$palettes['light']['aquila_primary_colour'] = '#010203';
-	$assert( $original_accent === Appearance::presets()['light']['aquila_primary_colour'], 'Returned palettes must not expose mutable cached references.' );
+	$assert( Appearance::presets()['light']['aquila_primary_colour'] === $original_accent, 'Returned palettes must not expose mutable cached references.' );
 	$allowed = static function ( $url ) {
 		return Compatibility::action_allowed(
 			array(
@@ -121,7 +127,7 @@ try {
 	$assert( 'none' === Settings::get( 'aquilaWorkspaceSettings', 'analytics_provider' ), 'Unavailable provider has a safe effective fallback.' );
 	$assert( 'late-review' === get_option( 'aquilaWorkspaceSettings' )['analytics_provider'], 'Unavailable provider must remain stored.' );
 	$broken_provider = static function () {
-		throw new RuntimeException( 'Unavailable provider' );
+		throw new RuntimeException( esc_html( 'Unavailable provider' ) );
 	};
 	add_filter( 'aquila_analytics_providers', $broken_provider );
 	try {
@@ -185,8 +191,10 @@ try {
 	set_transient( $transient, $partial, 60 );
 	$merged = $invoke( Backups::class, 'import_state', $token )['changes']['aquilaAppearanceSettings'];
 	$assert( $merged['radius'] === $legacy['radius'], 'Unchanged malformed historical fields must be preserved.' );
+	// phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_serialize -- Compare trusted in-memory fixtures without deserializing external input.
 	$assert( serialize( $merged['extension'] ) === serialize( $legacy['extension'] ), 'Omitted extension data must survive preview normalization.' );
-	$assert( Settings::raw( 'aquilaAppearanceSettings' ) == $legacy, 'Reading a preview must not rewrite settings.' );
+	// phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_serialize -- Compare trusted persisted fixtures by value without requiring identical object instances.
+	$assert( serialize( Settings::raw( 'aquilaAppearanceSettings' ) ) === serialize( $legacy ), 'Reading a preview must not rewrite settings.' );
 	update_option( 'aquilaAppearanceSettings', $raw );
 	$valid = $state(
 		array(
@@ -210,7 +218,7 @@ try {
 	update_option( 'aquilaLogoSettings', array( 'logo_url' => 'https://example.test/original' ) );
 	$fail = static function () {
 		update_option( 'aquilaLogoSettings', array( 'logo_url' => 'https://example.test/concurrent' ) );
-		throw new RuntimeException( 'Simulated failed second write' );
+		throw new RuntimeException( esc_html( 'Simulated failed second write' ) );
 	};
 	add_filter( 'pre_update_option_aquilaColourSettings', $fail );
 	try {
@@ -241,7 +249,7 @@ try {
 			}
 		};
 	$fail         = static function () {
-		throw new RuntimeException( 'Simulated second-write failure' );
+		throw new RuntimeException( esc_html( 'Simulated second-write failure' ) );
 	};
 	add_action( 'updated_option', $external, 10, 3 );
 	add_filter( 'pre_update_option_aquilaColourSettings', $fail );
@@ -276,7 +284,7 @@ try {
 		$extended['extension_object'] = (object) array( 'json' => '{"path":"C:\\\\review"}' );
 		update_user_meta( $admin->ID, Workspace::meta_key(), map_deep( $extended, 'addslashes_strings_only' ) );
 		$assert( true === $invoke( Workspace::class, 'store', array( 'density' => 'compact' ), false ), 'Preference write must succeed.' );
-		$assert( $extended['extension_path'] === Workspace::raw()['extension_path'], 'Saving preferences must not strip backslashes from extension data.' );
+		$assert( Workspace::raw()['extension_path'] === $extended['extension_path'], 'Saving preferences must not strip backslashes from extension data.' );
 		$assert( Settings::values_equal( $extended['extension_object'], Workspace::raw()['extension_object'] ), 'Object extension preferences must be verified by value.' );
 		$assert( true === $invoke( Workspace::class, 'store', array( 'density' => 'compact' ), false ), 'No-op preference save is successful.' );
 		$fail_meta = static function ( $check, $id, $key ) {
@@ -325,7 +333,7 @@ try {
 		$latent = get_option( 'aquilaColourSettings' );
 		$assert( true === Network::apply( $policy, Network::hash() ), 'Network policy fixture must save.' );
 		$assert( 'import_stale' === $invoke( Backups::class, 'import_state', $token )->get_error_code(), 'A new network lock must invalidate the site import preview.' );
-		$assert( $latent === get_option( 'aquilaColourSettings' ), 'A new lock must retain the latent site palette.' );
+		$assert( get_option( 'aquilaColourSettings' ) === $latent, 'A new lock must retain the latent site palette.' );
 		$valid = array(
 			'token'  => hash( 'sha256', $token ),
 			'hash'   => Network::hash(),

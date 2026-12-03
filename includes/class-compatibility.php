@@ -1,15 +1,29 @@
 <?php
-/** Optional plugin adapters and visibility checks. Access remains owned by WordPress. */
+/**
+ * Optional plugin adapters and visibility checks. Access remains owned by WordPress.
+ *
+ * @package Aquila_Admin_Theme
+ */
+
 namespace Aquila\Admin;
 
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * Coordinate native screens and third-party integrations.
+ */
 final class Compatibility {
+	/**
+	 * Determine whether WordPress recovery mode is active.
+	 */
 	public static function recovering() {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only recovery view; no option is changed.
 		return is_admin() && isset( $_GET['aquila_native'] ) && '1' === $_GET['aquila_native'] && current_user_can( 'manage_options' );
 	}
 
+	/**
+	 * Determine whether the current screen is excluded from content styling.
+	 */
 	public static function excluded() {
 		if ( self::recovering() ) {
 			return true;
@@ -21,11 +35,16 @@ final class Compatibility {
 		return $screen && ! in_array( $screen->id, array( 'settings_page_aquilaSettings', 'dashboard_page_aquilaWorkspace' ), true ) && in_array( $screen->id, Settings::get( 'aquilaWorkspaceSettings', 'excluded_screens' ), true );
 	}
 
-	/** Custom page colours are on by default; switching off restores native content styling. */
+	/**
+	 * Custom page colours are on by default; switching off restores native content styling.
+	 */
 	public static function content_native() {
 		return ! Settings::on( 'full_color' );
 	}
 
+	/**
+	 * Return the supported compatibility screen definitions.
+	 */
 	public static function screens() {
 		$screens = array(
 			'dashboard'          => __( 'Dashboard', 'aquila-admin-theme' ),
@@ -56,6 +75,11 @@ final class Compatibility {
 		return $screens;
 	}
 
+	/**
+	 * Check whether a supplied admin action is permitted.
+	 *
+	 * @param array $item Action definition.
+	 */
 	public static function action_allowed( $item ) {
 		if ( ! is_array( $item ) || ! isset( $item['label'], $item['url'], $item['capability'] ) || ! is_string( $item['label'] ) || ! is_string( $item['url'] ) || ! is_string( $item['capability'] ) || ! current_user_can( $item['capability'] ) ) {
 			return false;
@@ -83,7 +107,11 @@ final class Compatibility {
 		return (bool) apply_filters( 'aquila_workspace_action_allowed', true, $item );
 	}
 
-	/** Shortcuts stay within the current site's or current user's canonical admin area. */
+	/**
+	 * Shortcuts stay within the current site's or current user's canonical admin area.
+	 *
+	 * @param string $destination Proposed administration destination.
+	 */
 	private static function admin_destination( $destination ) {
 		$url = wp_parse_url( $destination );
 		if ( ! is_array( $url ) || ! isset( $url['scheme'], $url['host'], $url['path'] ) || ! in_array( strtolower( $url['scheme'] ), array( 'http', 'https' ), true ) || isset( $url['user'] ) || isset( $url['pass'] ) || false !== strpos( rawurldecode( $url['path'] ), '..' ) || false !== strpos( $url['path'], '\\' ) ) {
@@ -103,11 +131,16 @@ final class Compatibility {
 		return false;
 	}
 
+	/**
+	 * Return the active plugin slugs, including network plugins.
+	 */
 	private static function active_plugins() {
 		return array_merge( (array) get_option( 'active_plugins', array() ), array_keys( (array) get_site_option( 'active_sitewide_plugins', array() ) ) );
 	}
 
-	/** Allowlisted integrations only; never enumerate unrelated installed plugins. */
+	/**
+	 * Allowlisted integrations only; never enumerate unrelated installed plugins.
+	 */
 	public static function support_versions() {
 		$known    = array(
 			'woocommerce/woocommerce.php'         => 'WooCommerce',
@@ -136,6 +169,9 @@ final class Compatibility {
 		return $versions;
 	}
 
+	/**
+	 * Load the assets needed by compatible toolbar controls.
+	 */
 	public static function toolbar_assets() {
 		$active = self::active_plugins();
 		foreach ( array(
@@ -147,6 +183,11 @@ final class Compatibility {
 		}
 	}
 
+	/**
+	 * Enqueue this component's assets for the current screen.
+	 *
+	 * @param string $hook Current administration screen hook.
+	 */
 	public static function assets( $hook ) {
 		$active = self::active_plugins();
 		self::toolbar_assets();
@@ -194,6 +235,9 @@ final class Compatibility {
 		do_action( 'aquila_compatibility_assets', $hook );
 	}
 
+	/**
+	 * Return the selectors used for compatible notices.
+	 */
 	public static function notice_selectors() {
 		// Explicit, optional offers only. Do not select all notices or vendor wrappers.
 		$selectors = apply_filters( 'aquila_groupable_notice_selectors', array( '#duplicate-post-notice', '#wpforms-notice-bar', '.astra-notice-wrapper[id$="-optin-notice"]', '[data-aquila-notice="information"]', '[data-aquila-notice="promotion"]' ) );

@@ -1,10 +1,21 @@
 <?php
-/** Palette presets and effective display choices; saved branding is never rewritten. */
+/**
+ * Palette presets and effective display choices; saved branding is never rewritten.
+ *
+ * @package Aquila_Admin_Theme
+ */
+
 namespace Aquila\Admin;
 
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * Resolve appearance palettes and generate their CSS.
+ */
 final class Appearance {
+	/**
+	 * Return the default palette for dark surfaces.
+	 */
 	public static function dark_defaults() {
 		return array(
 			'aquila_primary_colour'      => '#a28cff',
@@ -27,6 +38,9 @@ final class Appearance {
 		);
 	}
 
+	/**
+	 * Return the bundled colour presets.
+	 */
 	public static function presets() {
 		static $presets = null;
 		if ( null !== $presets ) {
@@ -301,18 +315,30 @@ final class Appearance {
 		return $presets;
 	}
 
-	/** One site palette applies everywhere, including accounts with old mode preferences. */
-	// phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter -- Preserve the integration signature.
-	public static function mode( $personal = true ) {
+	/**
+	 * One site palette applies everywhere, including accounts with old mode preferences.
+	 *
+	 * @param bool $personal Whether to apply personal preferences.
+	 */
+	public static function mode( $personal = true ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter -- Preserve the public integration signature.
 		return 'brand';
 	}
 
-	// phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter -- Preserve the integration signature.
-	public static function colour( $key, $personal = true ) {
+	/**
+	 * Resolve a validated colour for the requested role.
+	 *
+	 * @param string $key Setting or destination identifier.
+	 * @param bool   $personal Whether to apply personal preferences.
+	 */
+	public static function colour( $key, $personal = true ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter -- Preserve the public integration signature.
 		return Settings::get( 'aquilaColourSettings', $key );
 	}
 
-	/** Native controls should follow the effective surface, including dark brand presets. */
+	/**
+	 * Native controls should follow the effective surface, including dark brand presets.
+	 *
+	 * @param string $colour Validated colour value.
+	 */
 	public static function colour_scheme( $colour ) {
 		if ( ! is_string( $colour ) || ! preg_match( '/^#(?:[a-f0-9]{3}|[a-f0-9]{6})$/i', $colour ) ) {
 			return 'light';
@@ -332,12 +358,22 @@ final class Appearance {
 		return $luminance < 0.179 ? 'dark' : 'light';
 	}
 
-	/** Retained for integrations; device preferences no longer activate a second palette. */
-	// phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter -- Preserve the integration signature.
-	public static function system_css( $scope, $personal = true, $page_colours = true ) {
+	/**
+	 * Retained for integrations; device preferences no longer activate a second palette.
+	 *
+	 * @param string $scope CSS or request scope.
+	 * @param bool   $personal Whether to apply personal preferences.
+	 * @param bool   $page_colours Whether to include page surface colours.
+	 */
+	public static function system_css( $scope, $personal = true, $page_colours = true ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter -- Preserve the public integration signature.
 		return '';
 	}
 
+	/**
+	 * Map a setting name to its CSS custom property.
+	 *
+	 * @param string $key Setting or destination identifier.
+	 */
 	public static function token( $key ) {
 		$name = str_replace( array( 'aquila_', '_colour' ), '', $key );
 		$map  = array(
@@ -349,7 +385,9 @@ final class Appearance {
 		return $map[ $name ] ?? str_replace( '_', '-', $name );
 	}
 
-	/** Labels use the same stable IDs as the palettes supplied to the preview. */
+	/**
+	 * Labels use the same stable IDs as the palettes supplied to the preview.
+	 */
 	public static function preset_labels() {
 		return array(
 			'light'      => __( 'Aquila purple', 'aquila-admin-theme' ),
@@ -375,6 +413,9 @@ final class Appearance {
 		);
 	}
 
+	/**
+	 * Render the preview of a proposed settings change.
+	 */
 	public static function preview() {
 		echo '<div class="aq-appearance-tools"><h2 id="aq-presets-heading">' . esc_html__( 'Choose your colours', 'aquila-admin-theme' ) . '</h2><p class="description">' . esc_html__( 'Choose one preset, then adjust any colours below to make it your own. Light and dark presets use the same settings. Select Save Changes to apply your palette.', 'aquila-admin-theme' ) . '</p><div class="aq-preset-grid" role="group" aria-labelledby="aq-presets-heading" hidden>';
 		foreach ( self::preset_labels() as $id => $label ) {

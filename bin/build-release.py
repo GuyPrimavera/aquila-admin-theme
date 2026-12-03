@@ -7,6 +7,7 @@ import re
 import subprocess
 import sys
 import zipfile
+from release_files import approved_files
 
 ROOT = Path(__file__).resolve().parents[1]
 subprocess.run([sys.executable, str(ROOT / 'bin/check-dashes.py')], check=True)
@@ -27,10 +28,10 @@ for heading in re.findall(r'^= (\d+\.\d+(?:\.\d+)?)', (ROOT / 'readme.txt').read
     if version_tuple(heading) > version_tuple(version):
         raise SystemExit('Readme contains an unreleased newer-version heading: ' + heading)
 
-files = [ROOT / name for name in ('aquila-admin-theme.php', 'readme.txt', 'README.md')]
-for directory, suffixes in [('includes', {'.php'}), ('assets', {'.css', '.js', '.svg'}), ('lang', {'.pot', '.po', '.mo'}), ('images', {'.png', '.jpg', '.jpeg', '.svg', '.webp'})]:
-    files += [p for p in (ROOT / directory).rglob('*') if p.is_file() and p.suffix in suffixes]
-files += [p for p in ROOT.glob('LICENSE*') if p.is_file()]
+try:
+    files = approved_files(ROOT)
+except ValueError as error:
+    raise SystemExit(str(error)) from error
 for dependency in re.findall(r"require_once __DIR__ \. '(/[^']+)'", bootstrap):
     if ROOT / dependency.lstrip('/') not in files:
         raise SystemExit('Missing bootstrap dependency: ' + dependency)
@@ -38,10 +39,9 @@ output = args.output or ROOT / 'build' / ('aquila-admin-theme-' + version + '.zi
 output.parent.mkdir(parents=True, exist_ok=True)
 with zipfile.ZipFile(output, 'w', compression=zipfile.ZIP_DEFLATED) as archive:
     for source in sorted(set(files)):
-        if source.is_symlink() or not source.resolve().is_relative_to(ROOT):
-            raise SystemExit('Refusing an external or symlinked runtime file: ' + str(source))
         item = zipfile.ZipInfo('aquila-admin-theme/' + source.relative_to(ROOT).as_posix(), date_time=(1980, 1, 1, 0, 0, 0))
         item.compress_type = zipfile.ZIP_DEFLATED
+        item.create_system = 3
         item.external_attr = 0o100644 << 16
         archive.writestr(item, source.read_bytes())
 print(f'Built {output} ({len(set(files))} runtime files, version {version}).')

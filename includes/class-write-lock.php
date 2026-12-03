@@ -1,12 +1,30 @@
 <?php
-/** Coordinate settings mutations across requests on the same WordPress network. */
+/**
+ * Coordinate settings mutations across requests on the same WordPress network.
+ *
+ * @package Aquila_Admin_Theme
+ */
+
 namespace Aquila\Admin;
 
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * Serialize settings mutations across concurrent database connections.
+ */
 final class Write_Lock {
+	/**
+	 * Name of the lock held by this connection.
+	 *
+	 * @var string
+	 */
 	private static $held = '';
 
+	/**
+	 * Acquire the connection-owned lock for settings mutations.
+	 *
+	 * @param string $busy_code Error code returned when the settings lock is busy.
+	 */
 	public static function acquire( $busy_code = 'settings_busy' ) {
 		global $wpdb;
 
@@ -33,6 +51,9 @@ final class Write_Lock {
 		return true;
 	}
 
+	/**
+	 * Release the settings lock held by this database connection.
+	 */
 	public static function release() {
 		global $wpdb;
 		if ( self::$held ) {
@@ -42,6 +63,12 @@ final class Write_Lock {
 		}
 	}
 
+	/**
+	 * Execute a settings operation while holding the write lock.
+	 *
+	 * @param callable $operation Operation to execute under the settings lock.
+	 * @param string   $busy_code Error code returned when the settings lock is busy.
+	 */
 	public static function run( callable $operation, $busy_code = 'settings_busy' ) {
 		$lock = self::acquire( $busy_code );
 		if ( is_wp_error( $lock ) ) {

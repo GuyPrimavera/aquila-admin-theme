@@ -1,5 +1,10 @@
 <?php
-/** Regression coverage for the single-palette settings UI and backed-up factory reset. */
+/**
+ * Regression coverage for the single-palette settings UI and backed-up factory reset.
+ *
+ * @package Aquila_Admin_Theme
+ */
+
 use Aquila\Admin\Appearance;
 use Aquila\Admin\Backups;
 use Aquila\Admin\Plugin;
@@ -24,7 +29,7 @@ $prefs        = Workspace::raw();
 $checks       = 0;
 $assert       = static function ( $ok, $message ) use ( &$checks ) {
 	if ( ! $ok ) {
-		throw new RuntimeException( $message ); }
+		throw new RuntimeException( esc_html( $message ) ); }
 	++$checks;
 };
 $block_backup = static function ( $next, $old ) {
@@ -32,16 +37,24 @@ $block_backup = static function ( $next, $old ) {
 };
 $block_write  = static function ( $option ) {
 	if ( 'aquilaColourSettings' === $option ) {
-		throw new RuntimeException( 'Simulated storage failure.' );
+		throw new RuntimeException( esc_html( 'Simulated storage failure.' ) );
 	}
 };
 try {
 	$schema = Settings::schema();
 	$assert( ! isset( $schema['aquilaDarkColourSettings'] ) && ! isset( $schema['aquilaWorkspaceSettings']['default_mode'] ) && ! isset( $schema['aquilaWorkspaceSettings']['toolbar_order'] ) && ! isset( $schema['aquilaAppearanceSettings']['radius'] ) && ! isset( $schema['aquilaAppearanceSettings']['show_brand'] ), 'Removed settings must not be registered or imported.' );
-	$legacy_import = Backups::prepare_import( wp_json_encode( array( 'format' => 'aquila-settings', 'schema' => 1, 'settings' => array( 'aquilaAppearanceSettings' => array( 'full_color' => 0 ) ) ) ) );
+	$legacy_import = Backups::prepare_import(
+		wp_json_encode(
+			array(
+				'format'   => 'aquila-settings',
+				'schema'   => 1,
+				'settings' => array( 'aquilaAppearanceSettings' => array( 'full_color' => 0 ) ),
+			)
+		)
+	);
 	$assert( ! is_wp_error( $legacy_import ) && 0 === $legacy_import['aquilaColourSettings']['full_color'], 'Older exports must import the page-colour choice into its new group.' );
-	foreach ( array_keys( Settings::tabs() ) as $tab ) {
-		$assert( 'darkcolours' !== $tab, 'Dark colours must not have a tab.' ); }
+	foreach ( array_keys( Settings::tabs() ) as $aquila_tab ) {
+		$assert( 'darkcolours' !== $aquila_tab, 'Dark colours must not have a tab.' ); }
 	update_option(
 		'aquilaAppearanceSettings',
 		array(
@@ -77,8 +90,21 @@ try {
 	);
 	Plugin::settings_link( $bar );
 	$assert( 'wp-logo' === $bar->get_node( 'aquila-settings' )->parent, 'The settings shortcut must be under the WordPress logo.' );
-	$bar->add_node( array( 'id' => 'wp-logo-external', 'parent' => 'wp-logo', 'group' => true ) );
-	$bar->add_node( array( 'id' => 'test-link', 'parent' => 'wp-logo-external', 'href' => 'https://example.test/help', 'meta' => array( 'target' => '_blank' ) ) );
+	$bar->add_node(
+		array(
+			'id'     => 'wp-logo-external',
+			'parent' => 'wp-logo',
+			'group'  => true,
+		)
+	);
+	$bar->add_node(
+		array(
+			'id'     => 'test-link',
+			'parent' => 'wp-logo-external',
+			'href'   => 'https://example.test/help',
+			'meta'   => array( 'target' => '_blank' ),
+		)
+	);
 	Plugin::relocate_brand_menu( $bar );
 	$assert( ! $bar->get_node( 'wp-logo' ) && 'aquila-brand-menu-source' === $bar->get_node( 'aquila-settings' )->parent, 'The WordPress menu must move out of the admin toolbar.' );
 	$assert( 'aquila-brand-menu-source' === $bar->get_node( 'wp-logo-external' )->parent && 'wp-logo-external' === $bar->get_node( 'test-link' )->parent && '_blank' === $bar->get_node( 'test-link' )->meta['target'], 'Moving the menu must preserve nested links and metadata.' );

@@ -1,38 +1,64 @@
 <?php
-/** Personal shortcut order, progressive pins and native WordPress commands. */
+/**
+ * Personal shortcut order, progressive pins and native WordPress commands.
+ *
+ * @package Aquila_Admin_Theme
+ */
+
 namespace Aquila\Admin;
 
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * Personalize accessible toolbar destinations.
+ */
 final class Toolbar {
+	/**
+	 * Register the WordPress hooks for this component.
+	 */
 	public static function boot() {
 		// Registered after policy plugins: move only nodes that still exist and are reachable.
 		add_action( 'wp_before_admin_bar_render', array( __CLASS__, 'personalize' ), PHP_INT_MAX );
 		add_action( 'admin_bar_menu', array( __CLASS__, 'environment' ), 9999 );
 	}
 
+	/**
+	 * Return the cache key for the toolbar destination catalog.
+	 */
 	public static function catalog_key() {
 		return 'aquila_toolbar_' . get_current_blog_id() . '_' . get_current_user_id();
 	}
 
+	/**
+	 * Read the cached toolbar destination catalog.
+	 */
 	public static function catalog() {
 		$items = get_transient( self::catalog_key() );
 		return is_array( $items ) ? array_filter( $items, 'is_string' ) : array();
 	}
 
-	/** Use the full accessible core count label once, rather than duplicating its visible count. */
+	/**
+	 * Use the full accessible core count label once, rather than duplicating its visible count.
+	 *
+	 * @param object $node Toolbar node definition.
+	 */
 	public static function label( $node ) {
 		$title = (string) $node->title;
 		if ( in_array( $node->id, array( 'comments', 'updates' ), true ) && preg_match( '~<span\b[^>]*\bclass=(["\'])[^"\']*\bscreen-reader-text\b[^"\']*\1[^>]*>(.*?)</span>~is', $title, $match ) ) {
 			$title = $match[2];
 		}
-		$label = trim( wp_strip_all_tags( $title ) );
+		$label = trim( wp_strip_all_tags( $title ), " \n\r\t\v\x00" );
 		if ( ! $label && isset( $node->meta['title'] ) ) {
-			$label = trim( wp_strip_all_tags( $node->meta['title'] ) );
+			$label = trim( wp_strip_all_tags( $node->meta['title'] ), " \n\r\t\v\x00" );
 		}
 		return $label ? html_entity_decode( $label, ENT_QUOTES, 'UTF-8' ) : __( 'Plugin shortcut', 'aquila-admin-theme' );
 	}
 
+	/**
+	 * Resolve a permitted toolbar destination.
+	 *
+	 * @param string $key Setting or destination identifier.
+	 */
 	public static function choice( $key ) {
 		if ( 'toolbar_order' === $key ) {
 			return Workspace::get( 'toolbar_custom' ) ? Workspace::get( $key ) : array();
@@ -43,6 +69,9 @@ final class Toolbar {
 		return Workspace::get( 'toolbar_custom' ) ? Workspace::get( $key ) : Settings::get( 'aquilaWorkspaceSettings', $key );
 	}
 
+	/**
+	 * Return the toolbar node used for grouped shortcuts.
+	 */
 	public static function more_node() {
 		return array(
 			'id'    => 'aquila-more',
@@ -54,6 +83,12 @@ final class Toolbar {
 		);
 	}
 
+	/**
+	 * Determine whether a toolbar node has a visible parent chain.
+	 *
+	 * @param object $node Toolbar node definition.
+	 * @param array  $nodes Toolbar node collection.
+	 */
 	private static function reachable( $node, $nodes ) {
 		$seen = array();
 		while ( $node->parent && ! in_array( $node->parent, array( 'root-default', 'top-secondary' ), true ) ) {
@@ -66,6 +101,9 @@ final class Toolbar {
 		return true;
 	}
 
+	/**
+	 * Apply the current user's toolbar preferences.
+	 */
 	public static function personalize() {
 		global $wp_admin_bar;
 		if ( ! Plugin::active() || ! $wp_admin_bar instanceof \WP_Admin_Bar ) {
@@ -132,6 +170,11 @@ final class Toolbar {
 		}
 	}
 
+	/**
+	 * Add the environment indicator to the toolbar.
+	 *
+	 * @param \WP_Admin_Bar $bar WordPress toolbar instance.
+	 */
 	public static function environment( $bar ) {
 		if ( Plugin::active() && Settings::get( 'aquilaWorkspaceSettings', 'environment_badge' ) ) {
 			$environment = wp_get_environment_type();
@@ -153,6 +196,9 @@ final class Toolbar {
 		}
 	}
 
+	/**
+	 * Return the permitted command-palette destinations.
+	 */
 	public static function commands() {
 		$commands = array(
 			array(

@@ -1,10 +1,21 @@
 <?php
-/** Real site data with native dashboard forms and capability-aware actions. */
+/**
+ * Real site data with native dashboard forms and capability-aware actions.
+ *
+ * @package Aquila_Admin_Theme
+ */
+
 namespace Aquila\Admin;
 
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * Render capability-aware administration dashboard panels.
+ */
 final class Dashboard {
+	/**
+	 * Return the enabled dashboard panel definitions.
+	 */
 	public static function widget_panels() {
 		return array(
 			'performance' => 'publishing',
@@ -13,11 +24,17 @@ final class Dashboard {
 		);
 	}
 
+	/**
+	 * Register the WordPress hooks for this component.
+	 */
 	public static function boot() {
 		add_action( 'wp_dashboard_setup', array( __CLASS__, 'widgets' ), 100 );
 		add_action( 'all_admin_notices', array( __CLASS__, 'render' ), 20 );
 	}
 
+	/**
+	 * Register the dashboard widgets visible to the current user.
+	 */
 	public static function widgets() {
 		if ( ! Plugin::active() ) {
 			return; }
@@ -58,10 +75,24 @@ final class Dashboard {
 		}
 	}
 
+	/**
+	 * Return the markup for a supported dashboard icon.
+	 *
+	 * @param string $name Field name or supported identifier.
+	 */
 	public static function icon( $name ) {
 		echo '<span class="dashicons dashicons-' . esc_attr( $name ) . '" aria-hidden="true"></span>';
 	}
 
+	/**
+	 * Render a dashboard action only when the user has its capability.
+	 *
+	 * @param string $capability Required WordPress capability.
+	 * @param string $url Destination URL.
+	 * @param string $label Visible control label.
+	 * @param string $icon Supported icon identifier.
+	 * @param string $css_class Additional control class.
+	 */
 	private static function action( $capability, $url, $label, $icon, $css_class = '' ) {
 		$slug   = basename( (string) wp_parse_url( $url, PHP_URL_PATH ) );
 		$parent = in_array( $slug, array( 'customize.php', 'site-editor.php' ), true ) ? 'themes.php' : ( 'post-new.php' === $slug ? 'edit.php' : '' );
@@ -81,6 +112,9 @@ final class Dashboard {
 		echo '<span>' . esc_html( $label ) . '</span></a>';
 	}
 
+	/**
+	 * Render the component for the current user.
+	 */
 	public static function render() {
 		$screen = get_current_screen();
 		if ( ! Plugin::active() || ! $screen || 'dashboard' !== $screen->id || ! Settings::on( 'dashboard' ) ) {
@@ -108,6 +142,7 @@ final class Dashboard {
 						self::stats();
 						break;
 					case 'commerce':
+						// phpcs:ignore WordPress.WP.Capabilities.Unknown -- WooCommerce registers this reporting capability; preserve its permission boundary.
 						if ( function_exists( 'wc_get_orders' ) && current_user_can( 'view_woocommerce_reports' ) ) {
 							self::commerce();
 						} break;
@@ -117,6 +152,9 @@ final class Dashboard {
 		echo '</div></div>';
 	}
 
+	/**
+	 * Render the dashboard welcome panel.
+	 */
 	private static function welcome() {
 		$title = Settings::on( 'welcome_title' );
 		if ( ! $title ) {
@@ -153,16 +191,31 @@ final class Dashboard {
 		<?php
 	}
 
+	/**
+	 * Resolve the permitted site design destination.
+	 */
 	private static function design_url() {
 		return admin_url( wp_is_block_theme() ? 'site-editor.php' : 'customize.php' );
 	}
 
+	/**
+	 * Render an accessible dashboard statistic.
+	 *
+	 * @param string $label Visible control label.
+	 * @param mixed  $value Candidate field value.
+	 * @param string $caption Accessible statistic description.
+	 * @param string $icon Supported icon identifier.
+	 * @param string $url Destination URL.
+	 */
 	private static function stat( $label, $value, $caption, $icon, $url ) {
 		echo '<a class="aq-card aq-stat" href="' . esc_url( $url ) . '"><span class="aq-stat-icon">';
 		self::icon( $icon );
 		echo '</span><span class="aq-stat-copy"><span>' . esc_html( $label ) . '</span><strong>' . esc_html( number_format_i18n( $value ) ) . '</strong><small>' . esc_html( $caption ) . '</small></span></a>';
 	}
 
+	/**
+	 * Render the available site statistics.
+	 */
 	private static function stats() {
 		echo '<section class="aq-stats" aria-label="' . esc_attr__( 'Site at a glance', 'aquila-admin-theme' ) . '">';
 		foreach ( array(
@@ -197,7 +250,9 @@ final class Dashboard {
 		echo '</section>';
 	}
 
-	/** Aggregate published content only, bounded to fourteen days in the site timezone. */
+	/**
+	 * Aggregate published content only, bounded to fourteen days in the site timezone.
+	 */
 	public static function publishing() {
 		if ( ! current_user_can( 'edit_posts' ) ) {
 			return;
@@ -263,7 +318,11 @@ final class Dashboard {
 		<?php
 	}
 
-	/** Use WooCommerce's order API for HPOS compatibility; never query order posts. */
+	/**
+	 * Use WooCommerce's order API for HPOS compatibility; never query order posts.
+	 *
+	 * @throws \UnexpectedValueException When WooCommerce returns malformed data; handled within this method.
+	 */
 	private static function commerce() {
 		$cache_key = 'aquila_commerce_v1';
 		$data      = get_transient( $cache_key );
@@ -319,6 +378,11 @@ final class Dashboard {
 		<?php
 	}
 
+	/**
+	 * Validate the structure and numeric bounds of a cached store overview.
+	 *
+	 * @param array $data Cached store overview.
+	 */
 	private static function valid_commerce_data( $data ) {
 		return is_array( $data )
 			&& isset( $data['orders'], $data['revenue'], $data['currency'], $data['complete'] )
@@ -328,18 +392,27 @@ final class Dashboard {
 			&& is_bool( $data['complete'] );
 	}
 
+	/**
+	 * Return the permitted actions for the current user.
+	 */
 	public static function actions() {
 		echo '<div class="aq-dashboard-widget aq-actions"><div class="aq-action-grid">';
 		Workspace::action_links( 'quick_actions' );
 		echo '</div></div>';
 	}
 
+	/**
+	 * Render the user's favourite destinations.
+	 */
 	public static function favourites() {
 		echo '<div class="aq-dashboard-widget aq-favourites"><div class="aq-action-grid">';
 		Workspace::action_links( 'favourites' );
 		echo '</div><p><a href="' . esc_url( admin_url( 'index.php?page=aquilaWorkspace#aq-personal-favourites' ) ) . '">' . esc_html__( 'Choose your favourite destinations', 'aquila-admin-theme' ) . '</a></p></div>';
 	}
 
+	/**
+	 * Render the configured support information.
+	 */
 	public static function support() {
 		if ( ! current_user_can( 'manage_options' ) && ! ( Plugin::legacy( 'pluginSupport' ) && current_user_can( 'edit_others_pages' ) ) ) {
 			return;

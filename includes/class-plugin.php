@@ -1,10 +1,21 @@
 <?php
-/** Hook registration and the admin shell. No output or user lookups at file load. */
+/**
+ * Hook registration and the admin shell. No output or user lookups at file load.
+ *
+ * @package Aquila_Admin_Theme
+ */
+
 namespace Aquila\Admin;
 
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * Register the Aquila runtime and its WordPress integrations.
+ */
 final class Plugin {
+	/**
+	 * Register the WordPress hooks for this component.
+	 */
 	public static function boot() {
 		load_plugin_textdomain( 'aquila-admin-theme', false, dirname( plugin_basename( AQUILA_ADMIN_THEME_FILE ) ) . '/lang/' );
 		// Login requests need their own hooks, even when no user is authenticated.
@@ -49,12 +60,16 @@ final class Plugin {
 		}
 	}
 
-	/** Core multisite registration runs on the public side, sometimes while logged in. */
+	/**
+	 * Core multisite registration runs on the public side, sometimes while logged in.
+	 */
 	public static function registration_request() {
 		return ! is_admin() && in_array( $GLOBALS['pagenow'] ?? '', array( 'wp-signup.php', 'wp-activate.php' ), true );
 	}
 
-	/** Aquila has no AJAX endpoints and only owns its named admin-post actions. */
+	/**
+	 * Aquila has no AJAX endpoints and only owns its named admin-post actions.
+	 */
 	private static function unrelated_background_request() {
 		$page = $GLOBALS['pagenow'] ?? '';
 		if ( 'admin-ajax.php' === $page ) {
@@ -68,26 +83,46 @@ final class Plugin {
 		return ! preg_match( '/^aquila_(?:workspace|settings_(?:export|preview|import|restore|reset)|network_(?:save|export|preview|import|restore|reset))$/D', $action );
 	}
 
+	/**
+	 * Declare the supported WooCommerce storage features.
+	 */
 	public static function commerce_compatibility() {
 		if ( class_exists( '\\Automattic\\WooCommerce\\Utilities\\FeaturesUtil' ) ) {
 			\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', AQUILA_ADMIN_THEME_FILE, true );
 		}
 	}
 
+	/**
+	 * Determine whether Aquila styling is active for this request.
+	 */
 	public static function active() {
 		return Settings::on( 'enabled' ) && ( ! is_admin() || ! Compatibility::excluded() );
 	}
 
+	/**
+	 * Resolve a legacy checkbox while preserving installation defaults.
+	 *
+	 * @param string $key Setting or destination identifier.
+	 */
 	public static function legacy( $key ) {
 		return Settings::get( 'aquila_settings', 'aquila_chk_' . $key );
 	}
 
+	/**
+	 * Return the permitted action links.
+	 *
+	 * @param array $links Existing action links.
+	 */
 	public static function action_links( $links ) {
 		array_unshift( $links, '<a href="' . esc_url( admin_url( 'options-general.php?page=aquilaSettings' ) ) . '">' . esc_html__( 'Settings', 'aquila-admin-theme' ) . '</a>' );
 		return $links;
 	}
 
-	/** Content versions also refresh assets when replacing an unpublished same-version ZIP. */
+	/**
+	 * Content versions also refresh assets when replacing an unpublished same-version ZIP.
+	 *
+	 * @param string $file Asset path relative to the plugin.
+	 */
 	public static function asset_version( $file ) {
 		if ( ! is_string( $file ) || false !== strpos( $file, '..' ) || ! preg_match( '~^[a-z0-9/_-]+\.(?:css|js)$~i', $file ) ) {
 			return AQUILA_ADMIN_THEME_VERSION;
@@ -102,6 +137,14 @@ final class Plugin {
 		return $versions[ $file ];
 	}
 
+	/**
+	 * Enqueue a stylesheet and its scoped custom properties.
+	 *
+	 * @param string $handle Registered asset handle.
+	 * @param string $file Asset path relative to the plugin.
+	 * @param string $scope CSS or request scope.
+	 * @param array  $dependencies Asset dependency handles.
+	 */
 	private static function style( $handle, $file, $scope = ':root', $dependencies = array() ) {
 		wp_enqueue_style( $handle, plugins_url( 'assets/' . $file, AQUILA_ADMIN_THEME_FILE ), $dependencies, self::asset_version( $file ) );
 		static $scopes = array();
@@ -114,6 +157,12 @@ final class Plugin {
 		}
 	}
 
+	/**
+	 * Build the validated CSS custom properties.
+	 *
+	 * @param bool $personal Whether to apply personal preferences.
+	 * @param bool $page_colours Whether to include page surface colours.
+	 */
 	public static function variables( $personal = true, $page_colours = true ) {
 		$css      = '';
 		$recovery = Compatibility::recovering() ? Appearance::presets()['light'] : array();
@@ -145,11 +194,19 @@ final class Plugin {
 		return $css;
 	}
 
+	/**
+	 * Enqueue the toolbar pin controls.
+	 */
 	private static function pin_assets() {
 		wp_enqueue_script( 'aquila-pins', plugins_url( 'assets/toolbar-pins.js', AQUILA_ADMIN_THEME_FILE ), array(), self::asset_version( 'toolbar-pins.js' ), true );
 		wp_localize_script( 'aquila-pins', 'aquilaToolbar', array( 'pins' => array_values( array_diff( Toolbar::choice( 'toolbar_pins' ), Toolbar::choice( 'toolbar_more' ), Toolbar::choice( 'toolbar_hidden' ) ) ) ) );
 	}
 
+	/**
+	 * Enqueue the administration assets for the current screen.
+	 *
+	 * @param string $hook Current administration screen hook.
+	 */
 	public static function admin_assets( $hook ) {
 		if ( self::active() ) {
 			$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
@@ -298,6 +355,11 @@ final class Plugin {
 		}
 	}
 
+	/**
+	 * Add Aquila's administration body classes.
+	 *
+	 * @param mixed $classes Existing body classes.
+	 */
 	public static function admin_classes( $classes ) {
 		if ( ! self::active() ) {
 			return $classes; }
@@ -312,6 +374,11 @@ final class Plugin {
 		return $classes;
 	}
 
+	/**
+	 * Add the settings shortcut to the toolbar.
+	 *
+	 * @param \WP_Admin_Bar $bar WordPress toolbar instance.
+	 */
 	public static function settings_link( $bar ) {
 		if ( ! current_user_can( 'manage_options' ) || ! $bar->get_node( 'wp-logo' ) ) {
 			return;
@@ -341,6 +408,9 @@ final class Plugin {
 		}
 	}
 
+	/**
+	 * Render the configured site brand.
+	 */
 	public static function brand() {
 		if ( ! self::active() ) {
 			return; }
@@ -374,6 +444,11 @@ final class Plugin {
 		echo '</ul></div></li>';
 	}
 
+	/**
+	 * Customize the WordPress toolbar for this request.
+	 *
+	 * @param \WP_Admin_Bar $bar WordPress toolbar instance.
+	 */
 	public static function toolbar( $bar ) {
 		if ( ! self::active() ) {
 			return;
@@ -424,7 +499,11 @@ final class Plugin {
 		self::group_toolbar_links( $bar );
 	}
 
-	/** Apply the saved visibility preference to early and late plugin nodes alike. */
+	/**
+	 * Apply the saved visibility preference to early and late plugin nodes alike.
+	 *
+	 * @param \WP_Admin_Bar $bar WordPress toolbar instance.
+	 */
 	private static function filter_toolbar_links( $bar ) {
 		if ( self::legacy( 'abLinks' ) ) {
 			return;
@@ -437,7 +516,11 @@ final class Plugin {
 		}
 	}
 
-	/** Keep third-party actions available without wrapping the fixed-height toolbar. */
+	/**
+	 * Keep third-party actions available without wrapping the fixed-height toolbar.
+	 *
+	 * @param \WP_Admin_Bar $bar WordPress toolbar instance.
+	 */
 	private static function group_toolbar_links( $bar ) {
 		$core  = array( 'wp-logo', 'site-name', 'my-sites', 'menu-toggle', 'updates', 'comments', 'new-content', 'edit', 'view', 'customize', 'site-editor', 'command-palette', 'recovery-mode', 'aquila-environment', 'aquila-more' );
 		$extra = array();
@@ -456,6 +539,9 @@ final class Plugin {
 		}
 	}
 
+	/**
+	 * Finish toolbar customization after other plugins register their items.
+	 */
 	public static function finalize_toolbar() {
 		global $wp_admin_bar;
 		if ( self::active() && $wp_admin_bar instanceof \WP_Admin_Bar ) {
@@ -467,7 +553,11 @@ final class Plugin {
 		}
 	}
 
-	/** Keep the native menu tree and plugin additions for transfer to the sidebar. */
+	/**
+	 * Keep the native menu tree and plugin additions for transfer to the sidebar.
+	 *
+	 * @param \WP_Admin_Bar $bar WordPress toolbar instance.
+	 */
 	public static function relocate_brand_menu( $bar ) {
 		$logo = $bar->get_node( 'wp-logo' );
 		if ( ! $logo ) {
@@ -489,6 +579,9 @@ final class Plugin {
 		$bar->remove_node( 'wp-logo' );
 	}
 
+	/**
+	 * Enqueue the public toolbar assets for permitted users.
+	 */
 	public static function front_assets() {
 		if ( Settings::on( 'enabled' ) && is_user_logged_in() && current_user_can( 'read' ) && apply_filters( 'aquila_frontend_admin_panel', false ) ) {
 			wp_enqueue_style( 'dashicons' );
@@ -512,6 +605,11 @@ final class Plugin {
 		self::custom_css( 'toolbar', 'aquila-toolbar' );
 	}
 
+	/**
+	 * Add Aquila's public toolbar body classes.
+	 *
+	 * @param mixed $classes Existing body classes.
+	 */
 	public static function front_classes( $classes ) {
 		if ( Settings::on( 'enabled' ) && is_admin_bar_showing() && Settings::get( 'aquilaWorkspaceSettings', 'native_front_toolbar' ) ) {
 			$classes[] = 'aq-toolbar-native-height'; }
@@ -521,12 +619,18 @@ final class Plugin {
 		return $classes;
 	}
 
+	/**
+	 * Render the toolbar visibility control.
+	 */
 	public static function toolbar_toggle() {
 		if ( Settings::on( 'enabled' ) && is_admin_bar_showing() && ! self::legacy( 'abVisible' ) ) {
 			echo '<button id="aq-toolbar-toggle" type="button" aria-controls="wpadminbar" aria-expanded="false"><span class="dashicons dashicons-wordpress" aria-hidden="true"></span><span class="screen-reader-text">' . esc_html__( 'Toggle admin toolbar', 'aquila-admin-theme' ) . '</span></button>';
 		}
 	}
 
+	/**
+	 * Enqueue the configured login styling.
+	 */
 	public static function login_assets() {
 		if ( self::legacy( 'loginDisable' ) ) {
 			return;
@@ -545,16 +649,31 @@ final class Plugin {
 		self::custom_css( 'login', 'aquila-login' );
 	}
 
+	/**
+	 * Resolve the login logo destination.
+	 *
+	 * @param string $url Destination URL.
+	 */
 	public static function login_url( $url ) {
 		$custom = Settings::get( 'aquilaLogoSettings', 'login_logo_url' );
 		return self::legacy( 'loginDisable' ) ? $url : ( $custom ? $custom : home_url( '/' ) );
 	}
 
+	/**
+	 * Resolve the login logo accessible title.
+	 *
+	 * @param string $title Accessible title.
+	 */
 	public static function login_title( $title ) {
 		$custom = Settings::get( 'aquilaLogoSettings', 'login_logo_title' );
 		return self::legacy( 'loginDisable' ) ? $title : ( $custom ? $custom : get_bloginfo( 'name' ) );
 	}
 
+	/**
+	 * Add the configured login message.
+	 *
+	 * @param string $message Existing message markup.
+	 */
 	public static function login_message( $message ) {
 		$message = is_string( $message ) ? $message : '';
 		if ( self::legacy( 'loginDisable' ) || ! Settings::on( 'login_extra' ) ) {
@@ -568,12 +687,18 @@ final class Plugin {
 		return $html . '</div>' . ( is_string( $message ) ? $message : '' );
 	}
 
+	/**
+	 * Enqueue the Customizer compatibility styles.
+	 */
 	public static function customizer_assets() {
 		if ( self::active() ) {
 			self::style( 'aquila-customizer', 'customizer.css' );
 		}
 	}
 
+	/**
+	 * Apply the configured blog terminology to post labels.
+	 */
 	public static function post_labels() {
 		if ( ! is_admin() || self::legacy( 'postBlog' ) ) {
 			return;
@@ -590,10 +715,21 @@ final class Plugin {
 		}
 	}
 
+	/**
+	 * Resolve the configured administration footer.
+	 *
+	 * @param string $text Existing footer text.
+	 */
 	public static function footer( $text ) {
 		return self::legacy( 'hideFooter' ) ? '' : ( Settings::on( 'footer_text' ) ? esc_html( Settings::on( 'footer_text' ) ) : $text );
 	}
 
+	/**
+	 * Attach the validated custom CSS for the requested scope.
+	 *
+	 * @param string $scope CSS or request scope.
+	 * @param string $dependency Style handle to attach the generated CSS to.
+	 */
 	private static function custom_css( $scope, $dependency ) {
 		if ( defined( 'AQUILA_DISABLE_CUSTOM_CSS' ) && AQUILA_DISABLE_CUSTOM_CSS ) {
 			return;
@@ -607,6 +743,9 @@ final class Plugin {
 		}
 	}
 
+	/**
+	 * Render the applicable administration notices.
+	 */
 	public static function notices() {
 		if ( ! self::legacy( 'showNag' ) && ! current_user_can( 'manage_options' ) ) {
 			remove_action( 'admin_notices', 'update_nag', 3 );

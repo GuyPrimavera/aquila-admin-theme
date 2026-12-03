@@ -18,6 +18,7 @@ jobs:
       - uses: actions/setup-node@v7
         with: {node-version: '24', cache: npm}
       - run: npm ci && npm run test:static
+      - run: python3 tests/release-package.py
       - run: python3 bin/build-release.py
       - uses: actions/upload-artifact@v7
         with: {name: plugin-zip, path: 'build/*.zip'}
@@ -67,6 +68,7 @@ jobs:
         run: |
           wp --path=/tmp/aquila-wp eval-file "$GITHUB_WORKSPACE/tests/integration.php"
           wp --path=/tmp/aquila-wp eval-file "$GITHUB_WORKSPACE/tests/issue-regressions.php"
+          wp --path=/tmp/aquila-wp eval-file "$GITHUB_WORKSPACE/tests/phpcs-regressions.php"
           wp --path=/tmp/aquila-wp eval-file "$GITHUB_WORKSPACE/tests/workspace.php"
           wp --path=/tmp/aquila-wp eval-file "$GITHUB_WORKSPACE/tests/release.php"
           wp --path=/tmp/aquila-wp eval-file "$GITHUB_WORKSPACE/tests/review.php"

@@ -3,7 +3,7 @@
   "version": "4.0.0",
   "private": true,
   "scripts": {
-    "lint:js": "eslint assets tests bin *.cjs",
+    "lint:js": "eslint .",
     "test:browser": "node tests/browser.cjs",
     "test:brand-menu": "node tests/brand-menu.cjs",
     "test:coverage": "node tests/coverage.cjs",
@@ -23,7 +23,7 @@
     "test:spacing": "node tests/spacing.cjs",
     "test:mobile-spacing": "node tests/mobile-spacing.cjs",
     "test:review": "node tests/review.cjs",
-    "lint:css": "stylelint \"assets/**/*.css\"",
+    "lint:css": "stylelint \"**/*.css\"",
     "format": "prettier --write \"assets/**/*.{css,js}\" \"tests/**/*.cjs\" \"bin/**/*.cjs\" \"*.cjs\"",
     "format:check": "prettier --check \"assets/**/*.{css,js}\" \"tests/**/*.cjs\" \"bin/**/*.cjs\" \"*.cjs\"",
     "test:visual": "playwright test --config=playwright.config.cjs",

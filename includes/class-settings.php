@@ -1,11 +1,21 @@
 <?php
-/** Settings schema and non-destructive compatibility with Aquila 1.x–4.0 beta. */
+/**
+ * Settings schema and non-destructive compatibility with Aquila 1.x–4.0 beta.
+ *
+ * @package Aquila_Admin_Theme
+ */
+
 namespace Aquila\Admin;
 
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * Validate settings and render their administration controls.
+ */
 final class Settings {
-	/** Record the initial defaults profile once, without rewriting legacy settings. */
+	/**
+	 * Record the initial defaults profile once, without rewriting legacy settings.
+	 */
 	public static function initialize() {
 		if ( false !== get_option( 'aquila_admin_theme_profile', false ) ) {
 			return;
@@ -20,6 +30,11 @@ final class Settings {
 		add_option( 'aquila_admin_theme_profile', $profile, '', false );
 	}
 
+	/**
+	 * Read this component's saved settings without applying display defaults.
+	 *
+	 * @param string $group Option group name.
+	 */
 	public static function raw( $group ) {
 		$value = get_option( $group, array() );
 		return is_array( $value ) ? $value : array();
@@ -151,7 +166,12 @@ final class Settings {
 		return self::dynamic_schema( $schemas[ $cache_key ], $dynamic );
 	}
 
-	/** Keep late-registered provider choices fresh without filtering every settings read. */
+	/**
+	 * Keep late-registered provider choices fresh without filtering every settings read.
+	 *
+	 * @param array $schema Settings schema.
+	 * @param bool  $dynamic Whether to populate dynamic choices.
+	 */
 	private static function dynamic_schema( $schema, $dynamic ) {
 		$schema['aquilaAppearanceSettings']['brand_name'][1] = get_bloginfo( 'name' );
 		if ( $dynamic && ! doing_filter( 'aquila_analytics_providers' ) ) {
@@ -192,6 +212,12 @@ final class Settings {
 		return $schema;
 	}
 
+	/**
+	 * Resolve a validated effective value.
+	 *
+	 * @param string $group Option group name.
+	 * @param string $key Setting or destination identifier.
+	 */
 	public static function get( $group, $key ) {
 		$schema = self::schema( false );
 		$field  = $schema[ $group ][ $key ] ?? null;
@@ -210,7 +236,7 @@ final class Settings {
 		if ( isset( $fallbacks[ $key ] ) && ( '' === $value || ! is_string( $value ) || ! sanitize_hex_color( $value ) ) ) {
 			return self::get( $group, $fallbacks[ $key ] );
 		}
-		if ( $field && 'brand_name' === $key && ( ! is_scalar( $value ) || '' === trim( (string) $value ) ) ) {
+		if ( $field && 'brand_name' === $key && ( ! is_scalar( $value ) || '' === trim( (string) $value, " \n\r\t\v\x00" ) ) ) {
 			return $field[1];
 		}
 		if ( $field && 'list' === $field[0] ) {
@@ -237,15 +263,25 @@ final class Settings {
 		return is_scalar( $value ) ? (string) $value : '';
 	}
 
+	/**
+	 * Resolve an appearance setting using its default.
+	 *
+	 * @param string $key Setting or destination identifier.
+	 */
 	public static function on( $key ) {
 		return self::get( 'full_color' === $key ? 'aquilaColourSettings' : 'aquilaAppearanceSettings', $key );
 	}
 
+	/**
+	 * Determine whether page surface colours are enabled.
+	 */
 	public static function surface_colours() {
 		return array( 'aquila_background_colour', 'aquila_text_colour', 'aquila_muted_colour', 'aquila_surface_colour', 'aquila_border_colour' );
 	}
 
-	/** Palette consumers must never treat the page-colour toggle as a colour token. */
+	/**
+	 * Palette consumers must never treat the page-colour toggle as a colour token.
+	 */
 	public static function colour_fields() {
 		return array_filter(
 			self::schema( false )['aquilaColourSettings'],
@@ -255,6 +291,11 @@ final class Settings {
 		);
 	}
 
+	/**
+	 * Calculate a revision hash for conflict detection.
+	 *
+	 * @param string $group Option group name.
+	 */
 	public static function hash( $group ) {
 		$state = array( get_option( $group, null ) );
 		if ( 'aquilaColourSettings' === $group && ! array_key_exists( 'full_color', self::raw( $group ) ) ) {
@@ -265,12 +306,21 @@ final class Settings {
 		return hash( 'sha256', maybe_serialize( $state ) );
 	}
 
-	/** Compare persisted types and object contents without relying on instance identity. */
+	/**
+	 * Compare persisted types and object contents without relying on instance identity.
+	 *
+	 * @param mixed $left First value to compare.
+	 * @param mixed $right Second value to compare.
+	 */
 	public static function values_equal( $left, $right ) {
 		return $left === $right || maybe_serialize( array( $left ) ) === maybe_serialize( array( $right ) );
 	}
 
-	/** options.php verifies the Settings API nonce before invoking this callback. */
+	/**
+	 * Options.php verifies the Settings API nonce before invoking this callback.
+	 *
+	 * @param string $group Option group name.
+	 */
 	private static function stale_form( $group ) {
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Nonce verification is performed by the WordPress Settings API, not by sanitisation.
 		if ( ! isset( $_POST['aquila_expected'] ) ) {
@@ -280,6 +330,9 @@ final class Settings {
 		// phpcs:enable WordPress.Security.NonceVerification.Missing
 	}
 
+	/**
+	 * Require a POST request for a settings mutation.
+	 */
 	public static function require_post() {
 		$method = isset( $_SERVER['REQUEST_METHOD'] ) && is_string( $_SERVER['REQUEST_METHOD'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) : '';
 		if ( 'POST' !== $method ) {
@@ -288,7 +341,9 @@ final class Settings {
 		}
 	}
 
-	/** Lock the normal Settings API request through its final write and redirect. */
+	/**
+	 * Lock the normal Settings API request through its final write and redirect.
+	 */
 	public static function lock_submission() {
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Verify the matching Settings API nonce once the Aquila group has been identified.
 		$action = isset( $_POST['action'] ) && is_string( $_POST['action'] ) ? sanitize_key( wp_unslash( $_POST['action'] ) ) : '';
@@ -329,6 +384,9 @@ final class Settings {
 		// phpcs:enable WordPress.Security.NonceVerification.Missing
 	}
 
+	/**
+	 * Return the fallback relationships between colour fields.
+	 */
 	public static function colour_fallbacks() {
 		return array(
 			'aquila_menu_icon_colour'        => 'aquila_menu_text_colour',
@@ -338,7 +396,12 @@ final class Settings {
 		);
 	}
 
-	/** Pure validation shared by site settings, network policy and imports. */
+	/**
+	 * Pure validation shared by site settings, network policy and imports.
+	 *
+	 * @param array $field Field schema definition.
+	 * @param mixed $value Candidate field value.
+	 */
 	public static function parse( $field, $value ) {
 		if ( 'list' === $field[0] ) {
 			return is_array( $value ) || is_string( $value ) ? Workspace::ids( $value ) : new \WP_Error( 'setting', __( 'Choose a valid list of items.', 'aquila-admin-theme' ) );
@@ -394,7 +457,12 @@ final class Settings {
 		return new \WP_Error( 'setting', sprintf( __( 'Invalid value for %s. The previous value was retained.', 'aquila-admin-theme' ), $field[2] ) );
 	}
 
-	/** Merge by key so older extensions and fields on other tabs survive a save. */
+	/**
+	 * Merge by key so older extensions and fields on other tabs survive a save.
+	 *
+	 * @param string $group Option group name.
+	 * @param mixed  $input Submitted values to validate.
+	 */
 	public static function sanitize( $group, $input ) {
 		if ( Backups::writing() ) {
 			return $input; }
@@ -428,6 +496,9 @@ final class Settings {
 		return $saved;
 	}
 
+	/**
+	 * Register the option groups and their validation callbacks.
+	 */
 	public static function register() {
 		foreach ( self::schema( false ) as $group => $fields ) {
 			// Keep the historical general option group for old bookmarks/forms.
@@ -445,6 +516,11 @@ final class Settings {
 		}
 	}
 
+	/**
+	 * Return the translated label for an option group.
+	 *
+	 * @param string $group Option group name.
+	 */
 	public static function group_label( $group ) {
 		$labels = array(
 			'aquila_settings'          => __( 'Behaviour', 'aquila-admin-theme' ),
@@ -457,11 +533,16 @@ final class Settings {
 		return $labels[ $group ] ?? $group;
 	}
 
+	/**
+	 * Register this component's administration menu.
+	 */
 	public static function menu() {
 		add_options_page( __( 'Aquila Settings', 'aquila-admin-theme' ), __( 'Aquila', 'aquila-admin-theme' ), 'manage_options', 'aquilaSettings', array( __CLASS__, 'page' ) );
 	}
 
-	/** Accessible sections shared by navigation and settings search. */
+	/**
+	 * Accessible sections shared by navigation and settings search.
+	 */
 	public static function tabs() {
 		$tabs = array(
 			'appearance'      => array( 'aquilaAppearanceSettings', __( 'Design & layout', 'aquila-admin-theme' ) ),
@@ -479,6 +560,9 @@ final class Settings {
 		return $tabs;
 	}
 
+	/**
+	 * Render the authorized settings page for this component.
+	 */
 	public static function page() {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return;
@@ -570,6 +654,12 @@ final class Settings {
 		<?php
 	}
 
+	/**
+	 * Render a settings section heading and description.
+	 *
+	 * @param string $group Option group name.
+	 * @param string $key Setting or destination identifier.
+	 */
 	private static function section( $group, $key ) {
 		$sections = array(
 			'aquilaAppearanceSettings' => array(
@@ -611,6 +701,16 @@ final class Settings {
 		}
 	}
 
+	/**
+	 * Render a field using its validated schema and value.
+	 *
+	 * @param string $group Option group name.
+	 * @param string $key Setting or destination identifier.
+	 * @param array  $field Field schema definition.
+	 * @param string $name Field name or supported identifier.
+	 * @param mixed  $value Candidate field value.
+	 * @param string $id HTML control identifier.
+	 */
 	public static function field( $group, $key, $field, $name = null, $value = null, $id = null ) {
 		$name = null === $name ? $group . '[' . $key . ']' : $name;
 		if ( null === $value && isset( self::colour_fallbacks()[ $key ] ) ) {

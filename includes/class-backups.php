@@ -1,14 +1,30 @@
 <?php
-/** Versioned settings history and reviewed imports. Never changes capabilities or other plugins. */
+/**
+ * Versioned settings history and reviewed imports. Never changes capabilities or other plugins.
+ *
+ * @package Aquila_Admin_Theme
+ */
+
 namespace Aquila\Admin;
 
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * Validate, review and restore settings snapshots.
+ */
 final class Backups {
-	const OPTION            = 'aquila_settings_history';
-	const JSON_LIMIT        = 2 * MB_IN_BYTES;
+	const OPTION     = 'aquila_settings_history';
+	const JSON_LIMIT = 2 * MB_IN_BYTES;
+	/**
+	 * Whether the component is applying a settings change.
+	 *
+	 * @var bool
+	 */
 	private static $writing = false;
 
+	/**
+	 * Register the WordPress hooks for this component.
+	 */
 	public static function boot() {
 		foreach ( array_keys( Settings::schema( false ) ) as $group ) {
 			add_filter( 'pre_update_option_' . $group, array( __CLASS__, 'before_save' ), 10, 3 );
@@ -18,14 +34,23 @@ final class Backups {
 		}
 	}
 
+	/**
+	 * Report whether a settings mutation is in progress.
+	 */
 	public static function writing() {
 		return self::$writing;
 	}
 
+	/**
+	 * Return the option groups included in backups.
+	 */
 	public static function groups() {
 		return array_merge( array_keys( Settings::schema( false ) ), array( 'aquilaAdminbarSettings', 'aquila_admin_theme_profile', 'aquilaDarkColourSettings' ) );
 	}
 
+	/**
+	 * Read the current restorable settings snapshot.
+	 */
 	public static function snapshot() {
 		$snapshot = array();
 		foreach ( self::groups() as $group ) {
@@ -34,6 +59,9 @@ final class Backups {
 		return $snapshot;
 	}
 
+	/**
+	 * Return the saved revision history.
+	 */
 	public static function history() {
 		$history = get_option( self::OPTION, array() );
 		return is_array( $history ) ? array_slice(
@@ -48,6 +76,11 @@ final class Backups {
 		) : array();
 	}
 
+	/**
+	 * Capture the current settings before a change.
+	 *
+	 * @param string $reason Reason recorded with the settings revision.
+	 */
 	public static function capture( $reason ) {
 		try {
 			$entry = array(
@@ -73,6 +106,13 @@ final class Backups {
 		}
 	}
 
+	/**
+	 * Capture a revision before WordPress saves an option.
+	 *
+	 * @param mixed $value Candidate field value.
+	 * @param mixed $old_value Value before the option update.
+	 * @param mixed $option Option name being updated.
+	 */
 	public static function before_save( $value, $old_value, $option ) {
 		if ( self::$writing || Settings::values_equal( $value, $old_value ) ) {
 			return $value;
@@ -85,12 +125,21 @@ final class Backups {
 		return $value;
 	}
 
+	/**
+	 * Require a permitted administrator and a valid request.
+	 */
 	private static function authorize() {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_die( esc_html__( 'You cannot manage Aquila settings.', 'aquila-admin-theme' ), '', array( 'response' => 403 ) );
 		}
 	}
 
+	/**
+	 * Stop the request with an actionable error.
+	 *
+	 * @param mixed $error Error to display.
+	 * @param int   $status HTTP response status.
+	 */
 	private static function fail( $error, $status = 400 ) {
 		wp_die(
 			esc_html( is_wp_error( $error ) ? $error->get_error_message() : $error ),
@@ -102,6 +151,9 @@ final class Backups {
 		);
 	}
 
+	/**
+	 * Build the structured settings export document.
+	 */
 	public static function document() {
 		$settings = array();
 		foreach ( Settings::schema() as $group => $fields ) {
@@ -117,7 +169,11 @@ final class Backups {
 		);
 	}
 
-	/** Bound downloadable JSON by the very same limit enforced on upload. */
+	/**
+	 * Bound downloadable JSON by the very same limit enforced on upload.
+	 *
+	 * @param array $document Structured export document.
+	 */
 	public static function encode_export( $document ) {
 		$json = wp_json_encode( $document, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE );
 		if ( ! is_string( $json ) || strlen( $json ) > self::JSON_LIMIT ) {
@@ -126,6 +182,9 @@ final class Backups {
 		return $json;
 	}
 
+	/**
+	 * Download the authorized settings export.
+	 */
 	public static function export() {
 		self::authorize();
 		check_admin_referer( 'aquila_settings_export' );
@@ -144,6 +203,11 @@ final class Backups {
 		exit;
 	}
 
+	/**
+	 * Validate an import document before it can be applied.
+	 *
+	 * @param string $json JSON import document.
+	 */
 	public static function prepare_import( $json ) {
 		if ( ! is_string( $json ) || strlen( $json ) > self::JSON_LIMIT ) {
 			return new \WP_Error( 'import_size', __( 'Choose an Aquila JSON export no larger than 2 MB.', 'aquila-admin-theme' ) );
@@ -199,6 +263,12 @@ final class Backups {
 		return $changes;
 	}
 
+	/**
+	 * Validate and apply a settings change under the write lock.
+	 *
+	 * @param array  $changes Validated option-group changes.
+	 * @param string $reason Reason recorded with the settings revision.
+	 */
 	public static function apply( $changes, $reason ) {
 		return Write_Lock::run(
 			static function () use ( $changes, $reason ) {
@@ -207,6 +277,13 @@ final class Backups {
 		);
 	}
 
+	/**
+	 * Apply a validated change while holding the write lock.
+	 *
+	 * @param array  $changes Validated option-group changes.
+	 * @param string $reason Reason recorded with the settings revision.
+	 * @throws \RuntimeException When a write or store query fails; handled within this method.
+	 */
 	private static function apply_locked( $changes, $reason ) {
 		if ( ! current_user_can( 'manage_options' ) || ! is_array( $changes ) || array_diff( array_keys( $changes ), self::groups() ) ) {
 			return new \WP_Error( 'settings_forbidden', __( 'These settings cannot be applied.', 'aquila-admin-theme' ) );
@@ -266,6 +343,9 @@ final class Backups {
 		return true;
 	}
 
+	/**
+	 * Render the preview of a proposed settings change.
+	 */
 	public static function preview() {
 		self::authorize();
 		Settings::require_post();
@@ -300,11 +380,18 @@ final class Backups {
 		exit;
 	}
 
+	/**
+	 * Return the user-specific import preview storage key.
+	 */
 	private static function import_key() {
 		return 'aquila_import_' . get_current_blog_id() . '_' . get_current_user_id();
 	}
 
-	/** A cached preview is untrusted state; both review and apply validate the same contract. */
+	/**
+	 * A cached preview is untrusted state; both review and apply validate the same contract.
+	 *
+	 * @param string $token User-specific preview token.
+	 */
 	private static function import_state( $token ) {
 		$state   = get_transient( self::import_key() );
 		$invalid = new \WP_Error( 'import_preview', __( 'This import preview is no longer available.', 'aquila-admin-theme' ) );
@@ -347,6 +434,11 @@ final class Backups {
 		return $state;
 	}
 
+	/**
+	 * Render the proposed changes before applying an import.
+	 *
+	 * @param string $token User-specific preview token.
+	 */
 	private static function review( $token ) {
 		$state = self::import_state( $token );
 		if ( is_wp_error( $state ) ) {
@@ -380,6 +472,9 @@ final class Backups {
 		echo '<a href="' . esc_url( admin_url( 'options-general.php?page=aquilaSettings&tab=backups' ) ) . '">' . esc_html__( 'Cancel import', 'aquila-admin-theme' ) . '</a></form></section>';
 	}
 
+	/**
+	 * Apply a previously reviewed import.
+	 */
 	public static function import() {
 		self::authorize();
 		Settings::require_post();
@@ -402,15 +497,27 @@ final class Backups {
 		);
 	}
 
+	/**
+	 * Calculate the current settings revision token.
+	 */
 	private static function revision() {
 		return hash( 'sha256', maybe_serialize( array( self::snapshot(), Network::hash() ) ) );
 	}
 
+	/**
+	 * Render a revision token for stale-form detection.
+	 *
+	 * @param string $revision Previously reviewed revision token.
+	 */
 	private static function revision_field( $revision ) {
 		echo '<input type="hidden" name="aquila_revision" value="' . esc_attr( $revision ) . '">';
 	}
 
-	/** Restore and reset verify their revision inside the same lock as the write. */
+	/**
+	 * Restore and reset verify their revision inside the same lock as the write.
+	 *
+	 * @param callable $operation Operation to execute under the settings lock.
+	 */
 	private static function change_reviewed( callable $operation ) {
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Both callers verify their action nonce.
 		$expected = isset( $_POST['aquila_revision'] ) && is_string( $_POST['aquila_revision'] ) ? sanitize_text_field( wp_unslash( $_POST['aquila_revision'] ) ) : '';
@@ -424,6 +531,9 @@ final class Backups {
 		);
 	}
 
+	/**
+	 * Restore a selected settings revision after authorization.
+	 */
 	public static function restore() {
 		self::authorize();
 		Settings::require_post();
@@ -443,6 +553,9 @@ final class Backups {
 		);
 	}
 
+	/**
+	 * Reset the requested settings after authorization.
+	 */
 	public static function reset() {
 		self::authorize();
 		Settings::require_post();
@@ -468,7 +581,9 @@ final class Backups {
 		);
 	}
 
-	/** Reset site configuration only after apply() has durably saved a full snapshot. */
+	/**
+	 * Reset site configuration only after apply() has durably saved a full snapshot.
+	 */
 	public static function reset_all() {
 		return Write_Lock::run(
 			static function () {
@@ -477,12 +592,20 @@ final class Backups {
 		);
 	}
 
+	/**
+	 * Reset all supported settings while holding the write lock.
+	 */
 	private static function reset_all_locked() {
 		$defaults                               = array_fill_keys( self::groups(), null );
 		$defaults['aquila_admin_theme_profile'] = 'modern';
 		return self::apply_locked( $defaults, __( 'Before restoring all defaults', 'aquila-admin-theme' ) );
 	}
 
+	/**
+	 * Finish an operation with its result notice and redirect.
+	 *
+	 * @param mixed $result Operation result.
+	 */
 	private static function complete( $result ) {
 		if ( is_wp_error( $result ) ) {
 			$code = $result->get_error_code();
@@ -495,6 +618,11 @@ final class Backups {
 		exit;
 	}
 
+	/**
+	 * Render the authorized reset form for an option group.
+	 *
+	 * @param string $group Option group name.
+	 */
 	public static function reset_form( $group ) {
 		echo '<details class="aq-reset-form"><summary>' . esc_html__( 'Reset this section', 'aquila-admin-theme' ) . '</summary><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="aquila_settings_reset"><input type="hidden" name="group" value="' . esc_attr( $group ) . '">';
 		wp_nonce_field( 'aquila_settings_reset' );
@@ -504,6 +632,9 @@ final class Backups {
 		echo '</form></details>';
 	}
 
+	/**
+	 * Render the authorized settings page for this component.
+	 */
 	public static function page() {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only, per-user preview; applying still requires a POST nonce.
 		if ( isset( $_GET['review'] ) && is_string( $_GET['review'] ) ) {

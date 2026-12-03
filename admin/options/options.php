@@ -1,9 +1,16 @@
-<?php if (__FILE__ == $_SERVER['SCRIPT_FILENAME']) { exit; }
+<?php
+/**
+ * Legacy settings options.
+ *
+ * @package Aquila_Admin_Theme
+ */
 
-include('registerSettings.php');
-include('helpers.php');
-include('createFields.php');
-include('callbacks.php');
-include('createOptionsPage.php');
-include('help.php');
-include('setVariables.php');
+defined( 'ABSPATH' ) || exit;
+
+require 'register-settings.php';
+require 'helpers.php';
+require 'create-fields.php';
+require 'callbacks.php';
+require 'create-options-page.php';
+require 'help.php';
+require 'set-variables.php';

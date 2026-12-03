@@ -1,13 +1,11 @@
-$j=jQuery.noConflict();
+var $j=jQuery.noConflict();
 
 $j(document).ready(function() {
 	// New screen links
-	if (document.getElementById('screen-options-wrap')) {
-	} else {
+	if (!document.getElementById('screen-options-wrap')) {
 	  $j('#wp-admin-bar-screenOptions').hide();
 	}
-	if (document.getElementById('contextual-help-wrap')) {
-	} else {
+	if (!document.getElementById('contextual-help-wrap')) {
 	  $j('#wp-admin-bar-contextHelp').hide();
 	}
 
@@ -29,7 +27,7 @@ $j(document).ready(function() {
 				$j(this).addClass('active');
 			}
 		};
-	}); 
+	});
 
 	// Admin bar icon functions
 	$j('#aquilaAdminbarIcon').click(function() {
@@ -42,7 +40,7 @@ $j(document).ready(function() {
 			$j('body').addClass('aquilaClosedBar');
 			$j('#wpadminbar').slideUp( "fast" );
 		};
-	}); 
+	});
 
 	// Contextual Help button
 	if (!document.getElementById('contextual-help-wrap')) {
@@ -66,7 +64,7 @@ $j(document).ready(function() {
 				$j(this).addClass('active');
 			}
 		};
-	}); 
+	});
 })
 
 // Media manager
@@ -80,14 +78,14 @@ $j(document).ready(function($j){
 			wp.media.editor.send.attachment = send_attachment_bkp;
 		}
 		wp.media.editor.open(button);
-		return false;       
+		return false;
   });
 });
 
 // Show "Remove Logo" button if logo is present
 $j(document).ready(function($j){
 	$j('input.aquilaNewLogoUrl').each(function(){
-		if ( !$j(this).val() ) { 
+		if ( !$j(this).val() ) {
 			$j(this).next().next().hide();
 		} else {
 			$j(this).next().next().show();

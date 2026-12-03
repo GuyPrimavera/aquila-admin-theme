@@ -1,13 +1,24 @@
 <?php
-/** Opt-in network defaults and locks. Existing site rows are never rewritten. */
+/**
+ * Opt-in network defaults and locks. Existing site rows are never rewritten.
+ *
+ * @package Aquila_Admin_Theme
+ */
+
 namespace Aquila\Admin;
 
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * Apply reviewed network policies without destroying site preferences.
+ */
 final class Network {
 	const OPTION  = 'aquila_network_settings';
 	const HISTORY = 'aquila_network_history';
 
+	/**
+	 * Register the WordPress hooks for this component.
+	 */
 	public static function boot() {
 		add_action( 'network_admin_menu', array( __CLASS__, 'menu' ) );
 		foreach ( array( 'save', 'export', 'preview', 'import', 'restore', 'reset' ) as $action ) {
@@ -15,11 +26,18 @@ final class Network {
 		}
 	}
 
+	/**
+	 * Read this component's saved settings without applying display defaults.
+	 */
 	public static function raw() {
 		return is_multisite() ? get_network_option( get_current_network_id(), self::OPTION, false ) : false;
 	}
 
-	/** Read historical page-colour policies under the moved Colours control. */
+	/**
+	 * Read historical page-colour policies under the moved Colours control.
+	 *
+	 * @param array $state Saved policy state.
+	 */
 	private static function moved_fields( $state ) {
 		if ( ! is_array( $state ) || ! is_array( $state['rules'] ?? null ) || ! is_array( $state['rules']['aquilaAppearanceSettings'] ?? null ) || ! array_key_exists( 'full_color', $state['rules']['aquilaAppearanceSettings'] ) ) {
 			return $state;
@@ -31,6 +49,12 @@ final class Network {
 		return $state;
 	}
 
+	/**
+	 * Resolve a network policy rule for a setting.
+	 *
+	 * @param string $group Option group name.
+	 * @param string $key Setting or destination identifier.
+	 */
 	public static function rule( $group, $key ) {
 		$state = self::moved_fields( self::raw() );
 		if ( ! is_array( $state ) || ! in_array( $state['enabled'] ?? false, array( 1, '1', true ), true ) || ! is_array( $state['rules'] ?? null ) || ! is_array( $state['rules'][ $group ] ?? null ) || ! is_array( $state['rules'][ $group ][ $key ] ?? null ) ) {
@@ -44,20 +68,40 @@ final class Network {
 		return $rule;
 	}
 
+	/**
+	 * Determine whether a setting is locked by network policy.
+	 *
+	 * @param string $group Option group name.
+	 * @param string $key Setting or destination identifier.
+	 */
 	public static function locked( $group, $key ) {
 		$rule = self::rule( $group, $key );
 		return $rule && in_array( $rule['lock'] ?? false, array( 1, '1', true ), true );
 	}
 
+	/**
+	 * Resolve the effective setting under the network policy.
+	 *
+	 * @param string $group Option group name.
+	 * @param string $key Setting or destination identifier.
+	 * @param mixed  $site_value Value saved by the individual site.
+	 * @param bool   $exists Whether the individual site has saved a value.
+	 */
 	public static function effective( $group, $key, $site_value, $exists ) {
 		$rule = self::rule( $group, $key );
 		return $rule && ( is_network_admin() || ! $exists || in_array( $rule['lock'] ?? false, array( 1, '1', true ), true ) ) ? $rule['value'] : $site_value;
 	}
 
+	/**
+	 * Calculate a revision hash for conflict detection.
+	 */
 	public static function hash() {
 		return hash( 'sha256', maybe_serialize( array( self::raw() ) ) );
 	}
 
+	/**
+	 * Return the saved revision history.
+	 */
 	public static function history() {
 		$items = get_network_option( get_current_network_id(), self::HISTORY, array() );
 		return is_array( $items ) ? array_slice(
@@ -72,7 +116,11 @@ final class Network {
 		) : array();
 	}
 
-	/** Validate only known fields; policy cannot contain arbitrary option names. */
+	/**
+	 * Validate only known fields; policy cannot contain arbitrary option names.
+	 *
+	 * @param mixed $input Submitted values to validate.
+	 */
 	public static function validate( $input ) {
 		if ( ! is_array( $input ) || ! in_array( $input['enabled'] ?? null, array( 0, 1, '0', '1', true, false ), true ) || ! is_array( $input['rules'] ?? null ) ) {
 			return new \WP_Error( 'network_format', __( 'Choose a valid network configuration.', 'aquila-admin-theme' ) );
@@ -120,7 +168,13 @@ final class Network {
 		return $out;
 	}
 
-	/** Serialize policy writes with site saves that depend on the policy. */
+	/**
+	 * Serialize policy writes with site saves that depend on the policy.
+	 *
+	 * @param mixed  $input Submitted values to validate.
+	 * @param string $expected Expected revision token.
+	 * @param bool   $remove Whether to remove the saved policy.
+	 */
 	public static function apply( $input, $expected, $remove = false ) {
 		return Write_Lock::run(
 			static function () use ( $input, $expected, $remove ) {
@@ -130,6 +184,14 @@ final class Network {
 		);
 	}
 
+	/**
+	 * Apply a validated change while holding the write lock.
+	 *
+	 * @param mixed  $input Submitted values to validate.
+	 * @param string $expected Expected revision token.
+	 * @param bool   $remove Whether to remove the saved policy.
+	 * @throws \RuntimeException When a write or store query fails; handled within this method.
+	 */
 	private static function apply_locked( $input, $expected, $remove = false ) {
 		if ( ! is_multisite() || ! current_user_can( 'manage_network_options' ) ) {
 			return new \WP_Error( 'network_forbidden', __( 'You cannot manage network settings.', 'aquila-admin-theme' ) );
@@ -185,12 +247,20 @@ final class Network {
 		}
 	}
 
+	/**
+	 * Require a permitted administrator and a valid request.
+	 */
 	private static function authorize() {
 		if ( ! is_multisite() || ! current_user_can( 'manage_network_options' ) ) {
 			wp_die( esc_html__( 'You cannot manage network settings.', 'aquila-admin-theme' ), '', array( 'response' => 403 ) );
 		}
 	}
 
+	/**
+	 * Finish an operation with its result notice and redirect.
+	 *
+	 * @param mixed $result Operation result.
+	 */
 	private static function complete( $result ) {
 		if ( is_wp_error( $result ) ) {
 			wp_die(
@@ -206,6 +276,9 @@ final class Network {
 		exit;
 	}
 
+	/**
+	 * Authorize and save the submitted settings.
+	 */
 	public static function save() {
 		self::authorize();
 		Settings::require_post();
@@ -218,7 +291,9 @@ final class Network {
 		self::complete( self::apply( $input, $expected ) );
 	}
 
-	/** Safe presentation of corrupt historical data; the raw row is retained. */
+	/**
+	 * Safe presentation of corrupt historical data; the raw row is retained.
+	 */
 	private static function view() {
 		$stored = self::moved_fields( self::raw() );
 		$state  = array(
@@ -249,6 +324,9 @@ final class Network {
 		return $state;
 	}
 
+	/**
+	 * Build the structured settings export document.
+	 */
 	public static function document() {
 		return array(
 			'format'         => 'aquila-network-settings',
@@ -258,6 +336,9 @@ final class Network {
 		);
 	}
 
+	/**
+	 * Download the authorized settings export.
+	 */
 	public static function export() {
 		self::authorize();
 		check_admin_referer( 'aquila_network_export' );
@@ -277,11 +358,18 @@ final class Network {
 		exit;
 	}
 
+	/**
+	 * Return the user-specific import preview storage key.
+	 */
 	private static function import_key() {
 		return 'aquila_network_import_' . get_current_network_id() . '_' . get_current_user_id();
 	}
 
-	/** Apply and preview share type, token, policy and stale-state validation. */
+	/**
+	 * Apply and preview share type, token, policy and stale-state validation.
+	 *
+	 * @param string $token User-specific preview token.
+	 */
 	private static function import_state( $token ) {
 		$state   = get_site_transient( self::import_key() );
 		$invalid = new \WP_Error( 'network_stale', __( 'This network preview has expired. Preview the file again.', 'aquila-admin-theme' ) );
@@ -304,6 +392,9 @@ final class Network {
 		return $state;
 	}
 
+	/**
+	 * Render the preview of a proposed settings change.
+	 */
 	public static function preview() {
 		self::authorize();
 		Settings::require_post();
@@ -342,6 +433,9 @@ final class Network {
 		exit;
 	}
 
+	/**
+	 * Apply a previously reviewed import.
+	 */
 	public static function import() {
 		self::authorize();
 		Settings::require_post();
@@ -365,6 +459,9 @@ final class Network {
 		);
 	}
 
+	/**
+	 * Restore a selected settings revision after authorization.
+	 */
 	public static function restore() {
 		self::authorize();
 		Settings::require_post();
@@ -379,6 +476,9 @@ final class Network {
 		self::complete( new \WP_Error( 'network_backup', __( 'That network backup is no longer available.', 'aquila-admin-theme' ) ) );
 	}
 
+	/**
+	 * Reset the requested settings after authorization.
+	 */
 	public static function reset() {
 		self::authorize();
 		Settings::require_post();
@@ -398,15 +498,29 @@ final class Network {
 		);
 	}
 
+	/**
+	 * Register this component's administration menu.
+	 */
 	public static function menu() {
 		add_submenu_page( 'settings.php', __( 'Aquila network settings', 'aquila-admin-theme' ), __( 'Aquila', 'aquila-admin-theme' ), 'manage_network_options', 'aquilaNetwork', array( __CLASS__, 'page' ) );
 	}
 
+	/**
+	 * Render the operation form with its security fields.
+	 *
+	 * @param string $action Allowlisted operation name.
+	 */
 	private static function form( $action ) {
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"' . ( 'preview' === $action ? ' enctype="multipart/form-data"' : '' ) . '><input type="hidden" name="action" value="aquila_network_' . esc_attr( $action ) . '"><input type="hidden" name="expected" value="' . esc_attr( self::hash() ) . '">';
 		wp_nonce_field( 'aquila_network_' . $action );
 	}
 
+	/**
+	 * Format a policy value for the review table.
+	 *
+	 * @param array $field Field schema definition.
+	 * @param array $rule Resolved network rule.
+	 */
 	private static function review_value( $field, $rule ) {
 		if ( ! is_array( $rule ) || ! array_key_exists( 'value', $rule ) ) {
 			return __( 'Use the site’s choice', 'aquila-admin-theme' );
@@ -422,6 +536,11 @@ final class Network {
 		return ( '' === $value ? __( 'Blank', 'aquila-admin-theme' ) : (string) $value ) . ' - ' . ( ! empty( $rule['lock'] ) ? __( 'Locked', 'aquila-admin-theme' ) : __( 'Default; site choices allowed', 'aquila-admin-theme' ) );
 	}
 
+	/**
+	 * Render the network policy review table.
+	 *
+	 * @param array $policy Validated network policy.
+	 */
 	private static function review_table( $policy ) {
 		$current = self::view();
 		echo '<div class="aq-json-review"><table class="widefat striped"><thead><tr><th>' . esc_html__( 'Setting', 'aquila-admin-theme' ) . '</th><th>' . esc_html__( 'Current', 'aquila-admin-theme' ) . '</th><th>' . esc_html__( 'Imported', 'aquila-admin-theme' ) . '</th></tr></thead><tbody>';
@@ -438,6 +557,9 @@ final class Network {
 		echo '</tbody></table></div>';
 	}
 
+	/**
+	 * Render the authorized settings page for this component.
+	 */
 	public static function page() {
 		if ( ! current_user_can( 'manage_network_options' ) ) {
 			return;

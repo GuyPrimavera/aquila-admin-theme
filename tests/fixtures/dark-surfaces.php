@@ -1,5 +1,10 @@
 <?php
-/** Show native onboarding notices on a fresh disposable integration site. */
+/**
+ * Show native onboarding notices on a fresh disposable integration site.
+ *
+ * @package Aquila_Admin_Theme
+ */
+
 if ( ! defined( 'WP_CLI' ) || ! WP_CLI || '1' !== getenv( 'AQUILA_TEST_SITE' ) || 'local' !== wp_get_environment_type() ) {
 	WP_CLI::error( 'Use an explicitly disposable local test site.' );
 }

@@ -1,11 +1,24 @@
 <?php
-/** Read-only settings discovery and allowlisted, administrator-only support details. */
+/**
+ * Read-only settings discovery and allowlisted, administrator-only support details.
+ *
+ * @package Aquila_Admin_Theme
+ */
+
 namespace Aquila\Admin;
 
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * Explain effective settings and produce allowlisted support details.
+ */
 final class SettingsTools {
-	/** Explain inheritance without changing saved or effective settings. */
+	/**
+	 * Explain inheritance without changing saved or effective settings.
+	 *
+	 * @param string $group Option group name.
+	 * @param string $key Setting or destination identifier.
+	 */
 	public static function source( $group, $key ) {
 		$rule = Network::rule( $group, $key );
 		$raw  = Settings::raw( $group );
@@ -28,7 +41,11 @@ final class SettingsTools {
 		return __( 'Source: plugin default for this installation.', 'aquila-admin-theme' );
 	}
 
-	/** Explain the effective personal display without exporting preference payloads. */
+	/**
+	 * Explain the effective personal display without exporting preference payloads.
+	 *
+	 * @param string $key Setting or destination identifier.
+	 */
 	public static function display_source( $key ) {
 		if ( ! in_array( $key, array( 'mode', 'density', 'font_size' ), true ) ) {
 			return '';
@@ -43,6 +60,9 @@ final class SettingsTools {
 		return self::source( $group, 'default_' . $key );
 	}
 
+	/**
+	 * Summarize effective display settings.
+	 */
 	public static function display_summary() {
 		echo '<table class="widefat aq-display-summary"><caption>' . esc_html__( 'Your effective display choices', 'aquila-admin-theme' ) . '</caption><thead><tr><th scope="col">' . esc_html__( 'Setting', 'aquila-admin-theme' ) . '</th><th scope="col">' . esc_html__( 'Effective value', 'aquila-admin-theme' ) . '</th></tr></thead><tbody>';
 		foreach ( array(
@@ -65,6 +85,12 @@ final class SettingsTools {
 		echo '</tbody></table>';
 	}
 
+	/**
+	 * Describe a setting's dependent control.
+	 *
+	 * @param string $group Option group name.
+	 * @param string $key Setting or destination identifier.
+	 */
 	public static function dependency( $group, $key ) {
 		$message = '';
 		if ( 'aquilaAppearanceSettings' === $group && in_array( $key, array( 'draft', 'health', 'activity', 'updates' ), true ) ) {
@@ -78,7 +104,9 @@ final class SettingsTools {
 		}
 	}
 
-	/** Server-render the index; search is optional and never submits or hides form fields. */
+	/**
+	 * Server-render the index; search is optional and never submits or hides form fields.
+	 */
 	public static function search() {
 		$schema = Settings::schema( false );
 		echo '<div class="aq-settings-search" hidden><label for="aq-settings-query">' . esc_html__( 'Find a setting', 'aquila-admin-theme' ) . '</label><input type="search" id="aq-settings-query" autocomplete="off" aria-controls="aq-settings-results" aria-describedby="aq-settings-search-hint"><p id="aq-settings-search-hint" class="description">' . esc_html__( 'Search all settings tabs. Choosing a result opens its field; save any changes before leaving this tab.', 'aquila-admin-theme' ) . '</p><p id="aq-search-status" class="screen-reader-text" role="status" aria-live="polite"></p><ul id="aq-settings-results" hidden>';
@@ -97,7 +125,9 @@ final class SettingsTools {
 		echo '</ul></div>';
 	}
 
-	/** No URLs, option payloads, users, paths, tokens or arbitrary plugin inventories. */
+	/**
+	 * No URLs, option payloads, users, paths, tokens or arbitrary plugin inventories.
+	 */
 	public static function report() {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return array();
@@ -118,6 +148,9 @@ final class SettingsTools {
 		);
 	}
 
+	/**
+	 * Render the authorized settings page for this component.
+	 */
 	public static function page() {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return;

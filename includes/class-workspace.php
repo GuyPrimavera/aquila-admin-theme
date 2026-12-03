@@ -1,25 +1,45 @@
 <?php
-/** Site-scoped, current-user workspace preferences. Never grants capabilities. */
+/**
+ * Site-scoped, current-user workspace preferences. Never grants capabilities.
+ *
+ * @package Aquila_Admin_Theme
+ */
+
 namespace Aquila\Admin;
 
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * Manage per-user workspace preferences.
+ */
 final class Workspace {
+	/**
+	 * Register the WordPress hooks for this component.
+	 */
 	public static function boot() {
 		add_action( 'admin_menu', array( __CLASS__, 'menu' ) );
 		add_action( 'admin_post_aquila_workspace', array( __CLASS__, 'save' ) );
 		add_action( 'admin_bar_menu', array( __CLASS__, 'account_link' ), 9999 );
 	}
 
+	/**
+	 * Return the user-meta key for workspace preferences.
+	 */
 	public static function meta_key() {
 		return $GLOBALS['wpdb']->get_blog_prefix() . 'aquila_workspace';
 	}
 
+	/**
+	 * Read this component's saved settings without applying display defaults.
+	 */
 	public static function raw() {
 		$value = get_user_meta( get_current_user_id(), self::meta_key(), true );
 		return is_array( $value ) ? $value : array();
 	}
 
+	/**
+	 * Return the available personal dashboard panels.
+	 */
 	public static function panels() {
 		return array(
 			'welcome'     => __( 'Welcome banner', 'aquila-admin-theme' ),
@@ -32,6 +52,9 @@ final class Workspace {
 		);
 	}
 
+	/**
+	 * Return the default personal workspace preferences.
+	 */
 	public static function defaults() {
 		return array(
 			'mode'           => 'inherit',
@@ -50,7 +73,11 @@ final class Workspace {
 		);
 	}
 
-	/** IDs are opaque existing item keys, never URLs, HTML, capabilities or selectors. */
+	/**
+	 * IDs are opaque existing item keys, never URLs, HTML, capabilities or selectors.
+	 *
+	 * @param mixed $input Submitted values to validate.
+	 */
 	public static function ids( $input ) {
 		if ( is_string( $input ) ) {
 			$input = preg_split( '/[\s,]+/', $input );
@@ -67,6 +94,12 @@ final class Workspace {
 		return array_values( array_unique( $out ) );
 	}
 
+	/**
+	 * Validate submitted settings while preserving unrelated saved values.
+	 *
+	 * @param mixed $input Submitted values to validate.
+	 * @param array $saved Previously saved preferences.
+	 */
 	public static function sanitize( $input, $saved = array() ) {
 		if ( ! is_array( $input ) ) {
 			return $saved;
@@ -95,6 +128,11 @@ final class Workspace {
 		return $saved;
 	}
 
+	/**
+	 * Resolve a validated effective value.
+	 *
+	 * @param string $key Setting or destination identifier.
+	 */
 	public static function get( $key ) {
 		$defaults = self::defaults();
 		$values   = self::sanitize( self::raw() );
@@ -113,15 +151,28 @@ final class Workspace {
 		return $values[ $key ] ?? ( $defaults[ $key ] ?? null );
 	}
 
+	/**
+	 * Resolve a personal display preference.
+	 *
+	 * @param string $key Setting or destination identifier.
+	 */
 	public static function display( $key ) {
 		$value = self::get( $key );
 		return 'inherit' === $value || 0 === $value ? Settings::get( 'aquilaWorkspaceSettings', 'default_' . $key ) : $value;
 	}
 
+	/**
+	 * Register this component's administration menu.
+	 */
 	public static function menu() {
 		add_submenu_page( 'index.php', __( 'My workspace', 'aquila-admin-theme' ), __( 'My workspace', 'aquila-admin-theme' ), 'read', 'aquilaWorkspace', array( __CLASS__, 'page' ) );
 	}
 
+	/**
+	 * Add the personal workspace shortcut to the account menu.
+	 *
+	 * @param \WP_Admin_Bar $bar WordPress toolbar instance.
+	 */
 	public static function account_link( $bar ) {
 		if ( Plugin::active() && isset( self::actions()['workspace'] ) ) {
 			$bar->add_node(
@@ -135,6 +186,9 @@ final class Workspace {
 		}
 	}
 
+	/**
+	 * Authorize and save the submitted settings.
+	 */
 	public static function save() {
 		Settings::require_post();
 		if ( ! current_user_can( 'read' ) ) {
@@ -157,7 +211,12 @@ final class Workspace {
 		exit;
 	}
 
-	/** A no-op is successful; a failed store must not display a saved confirmation. */
+	/**
+	 * A no-op is successful; a failed store must not display a saved confirmation.
+	 *
+	 * @param mixed $input Submitted values to validate.
+	 * @param bool  $reset Whether to reset personal preferences.
+	 */
 	private static function store( $input, $reset ) {
 		$user = get_current_user_id();
 		$key  = self::meta_key();
@@ -177,6 +236,9 @@ final class Workspace {
 		return $saved ? true : new \WP_Error( 'workspace_write', __( 'Your preferences could not be saved. Try again shortly.', 'aquila-admin-theme' ) );
 	}
 
+	/**
+	 * Return the permitted actions for the current user.
+	 */
 	public static function actions() {
 		$items = array();
 		foreach ( array(
@@ -253,6 +315,11 @@ final class Workspace {
 		return array_filter( $items, array( Compatibility::class, 'action_allowed' ) );
 	}
 
+	/**
+	 * Return the permitted action links.
+	 *
+	 * @param string $key Setting or destination identifier.
+	 */
 	public static function action_links( $key ) {
 		$available = self::actions();
 		foreach ( self::get( $key ) as $id ) {
@@ -264,6 +331,11 @@ final class Workspace {
 		}
 	}
 
+	/**
+	 * Return the permitted choices for a workspace field.
+	 *
+	 * @param string $key Setting or destination identifier.
+	 */
 	public static function field_choices( $key ) {
 		if ( in_array( $key, array( 'toolbar_pins', 'toolbar_order', 'toolbar_hidden', 'toolbar_more' ), true ) ) {
 			return Toolbar::catalog();
@@ -284,7 +356,15 @@ final class Workspace {
 		return $labels;
 	}
 
-	/** Accessible ordering buttons complement optional dragging. Hidden fields carry stable keys. */
+	/**
+	 * Accessible ordering buttons complement optional dragging. Hidden fields carry stable keys.
+	 *
+	 * @param string $name Field name or supported identifier.
+	 * @param mixed  $value Candidate field value.
+	 * @param array  $choices Permitted control choices.
+	 * @param string $id HTML control identifier.
+	 * @param bool   $ordered Whether destination order is significant.
+	 */
 	public static function list_field( $name, $value, $choices, $id, $ordered = null ) {
 		$ordered = null === $ordered ? false !== strpos( $id, 'order' ) : $ordered;
 		$value   = self::ids( $value );
@@ -319,6 +399,13 @@ final class Workspace {
 		}
 	}
 
+	/**
+	 * Render a personal workspace selection control.
+	 *
+	 * @param string $key Setting or destination identifier.
+	 * @param string $label Visible control label.
+	 * @param array  $choices Permitted control choices.
+	 */
 	private static function select( $key, $label, $choices ) {
 		echo '<p><label for="aq-pref-' . esc_attr( $key ) . '">' . esc_html( $label ) . '</label> <select id="aq-pref-' . esc_attr( $key ) . '" name="prefs[' . esc_attr( $key ) . ']">';
 		foreach ( $choices as $value => $text ) {
@@ -327,6 +414,9 @@ final class Workspace {
 		echo '</select></p>';
 	}
 
+	/**
+	 * Render the authorized settings page for this component.
+	 */
 	public static function page() {
 		if ( ! current_user_can( 'read' ) ) {
 			return;

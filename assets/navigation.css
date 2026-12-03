@@ -393,7 +393,7 @@ body.aquila-admin
         padding-inline-start: 48px;
     }
 }
-body.aquila-admin #adminmenu :is(.menu-counter, .awaiting-mod, .update-plugins) {
+body.aquila-admin #adminmenumain #adminmenu :is(.menu-counter, .awaiting-mod, .update-plugins) {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -406,17 +406,29 @@ body.aquila-admin #adminmenu :is(.menu-counter, .awaiting-mod, .update-plugins) 
     margin-inline-end: 2px;
     padding: 0 6px;
     box-sizing: border-box;
+    border: 0;
     border-radius: 999px;
+    background: var(--aq-primary);
+    box-shadow: none;
+    color: var(--aq-active-text);
     line-height: 1;
     font-size: 11px;
+    font-weight: 700;
     vertical-align: middle;
 }
-body.aquila-admin #adminmenu :is(.menu-counter, .awaiting-mod, .update-plugins) > span {
+body.aquila-admin
+    #adminmenumain
+    #adminmenu
+    :is(.menu-counter, .awaiting-mod, .update-plugins)
+    > span {
     display: block;
     font: inherit;
     line-height: 1;
 }
-body.aquila-admin #adminmenu :is(.menu-counter, .awaiting-mod, .update-plugins).count-0 {
+body.aquila-admin
+    #adminmenumain
+    #adminmenu
+    :is(.menu-counter, .awaiting-mod, .update-plugins).count-0 {
     display: none;
 }
 body.aquila-admin #adminmenu .aq-brand img {
@@ -491,7 +503,10 @@ body.aquila-admin.aq-density-compact #adminmenu .aq-menu-label {
     text-overflow: ellipsis;
     white-space: nowrap;
 }
-body.aquila-admin.aq-density-compact #adminmenu :is(.menu-counter, .awaiting-mod, .update-plugins) {
+body.aquila-admin.aq-density-compact
+    #adminmenumain
+    #adminmenu
+    :is(.menu-counter, .awaiting-mod, .update-plugins) {
     flex: 0 0 auto;
     min-width: 18px;
     height: 18px;

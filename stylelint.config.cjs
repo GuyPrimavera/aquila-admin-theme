@@ -1,4 +1,5 @@
 module.exports = {
+    ignoreFiles: ['node_modules/**', 'vendor/**', 'build/**'],
     rules: {
         'color-no-invalid-hex': true,
         'block-no-empty': true,

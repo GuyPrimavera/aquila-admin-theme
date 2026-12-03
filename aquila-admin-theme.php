@@ -11,7 +11,11 @@
  * Text Domain: aquila-admin-theme
  * Domain Path: /lang/
  * License: GPL-2.0-or-later
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
+ *
+ * @package Aquila_Admin_Theme
  */
+
 defined( 'ABSPATH' ) || exit;
 
 // Avoid duplicate constants and runtimes if another copy has already been loaded.
@@ -21,6 +25,22 @@ if ( defined( 'AQUILA_ADMIN_THEME_FILE' ) ) {
 
 define( 'AQUILA_ADMIN_THEME_FILE', __FILE__ );
 define( 'AQUILA_ADMIN_THEME_VERSION', '4.0.0' );
+
+// Log unsupported PHP runtimes before the requirements guard returns.
+if ( version_compare( PHP_VERSION, '7.4', '<' ) ) {
+	$aquila_php_version  = PHP_VERSION;
+	$aquila_required_php = '7.4';
+
+	// Record why styling is disabled.
+	// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Log the unsupported PHP runtime before Aquila returns without enabling styling.
+	error_log(
+		sprintf(
+			'Aquila Admin Theme: PHP %s is required but %s is installed. Styling is disabled.',
+			$aquila_required_php,
+			$aquila_php_version
+		)
+	);
+}
 
 // Keep the native admin and login usable if files are installed on an older runtime.
 if ( version_compare( PHP_VERSION, '7.4', '<' ) || ( isset( $GLOBALS['wp_version'] ) && version_compare( $GLOBALS['wp_version'], '6.4', '<' ) ) ) {
@@ -43,7 +63,7 @@ require_once __DIR__ . '/includes/class-backups.php';
 require_once __DIR__ . '/includes/class-write-lock.php';
 require_once __DIR__ . '/includes/class-experience.php';
 require_once __DIR__ . '/includes/class-dashboard.php';
-require_once __DIR__ . '/includes/class-settings-tools.php';
+require_once __DIR__ . '/includes/class-settingstools.php';
 require_once __DIR__ . '/includes/class-plugin.php';
 
 add_action( 'init', array( 'Aquila\\Admin\\Plugin', 'boot' ) );

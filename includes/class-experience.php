@@ -1,14 +1,28 @@
 <?php
-/** Progressive enhancements for native lists, settings, media and maintenance screens. */
+/**
+ * Progressive enhancements for native lists, settings, media and maintenance screens.
+ *
+ * @package Aquila_Admin_Theme
+ */
+
 namespace Aquila\Admin;
 
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * Provide accessible settings guidance and interface controls.
+ */
 final class Experience {
+	/**
+	 * Register the WordPress hooks for this component.
+	 */
 	public static function boot() {
 		add_action( 'admin_notices', array( __CLASS__, 'maintenance_help' ) );
 	}
 
+	/**
+	 * Enqueue this component's assets for the current screen.
+	 */
 	public static function assets() {
 		wp_enqueue_style( 'aquila-workspace', plugins_url( 'assets/workspace.css', AQUILA_ADMIN_THEME_FILE ), array( 'aquila-navigation' ), Plugin::asset_version( 'workspace.css' ) );
 		wp_enqueue_script( 'aquila-workspace', plugins_url( 'assets/workspace.js', AQUILA_ADMIN_THEME_FILE ), array(), Plugin::asset_version( 'workspace.js' ), true );
@@ -49,6 +63,9 @@ final class Experience {
 		wp_localize_script( 'aquila-commands', 'aquilaCommands', Toolbar::commands() );
 	}
 
+	/**
+	 * Render the maintenance and recovery guidance.
+	 */
 	public static function maintenance_help() {
 		$screen = get_current_screen();
 		if ( ! Plugin::active() || ! $screen || 'update-core' !== $screen->id || ! current_user_can( 'update_core' ) ) {

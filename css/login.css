@@ -71,7 +71,6 @@ body.login #login form .forgetmenot label {
 }
 body.login #login form #wp-submit {
   border: none;
-  box-shadow: none;
   box-shadow: none !important;
   text-decoration: none;
   text-shadow: none;
@@ -89,7 +88,6 @@ body.login #login form #wp-submit {
   font-size: 14px;
 }
 body.login #login form .input, body.login #login form input[type=checkbox], body.login #login form input[type=text] {
-  display: block;
   -webkit-appearance: none;
      -moz-appearance: none;
           appearance: none;
@@ -182,7 +180,6 @@ body.login #login form#resetpassform .user-pass1-wrap .wp-pwd .password-input-wr
 }
 body.login #backtoblog, body.login #nav {
   font-size: 13px;
-  padding: 0 24px;
   width: 320px;
   max-width: 100%;
   margin: 0 auto !important;

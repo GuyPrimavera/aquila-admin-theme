@@ -20,7 +20,7 @@ Manual acceptance record (pending; fill in tester, versions, date, outcome and r
 | Keyboard only, desktop and mobile drawer | Reach every control; visible focus; Escape exits overlays; no traps; focus restored sensibly | Automated subsets; human usability pass pending |
 | 200%/400% browser zoom and increased text | No lost controls/content; horizontal scrolling limited to deliberate table regions | Automated geometry subsets; human pass pending |
 | Windows High Contrast and reduced motion | Selected/disabled/focus states distinguishable; controls usable without decorative colours | Emulated forced-colour checks; real OS review pending |
-| English US, English UK and Italian catalogues | Complete task instructions, sensible fallbacks, correct interpolation and no clipped labels | 436/436 strings translated per locale; automated catalogue and browser checks; independent human review not performed |
+| English US, English UK and Italian catalogues | Complete task instructions, sensible fallbacks, correct interpolation and no clipped labels | All bundled catalogues complete; automated catalogue and browser checks; independent human review not performed |
 | A complete RTL translation | Logical navigation, correct reading order, numbers/punctuation, mixed-direction branding and toolbar | Synthetic RTL stress checks; fluent-language review pending |
 
 Do not mark pending items passed from an automated result. Test both normal and compact modes and include login/recovery, settings search, report copying, native list bulk actions and toolbar/sidebar menus. Keep passwords and authentication cookies out of the review record.

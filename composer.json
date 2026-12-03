@@ -18,7 +18,8 @@
   },
   "scripts": {
     "lint": "phpcs",
-    "compatibility": "phpcs --standard=PHPCompatibilityWP --runtime-set testVersion 7.4- --extensions=php aquila-admin-theme.php includes",
-    "format": "phpcbf"
+    "compatibility": "phpcs --standard=PHPCompatibilityWP --runtime-set testVersion 7.4- --extensions=php --ignore=vendor/*,node_modules/*,build/* .",
+    "format": "phpcbf",
+    "lint:wordpress": "phpcs --standard=WordPress --extensions=php --ignore=vendor/*,node_modules/*,build/* ."
   }
 }
