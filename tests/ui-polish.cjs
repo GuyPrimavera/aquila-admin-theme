@@ -33,7 +33,11 @@ if (
     );
     async function go(route) {
         const r = await page.goto(base + '/wp-admin/' + route, {
-            waitUntil: route.startsWith('post.php') ? 'domcontentloaded' : 'networkidle'
+            // Finish Firefox's native preferences requests before leaving the editor again.
+            waitUntil:
+                engine !== 'firefox' && route.startsWith('post.php')
+                    ? 'domcontentloaded'
+                    : 'networkidle'
         });
         assert.ok(r.status() < 400);
     }

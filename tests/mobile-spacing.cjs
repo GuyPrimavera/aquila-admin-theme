@@ -19,12 +19,34 @@ const fixture = JSON.parse(fs.readFileSync(process.env.AQUILA_TEST_FIXTURE));
         });
     const page = await context.newPage(),
         results = [],
-        errors = [];
+        errors = [],
+        rejections = [];
+    await page.addInitScript(() => {
+        window.addEventListener('unhandledrejection', (event) => {
+            const reason = event.reason;
+            console.error(
+                'AQUILA_REJECTION ' +
+                    JSON.stringify({
+                        message: reason?.message || String(reason),
+                        code: reason?.code,
+                        stack: reason?.stack
+                    })
+            );
+        });
+    });
+    page.on('console', (message) => {
+        if (message.text().startsWith('AQUILA_REJECTION '))
+            rejections.push(JSON.parse(message.text().slice('AQUILA_REJECTION '.length)));
+    });
     page.on('pageerror', (e) => errors.push(e.message));
     page.on('dialog', (d) => d.accept());
     async function go(route) {
         const r = await page.goto(base + '/wp-admin/' + route, {
-            waitUntil: /post(?:-new)?\.php/.test(route) ? 'domcontentloaded' : 'networkidle'
+            // Firefox rejects unfinished native preferences fetches when leaving an editor.
+            waitUntil:
+                engine !== 'firefox' && /post(?:-new)?\.php/.test(route)
+                    ? 'domcontentloaded'
+                    : 'networkidle'
         });
         assert.ok(r.status() < 400);
     }
@@ -138,11 +160,12 @@ const fixture = JSON.parse(fs.readFileSync(process.env.AQUILA_TEST_FIXTURE));
                     }
                 }
             );
+        if (rejections.length) console.log('Unhandled rejections: ' + JSON.stringify(rejections));
         assert.deepEqual(errors, []);
     } finally {
         fs.writeFileSync(
             path.join(out, 'mobile-spacing-' + engine + '.json'),
-            JSON.stringify({ results, errors }, null, 2)
+            JSON.stringify({ results, errors, rejections }, null, 2)
         );
         await browser.close();
     }
