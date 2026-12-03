@@ -1,10 +1,16 @@
-<?php if (__FILE__ == $_SERVER['SCRIPT_FILENAME']) { exit; }
+<?php
+/**
+ * Legacy admin dashboard.
+ *
+ * @package Aquila_Admin_Theme
+ */
 
-include('widgets/removeWidgets.php');
-include('widgets/welcomeWidget.php');
-include('widgets/pluginWidget.php');
+defined( 'ABSPATH' ) || exit;
 
-include('functions/addClasses.php');
-include('functions/hideNag.php');
-include('functions/postToBlog.php');
-include('functions/footer.php');
+require 'widgets/remove-widgets.php';
+require 'widgets/welcome-widget.php';
+require 'widgets/plugin-widget.php';
+require 'functions/add-classes.php';
+require 'functions/hide-nag.php';
+require 'functions/post-to-blog.php';
+require 'functions/footer.php';

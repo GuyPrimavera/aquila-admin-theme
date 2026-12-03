@@ -1,0 +1,20 @@
+/* Full-width plugin headers must clear both sides of the content gutter. */
+body.aquila-admin.wpforms-admin-page #wpcontent {
+    padding-inline: 0;
+}
+body.aquila-admin.wpforms-admin-page #wpforms-notice-bar {
+    box-sizing: border-box;
+    margin-bottom: 0;
+    background: var(--aq-surface);
+    color: var(--aq-muted);
+    border-top-color: var(--aq-border);
+}
+body.aquila-admin.wpforms-admin-page #wpforms-notice-bar a {
+    color: var(--aq-link);
+}
+body.aquila-admin.wpforms-admin-page #wpforms-header {
+    background: var(--aq-background);
+}
+body.aquila-admin.aq-density-compact.wpforms-admin-page #wpcontent {
+    padding-inline: 0;
+}

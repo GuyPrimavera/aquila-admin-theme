@@ -1,0 +1,66 @@
+/* Opt-in integration wrapper. Never applies the admin shell to public content. */
+.aquila-admin-panel {
+    box-sizing: border-box;
+    width: min(100%, var(--aq-menu-width));
+    padding: 12px;
+    color: var(--aq-menu-text);
+    background: var(--aq-menu);
+    border-radius: var(--aq-radius);
+    font-size: var(--aq-font-size);
+}
+.aquila-admin-panel :is(ul, li) {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.aquila-admin-panel a {
+    color: var(--aq-menu-text);
+    text-decoration: none;
+}
+.aquila-admin-panel a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -3px;
+}
+.aquila-admin-panel a.menu-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    line-height: 1.5;
+    border-radius: 8px;
+}
+.aquila-admin-panel a.menu-top .wp-menu-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 24px;
+    width: 24px;
+    height: 24px;
+    color: var(--aq-menu-icon);
+}
+.aquila-admin-panel .wp-menu-image::before {
+    padding: 0;
+    line-height: 24px;
+}
+.aquila-admin-panel a:is(:hover, :focus) {
+    background: var(--aq-menu-hover);
+    color: var(--aq-menu-text);
+}
+.aquila-admin-panel a:is(:hover, :focus) .wp-menu-image {
+    color: var(--aq-menu-icon-hover);
+}
+.aquila-admin-panel li.current > a.menu-top {
+    background: var(--aq-accent-fill);
+    color: var(--aq-active-text);
+}
+.aquila-admin-panel li.current .wp-menu-image {
+    color: var(--aq-menu-icon-active);
+}
+.aquila-admin-panel .wp-submenu {
+    padding-inline-start: 24px;
+}
+.aquila-admin-panel .wp-submenu a {
+    display: block;
+    padding: 8px 10px;
+    border-radius: 6px;
+}

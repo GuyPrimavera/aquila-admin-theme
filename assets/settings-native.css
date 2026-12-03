@@ -1,0 +1,37 @@
+/* Aquila-owned forms use native content colours even with a dark navigation preset. */
+body.aquila-admin .aq-settings {
+    --aq-surface: #fff;
+    --aq-background: #f6f7f7;
+    --aq-text: #1d2327;
+    --aq-muted: #50575e;
+    --aq-border: #c3c4c7;
+    --aq-link: #2271b1;
+    --aq-shadow: 0 1px 2px rgb(0 0 0 / 5%);
+    color: var(--aq-text);
+}
+body.aquila-admin .aq-settings :is(h1, h2, h3, label, legend, p) {
+    color: inherit;
+}
+body.aquila-admin .aq-settings a:not(.button) {
+    color: var(--aq-link);
+}
+body.aquila-admin .aq-settings .aq-card {
+    border: 1px solid var(--aq-border);
+    border-radius: 6px;
+    background: var(--aq-surface);
+}
+body.aquila-admin .aq-settings .aq-logo-field {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+body.aquila-admin .aq-settings .aq-logo-field input.regular-text {
+    flex: 1 1 250px;
+}
+body.aquila-admin .aq-settings .aq-logo-field .button {
+    margin: 0;
+}
+body.aquila-admin .aq-settings .aq-logo-preview:not([hidden]) {
+    flex-basis: 100%;
+}

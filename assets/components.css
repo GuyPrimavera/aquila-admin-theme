@@ -1,0 +1,825 @@
+/* Shared WordPress surfaces. Content canvases and media previews keep their content styles. */
+body.aquila-admin {
+    --aq-sidebar-space: var(--aq-menu-width);
+    --wpds-color-background-surface-neutral: var(--aq-background);
+    --wpds-color-background-surface-neutral-strong: var(--aq-surface);
+    --wpds-color-foreground-content-neutral: var(--aq-text);
+    --wpds-color-foreground-content-neutral-weak: var(--aq-muted);
+    --wpds-color-foreground-interactive-brand: var(--aq-link);
+    --wpds-color-foreground-interactive-neutral: var(--aq-text);
+    --wpds-color-stroke-interactive-brand: var(--aq-primary);
+    --wpds-color-stroke-surface-neutral-weak: var(--aq-border);
+}
+body.aquila-admin.folded {
+    --aq-sidebar-space: 64px;
+}
+body.aquila-admin.is-fullscreen-mode {
+    --aq-sidebar-space: 0px;
+}
+body.aquila-admin #wpcontent,
+body.aquila-admin #wpfooter {
+    margin-left: 0;
+    margin-right: 0;
+    margin-inline-start: var(--aq-sidebar-space);
+}
+body.aquila-admin #wpadminbar {
+    inset-inline-start: var(--aq-sidebar-space);
+    inset-inline-end: 0;
+    width: calc(100% - var(--aq-sidebar-space));
+}
+body.aquila-admin:not(.is-fullscreen-mode) .interface-interface-skeleton,
+body.rtl.aquila-admin:not(.is-fullscreen-mode) .interface-interface-skeleton {
+    left: 0;
+    right: 0;
+    inset-inline-start: var(--aq-sidebar-space);
+    top: var(--wp-admin--admin-bar--height, 64px);
+}
+body.rtl.aquila-admin #adminmenu div.wp-menu-name {
+    padding: 11px 37px 11px 4px;
+}
+body.rtl.aquila-admin #adminmenu div.wp-menu-image {
+    float: right;
+}
+body.rtl.aquila-admin #adminmenu .wp-submenu {
+    left: auto;
+}
+body.rtl.aquila-admin #adminmenu .wp-has-current-submenu .wp-submenu {
+    inset-inline-start: auto;
+}
+body.aquila-admin .wrap > h1 {
+    letter-spacing: -0.6px;
+    line-height: 1.35;
+}
+.aquila-admin .wrap > .page-title-action {
+    border: 1px solid var(--aq-border);
+    border-radius: 8px;
+    background: var(--aq-surface);
+    color: var(--aq-link);
+    padding: 7px 12px;
+    box-shadow: var(--aq-shadow);
+}
+.aquila-admin .wrap > .page-title-action:hover {
+    background: var(--aq-primary);
+    color: var(--aq-active-text);
+    border-color: var(--aq-primary);
+}
+.aquila-admin .subsubsub {
+    margin-block: 0 14px;
+    color: var(--aq-muted);
+}
+.aquila-admin .subsubsub a {
+    color: var(--aq-muted);
+}
+.aquila-admin .subsubsub .current {
+    color: var(--aq-text);
+}
+.aquila-admin .subsubsub .count,
+.aquila-admin .tablenav .displaying-num {
+    color: var(--aq-muted);
+}
+.aquila-admin .tablenav {
+    margin-block: 12px;
+    height: auto;
+    min-height: 32px;
+}
+.aquila-admin .wp-list-table {
+    border-radius: var(--aq-radius);
+    border-spacing: 0;
+}
+.aquila-admin .wp-list-table thead th,
+.aquila-admin .wp-list-table thead td {
+    background: var(--aq-background);
+    border-bottom: 1px solid var(--aq-border);
+    font-weight: 600;
+    padding-block: 14px;
+}
+.aquila-admin .wp-list-table thead > tr > :first-child {
+    border-start-start-radius: var(--aq-radius);
+}
+.aquila-admin .wp-list-table thead > tr > :last-child {
+    border-start-end-radius: var(--aq-radius);
+}
+.aquila-admin .wp-list-table tbody th,
+.aquila-admin .wp-list-table tbody td {
+    padding-block: 14px;
+    border-bottom: 1px solid var(--aq-border);
+}
+.aquila-admin .wp-list-table tfoot th,
+.aquila-admin .wp-list-table tfoot td {
+    border-top-color: var(--aq-border);
+}
+.aquila-admin .wp-list-table a.row-title {
+    font-weight: 600;
+}
+.aquila-admin .row-actions,
+.aquila-admin .row-actions a {
+    font-size: 12px;
+}
+.aquila-admin .row-actions .delete a,
+.aquila-admin .row-actions .trash a,
+.aquila-admin .submitdelete {
+    color: var(--aq-error);
+}
+/* Core paints plugin rows white and nested descriptions dark independently of the table. */
+body.aquila-admin .plugins > tbody > tr,
+body.aquila-admin .plugins > tbody > tr > :is(th, td) {
+    background-color: var(--aq-surface);
+    color: var(--aq-text);
+}
+/* Updates uses tbody.plugins inside table.updates-table, unlike Installed Plugins. */
+body.aquila-admin table.updates-table > tbody > tr > :is(th, td) {
+    background-color: var(--aq-surface);
+    color: var(--aq-text);
+    border-color: var(--aq-border);
+}
+body.aquila-admin table.updates-table > tbody > tr:nth-child(even) > :is(th, td) {
+    background-color: var(--aq-background);
+}
+body.aquila-admin table.updates-table .plugin-title :is(p, strong) {
+    color: var(--aq-text);
+}
+body.aquila-admin .wp-list-table.plugins > tbody > tr:is(.active, .inactive) > :is(th, td) {
+    box-shadow: none;
+    border-color: var(--aq-border);
+}
+body.aquila-admin .plugins > tbody > tr.active > :is(th, td) {
+    background-color: color-mix(in srgb, var(--aq-primary) 5%, var(--aq-surface));
+}
+body.aquila-admin .plugins .active :is(th, td).check-column {
+    border-inline-start-color: var(--aq-primary);
+}
+body.aquila-admin .plugins :is(thead, tfoot) > tr > :is(th, td) {
+    background-color: var(--aq-background);
+    color: var(--aq-text);
+}
+body.aquila-admin .widefat td :is(p, ol, ul) {
+    color: inherit;
+}
+body.aquila-admin .plugins .plugin-title strong,
+body.aquila-admin .plugins .plugin-description {
+    color: var(--aq-text);
+}
+body.aquila-admin .plugins .plugin-version-author-uri,
+body.aquila-admin .plugins .required-by,
+body.aquila-admin .plugins .requires {
+    color: var(--aq-muted);
+}
+body.aquila-admin .subsubsub a .count,
+body.aquila-admin .subsubsub a.current .count {
+    color: var(--aq-muted);
+}
+.aquila-admin .tablenav-pages .pagination-links :is(a, span.button, .current-page) {
+    border: 1px solid var(--aq-border);
+    border-radius: 7px;
+    background: var(--aq-surface);
+    color: var(--aq-text);
+}
+.aquila-admin :is(.column-comments, .column-response) .post-com-count-approved::after {
+    border-top-color: var(--aq-muted);
+}
+.aquila-admin :is(.column-comments, .column-response) .post-com-count-approved {
+    background: var(--aq-muted);
+    color: var(--aq-surface);
+}
+.aquila-admin .search-box input[type='search'],
+.aquila-admin .tablenav select {
+    min-height: 34px;
+}
+.aquila-admin :is(.nav-tab-wrapper, .wrap h2.nav-tab-wrapper) {
+    border-bottom: 1px solid var(--aq-border);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+}
+.aquila-admin .nav-tab {
+    margin-inline: 0 8px;
+    padding: 9px 15px;
+    border: 1px solid var(--aq-border);
+    border-radius: 8px;
+    background: var(--aq-surface);
+    color: var(--aq-muted);
+}
+.aquila-admin .nav-tab-active,
+.aquila-admin .nav-tab-active:hover,
+.aquila-admin .nav-tab-active:focus {
+    background: var(--aq-primary);
+    border-color: var(--aq-primary);
+    color: var(--aq-active-text);
+}
+.aquila-admin .wrap > form:has(> .form-table):not(.aq-settings-form),
+.aquila-admin .card,
+.aquila-admin .health-check-accordion,
+.aquila-admin #col-left .form-wrap,
+.aquila-admin .menu-edit {
+    background: var(--aq-surface);
+    border: 1px solid var(--aq-border);
+    border-radius: var(--aq-radius);
+    box-shadow: var(--aq-shadow);
+}
+.aquila-admin .wrap > form:has(> .form-table):not(.aq-settings-form) {
+    padding: 24px;
+    box-sizing: border-box;
+}
+.aquila-admin .form-table th {
+    font-weight: 550;
+    color: var(--aq-text);
+}
+.aquila-admin .form-table td p,
+.aquila-admin .form-table label {
+    color: var(--aq-text);
+}
+.aquila-admin .form-table td .description,
+.aquila-admin .form-table .description {
+    color: var(--aq-muted);
+}
+.aquila-admin .form-table input.regular-text,
+.aquila-admin .form-table .large-text {
+    max-width: 100%;
+}
+.aquila-admin
+    .form-table
+    input:not([type='checkbox']):not([type='radio']):not([type='color']):not([type='range']):not(
+        [type='hidden']
+    ),
+.aquila-admin .form-table select {
+    min-height: 36px;
+}
+.aquila-admin #col-left .form-wrap {
+    padding: 20px;
+    box-sizing: border-box;
+}
+.aquila-admin .form-wrap p,
+.aquila-admin .form-wrap label {
+    color: var(--aq-muted);
+}
+.aquila-admin input:disabled,
+.aquila-admin textarea:disabled,
+.aquila-admin select:disabled,
+.aquila-admin .button:disabled,
+.aquila-admin .button[aria-disabled='true'] {
+    opacity: 0.6;
+    cursor: default;
+}
+.aquila-admin .button.button-primary:disabled {
+    color: var(--aq-active-text) !important;
+    background: var(--aq-primary) !important;
+    border-color: var(--aq-primary) !important;
+}
+
+.aquila-admin input::placeholder,
+.aquila-admin textarea::placeholder {
+    color: var(--aq-muted);
+}
+.aquila-admin
+    :is(
+        .health-check-accordion-trigger,
+        .health-check-accordion-panel,
+        .privacy-settings-header,
+        .plugin-card-bottom,
+        .theme-browser .theme .theme-name
+    ) {
+    background: var(--aq-surface);
+    color: var(--aq-text);
+    border-color: var(--aq-border);
+}
+.aquila-admin .health-check-accordion-trigger:hover {
+    background: var(--aq-background);
+}
+.aquila-admin
+    :is(
+        .plugin-card,
+        .theme-browser .theme,
+        .theme-overlay .theme-wrap,
+        .widget,
+        #menu-management .menu-edit
+    ) {
+    border-color: var(--aq-border);
+    border-radius: var(--aq-radius);
+    background: var(--aq-surface);
+    box-shadow: var(--aq-shadow);
+}
+.aquila-admin .plugin-card-bottom {
+    border-radius: 0 0 var(--aq-radius) var(--aq-radius);
+}
+.aquila-admin .theme-browser .theme .theme-name {
+    border-radius: 0 0 var(--aq-radius) var(--aq-radius);
+}
+.aquila-admin .theme-browser .theme.active .theme-name {
+    background: var(--aq-primary);
+    color: var(--aq-active-text);
+}
+.aquila-admin
+    :is(
+        .theme-actions,
+        .theme-overlay .theme-header,
+        .theme-overlay .theme-actions,
+        .widget-top,
+        .menu-item-bar .menu-item-handle,
+        .menu-settings,
+        .manage-menus
+    ) {
+    background: var(--aq-background);
+    color: var(--aq-text);
+    border-color: var(--aq-border);
+}
+.aquila-admin
+    :is(
+        .widget-inside,
+        .menu-item-settings,
+        .widgets-holder-wrap,
+        .menu-edit #nav-menu-header,
+        .menu-edit #nav-menu-footer,
+        #available-widgets
+    ) {
+    background: var(--aq-surface);
+    color: var(--aq-text);
+    border-color: var(--aq-border);
+}
+.aquila-admin .menu-item-handle {
+    border-radius: 7px;
+}
+.aquila-admin #screen-meta,
+.aquila-admin #screen-meta-links .show-settings {
+    background: var(--aq-surface);
+    color: var(--aq-text);
+    border-color: var(--aq-border);
+}
+.aquila-admin #screen-meta-links .show-settings {
+    border-radius: 0 0 7px 7px;
+}
+.aquila-admin .notice {
+    border-color: var(--aq-border);
+    color: var(--aq-text);
+}
+.aquila-admin .notice.notice-success {
+    border-inline-start-color: var(--aq-success);
+}
+.aquila-admin .notice.notice-error {
+    border-inline-start-color: var(--aq-error);
+}
+.aquila-admin .notice.notice-warning {
+    border-inline-start-color: var(--aq-warning);
+}
+.aquila-admin .notice.notice-info {
+    border-inline-start-color: var(--aq-primary);
+}
+/* Media library and dialogs. Never target the image/video/document being edited. */
+/* A two-tone preview makes transparent light and dark artwork distinguishable. */
+.aquila-admin .media-frame .attachment .thumbnail {
+    background-color: var(--aq-surface);
+    background-image:
+        linear-gradient(
+            45deg,
+            var(--aq-muted) 25%,
+            transparent 25%,
+            transparent 75%,
+            var(--aq-muted) 75%
+        ),
+        linear-gradient(
+            45deg,
+            var(--aq-muted) 25%,
+            transparent 25%,
+            transparent 75%,
+            var(--aq-muted) 75%
+        );
+    background-size: 16px 16px;
+    background-position:
+        0 0,
+        8px 8px;
+}
+.aquila-admin
+    :is(
+        .media-frame,
+        .media-frame-content,
+        .media-frame-router .media-menu-item,
+        .media-frame-title,
+        .media-modal-content,
+        .media-toolbar,
+        .media-frame-menu .media-menu,
+        .media-frame-toolbar .media-toolbar
+    ) {
+    background: var(--aq-surface);
+    color: var(--aq-text);
+    border-color: var(--aq-border);
+}
+.aquila-admin
+    :is(.media-sidebar, .attachment-info, .media-uploader-status, .media-embed, .media-selection) {
+    background: var(--aq-background);
+    color: var(--aq-text);
+    border-color: var(--aq-border);
+}
+.aquila-admin .media-modal-content {
+    border-radius: var(--aq-radius);
+    box-shadow: var(--aq-shadow);
+    overflow: hidden;
+}
+.aquila-admin .media-menu > a {
+    color: var(--aq-muted);
+}
+.aquila-admin .media-menu > a.active {
+    color: var(--aq-link);
+    border-inline-start: 3px solid var(--aq-primary);
+    background: var(--aq-background);
+}
+.aquila-admin .attachments-browser .media-toolbar {
+    border: 1px solid var(--aq-border);
+    border-radius: 10px;
+}
+.aquila-admin .attachment .check,
+.aquila-admin .attachment.selected .check {
+    background: var(--aq-primary);
+    border-color: var(--aq-primary);
+}
+.aquila-admin .attachment.details,
+.aquila-admin .attachment.selected {
+    box-shadow: 0 0 0 3px var(--aq-primary);
+}
+.aquila-admin .attachment-display-settings label,
+.aquila-admin .attachment-details .setting .name {
+    color: var(--aq-muted);
+}
+/* WordPress React controls, editor chrome and dialogs. The editor canvas is isolated. */
+.aquila-admin
+    :is(
+        .components-card,
+        .components-panel,
+        .components-panel__body,
+        .components-modal__frame,
+        .components-popover__content,
+        .components-menu-group,
+        .interface-interface-skeleton__header,
+        .interface-interface-skeleton__sidebar,
+        .interface-interface-skeleton__footer,
+        .editor-header
+    ) {
+    background-color: var(--aq-surface);
+    color: var(--aq-text);
+    border-color: var(--aq-border);
+}
+.aquila-admin :is(.components-card, .components-modal__frame) {
+    border-radius: var(--aq-radius);
+    box-shadow: var(--aq-shadow);
+}
+.aquila-admin .components-card__divider,
+.aquila-admin .components-panel__body {
+    border-color: var(--aq-border);
+}
+.aquila-admin .components-button.is-primary {
+    background: var(--aq-primary);
+    color: var(--aq-active-text);
+    border-radius: 7px;
+}
+.aquila-admin .components-button.is-secondary,
+.aquila-admin .components-button.is-tertiary,
+.aquila-admin .components-button.is-link {
+    color: var(--aq-link);
+}
+.aquila-admin .components-button.is-secondary {
+    box-shadow: inset 0 0 0 1px var(--aq-border);
+    border-radius: 7px;
+}
+.aquila-admin .components-button.is-destructive {
+    color: var(--aq-error);
+}
+.aquila-admin .components-button:disabled {
+    opacity: 0.6;
+}
+.aquila-admin .components-panel__body-title .components-button {
+    color: var(--aq-text);
+}
+.aquila-admin .components-modal__header {
+    background: var(--aq-surface);
+    color: var(--aq-text);
+    border-color: var(--aq-border);
+}
+.aquila-admin
+    :is(
+        .components-text-control__input,
+        .components-textarea-control__input,
+        .components-select-control__input,
+        .components-input-control__input,
+        .components-combobox-control__suggestions-container
+    ) {
+    background: var(--aq-surface);
+    color: var(--aq-text);
+    border-color: var(--aq-border);
+    border-radius: 7px;
+}
+/* This layer sits above React inputs: an opaque fill covers their text. */
+.aquila-admin .components-input-control__backdrop {
+    background: transparent;
+    border-color: var(--aq-border);
+    border-radius: 7px;
+}
+.aquila-admin .components-form-toggle.is-checked .components-form-toggle__track {
+    background: var(--aq-primary);
+}
+.aquila-admin
+    :is(
+        .select2-dropdown,
+        .select2-container .select2-selection--single,
+        .select2-container .select2-selection--multiple
+    ) {
+    border-color: var(--aq-border);
+    border-radius: 7px;
+    background: var(--aq-surface);
+    color: var(--aq-text);
+}
+.aquila-admin .select2-container--default .select2-results__option--highlighted[aria-selected] {
+    background: var(--aq-primary);
+    color: var(--aq-active-text);
+}
+@media (min-width: 783px) and (max-width: 960px) {
+    body.aquila-admin.auto-fold {
+        --aq-sidebar-space: 64px;
+    }
+}
+@media (max-width: 782px) {
+    body.aquila-admin,
+    body.aquila-admin.folded,
+    body.aquila-admin.auto-fold {
+        --aq-sidebar-space: 0px;
+    }
+    body.rtl.aquila-admin #wpcontent,
+    body.rtl.aquila-admin #wpfooter {
+        margin-inline-start: 0;
+    }
+    .aquila-admin .wrap > form:has(> .form-table):not(.aq-settings-form) {
+        padding: 16px;
+    }
+    .aquila-admin :is(.form-table, .form-table tbody, .form-table tr, .form-table td) {
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+    .aquila-admin
+        .form-table
+        :is(input.regular-text, input.large-text, textarea.large-text, select) {
+        width: 100%;
+        max-width: 100%;
+    }
+    .aquila-admin .wp-list-table tbody th,
+    .aquila-admin .wp-list-table tbody td {
+        padding-block: 10px;
+    }
+    .aquila-admin .wp-list-table .is-expanded td {
+        padding-block: 5px;
+    }
+    .aquila-admin .nav-tab-wrapper {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    .aquila-admin .nav-tab {
+        margin: 0;
+    }
+    .aquila-admin .media-modal-content {
+        border-radius: 0;
+    }
+    .aquila-admin .media-frame .media-toolbar .search {
+        max-width: 100%;
+    }
+    .aquila-admin #col-left .form-wrap {
+        padding: 16px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .aquila-admin .components-spinner {
+        animation-duration: 3s;
+    }
+}
+@media (forced-colors: active) {
+    .aquila-admin :is(.postbox, .card, .wp-list-table, .components-card) {
+        border: 1px solid CanvasText;
+    }
+}
+@media (max-width: 782px) {
+    .aquila-admin .form-table .select2-container {
+        width: 100% !important;
+        max-width: 100%;
+    }
+    .aquila-admin #your-profile .form-table {
+        table-layout: fixed;
+        width: 100%;
+    }
+    .aquila-admin .form-table td {
+        overflow-wrap: anywhere;
+    }
+}
+.aquila-admin .notice :is(p, li, strong, h2, h3, .e-notice__content) {
+    color: var(--aq-text);
+}
+.aquila-admin .notice a:not([class*='button']):not([class*='btn']) {
+    color: var(--aq-link);
+}
+/* Select2's clipped source controls must retain their accessible one-pixel geometry. */
+body.aquila-admin select.select2-hidden-accessible {
+    min-width: 0 !important;
+    min-height: 0 !important;
+    max-width: 1px !important;
+    width: 1px !important;
+}
+/* Light accents in dark mode need a dark React checkmark as well as a classic one. */
+@media (forced-colors: none) {
+    body.aquila-admin
+        .components-checkbox-control__input[type='checkbox']:not(:disabled):is(
+            :checked,
+            :indeterminate
+        ) {
+        background: var(--aq-primary);
+        border-color: var(--aq-primary);
+    }
+    body.aquila-admin
+        .components-checkbox-control:not(:has(:disabled))
+        svg:is(.components-checkbox-control__checked, .components-checkbox-control__indeterminate) {
+        fill: var(--aq-active-text);
+    }
+    body.aquila-admin .components-form-toggle.is-checked .components-form-toggle__thumb {
+        background: var(--aq-active-text);
+        border-color: var(--aq-active-text);
+    }
+}
+
+/* Core's active Media Library tab otherwise restores a white background in dark mode. */
+body.aquila-admin .media-modal .media-router .media-menu-item {
+    color: var(--aq-muted);
+    background: transparent;
+}
+body.aquila-admin .media-modal .media-router .media-menu-item:is(.active, :hover, :focus) {
+    color: var(--aq-text);
+    background: var(--aq-surface);
+    border-color: var(--aq-border);
+}
+body.aquila-admin .media-modal .media-router .media-menu-item.active {
+    border-top-color: var(--aq-primary);
+    border-bottom-color: var(--aq-surface);
+}
+
+/* Icons in filled actions must use the action foreground, not a surrounding card accent. */
+body.aquila-admin .button.button-primary :is(.dashicons, .dashicons::before, svg, i),
+body.aquila-admin .aq-welcome .button.button-primary :is(.dashicons, .dashicons::before, svg, i) {
+    color: var(--aq-button-icon);
+}
+body.aquila-admin .button.button-primary svg {
+    fill: currentColor;
+}
+body.aquila-admin .aq-welcome-buttons .button {
+    justify-content: center;
+    min-height: 36px;
+    line-height: 1.5;
+}
+body.aquila-admin .aq-welcome-buttons .dashicons {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 18px;
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+    line-height: 1;
+    margin: 0;
+}
+body.aquila-admin .aq-welcome-buttons .dashicons::before {
+    line-height: 1;
+}
+@media (forced-colors: active) {
+    body.aquila-admin .button.button-primary :is(.dashicons, svg, i) {
+        color: ButtonText;
+    }
+}
+/* Screen Options and Help occupy a row of their own on small screens. */
+@media (max-width: 782px) {
+    body.aquila-admin #screen-meta-links {
+        float: none;
+        position: static;
+        display: flex;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        width: 100%;
+        height: auto;
+        margin: 0 0 12px;
+    }
+    body.aquila-admin #screen-meta-links .show-settings {
+        min-height: 40px;
+    }
+}
+/* Notice links keep link colours, while filled actions keep their own foreground. */
+body.aquila-admin .notice a.button-primary {
+    color: var(--aq-active-text);
+    background-color: var(--aq-primary);
+    border-color: var(--aq-primary);
+}
+body.aquila-admin .button-primary :is(.dashicons, .dashicons::before, svg, i) {
+    color: var(--aq-button-icon);
+}
+
+/* Native notices must pair their text and surfaces in either a light or dark palette. */
+body.aquila-admin #wpbody :is(div.notice, div.updated, div.error, div.update-nag) {
+    color: var(--aq-text);
+    background-color: var(--aq-surface);
+    border-color: var(--aq-border);
+}
+body.aquila-admin #wpbody :is(div.updated, div.error, div.update-nag) :is(p, li, strong, h2, h3) {
+    color: var(--aq-text);
+}
+body.aquila-admin
+    #wpbody
+    :is(div.updated, div.error, div.update-nag)
+    a:not([class*='button']):not([class*='btn']) {
+    color: var(--aq-link);
+}
+body.aquila-admin #wpbody :is(div.updated, div.notice-success) {
+    border-inline-start-color: var(--aq-success);
+}
+body.aquila-admin #wpbody :is(div.error, div.notice-error) {
+    border-inline-start-color: var(--aq-error);
+}
+body.aquila-admin #wpbody :is(div.update-nag, div.notice-warning) {
+    border-inline-start-color: var(--aq-warning);
+}
+body.aquila-admin #wpbody div.notice-info {
+    border-inline-start-color: var(--aq-primary);
+}
+body.aquila-admin #wpbody .notice-dismiss::before {
+    color: var(--aq-muted);
+}
+body.aquila-admin #wpbody .notice-dismiss:is(:hover, :focus-visible)::before {
+    color: var(--aq-link);
+}
+/* Core's embedded black SVG arrow cannot follow a user-selected dark palette. */
+body.aquila-admin
+    #wpbody
+    :is(.tablenav, .search-box, .form-table)
+    select:not(.select2-hidden-accessible):not(.components-select-control__input) {
+    appearance: auto;
+    background-image: none;
+    color-scheme: inherit;
+}
+body.aquila-admin #wpbody select option {
+    color: var(--aq-text);
+    background-color: var(--aq-surface);
+}
+body.aquila-admin #wpfooter :is(#footer-left, #footer-upgrade) {
+    color: var(--aq-muted);
+}
+/* Some premium actions are outside core's row-actions wrapper. */
+body.aquila-admin .plugins a:not(.button),
+body.aquila-admin .plugins a :is(strong, span) {
+    color: var(--aq-link) !important;
+}
+body.aquila-admin .plugins .delete :is(a, a strong, a span),
+body.aquila-admin .plugins a.submitdelete {
+    color: var(--aq-error) !important;
+}
+
+body.aquila-admin .plugins .plugin-update-tr .update-message p::before {
+    color: var(--aq-warning);
+}
+
+/* Core help pointers are appended to body, outside the admin content wrapper. */
+body.aquila-admin .wp-pointer-content {
+    color: var(--aq-text);
+    background: var(--aq-surface);
+    border-color: var(--aq-border);
+}
+body.aquila-admin .wp-pointer-content :is(p, h4) {
+    color: var(--aq-text);
+}
+body.aquila-admin .wp-pointer-content h3 {
+    color: var(--aq-active-text);
+    background: var(--aq-primary);
+    border-color: var(--aq-primary);
+}
+body.aquila-admin .wp-pointer-content h3::before {
+    color: var(--aq-primary);
+    background: var(--aq-active-text);
+}
+body.aquila-admin .wp-pointer-content a:not(.button) {
+    color: var(--aq-link);
+}
+body.aquila-admin .wp-pointer-buttons a.close::before {
+    color: var(--aq-muted);
+}
+body.aquila-admin .wp-pointer-buttons a.close:is(:hover, :focus-visible)::before {
+    color: var(--aq-link);
+}
+body.aquila-admin :is(.wp-pointer-top, .wp-pointer-undefined) .wp-pointer-arrow,
+body.aquila-admin :is(.wp-pointer-top, .wp-pointer-undefined) .wp-pointer-arrow-inner {
+    border-bottom-color: var(--aq-primary);
+}
+body.aquila-admin .wp-pointer-bottom .wp-pointer-arrow {
+    border-top-color: var(--aq-border);
+}
+body.aquila-admin .wp-pointer-bottom .wp-pointer-arrow-inner {
+    border-top-color: var(--aq-surface);
+}
+body.aquila-admin .wp-pointer-left .wp-pointer-arrow {
+    border-right-color: var(--aq-border);
+}
+body.aquila-admin .wp-pointer-left .wp-pointer-arrow-inner {
+    border-right-color: var(--aq-surface);
+}
+body.aquila-admin .wp-pointer-right .wp-pointer-arrow {
+    border-left-color: var(--aq-border);
+}
+body.aquila-admin .wp-pointer-right .wp-pointer-arrow-inner {
+    border-left-color: var(--aq-surface);
+}

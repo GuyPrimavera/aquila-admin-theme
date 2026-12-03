@@ -1,291 +1,135 @@
 === Aquila Admin Theme ===
 Contributors: GuyPrimavera
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=YVPWSJB4SPN5N
-Tags: admin theme, material design wordpress, material design admin theme, material design wordpress admin, material wordpress, admin, admin panel, admin theme style plugin, admin-theme, admin theme, aquila, backend theme, clean admin, color scheme, colour scheme, custom admin theme, flat admin theme, free admin theme, modern admin theme, new admin ui, plugin, simple admin theme, white label, white label admin, wordpress, WordPress admin, wordpress admin theme, wp-admin, wp admin page, wp admin theme
-Requires at least: 4.0
-Tested up to: 5.7
-Stable tag: 3.1.1
+Tags: admin theme, dashboard, custom colors, login, white label
+Requires at least: 6.4
+Requires PHP: 7.4
+Stable tag: 4.0.0
+Tested up to: 7.1
 License: GPLv2 or later
-License URI: http://www.gnu.org/licenses/gpl-2.0.html
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Material Design inspired admin theme with a customisable color scheme. Add your own custom logo to match your website.
+Customise your WordPress dashboard, navigation and login with colour presets, branding, personal preferences and multisite controls.
 
 == Description ==
 
-A Material Design inspired customisable color scheme and re-design for WordPress Admin (v4.0 onwards). Aquila also cleans up the admin area from unnecessary or potentially confusing items for the end-user.
+Aquila gives your WordPress administration area configurable colours, branding and spacing while retaining native menus, permissions, forms and editor controls.
 
-Many updates have been made to the admin area, including:
+* Choose from 20 light and dark colour presets, preview changes, or edit your own palette.
+* Set full and compact logos, logo destinations and an optional login background.
+* Choose comfortable or compact spacing, text size, favourites and dashboard panels.
+* Pin, order, hide or keep permitted toolbar shortcuts in More.
+* Keep native Quick Draft, Site Health, Activity and other dashboard widgets.
+* Share optional multisite defaults and per-field locks without deleting site-specific choices.
+* Export settings, review imports and restore saved configurations.
+* Retain existing colours, logos and legacy preferences during an upgrade.
 
-*   Admin area complete re-design.
-*   Use your own logo instead of the WordPress logo in the admin area and login screen.
-*   Customisable color scheme with color picker.
-*   Roboto typeface to match Material Design guidelines.
-*   "Posts" renamed to "Blog" (can be changed back in Aquila Settings).
-*   Dashboard metaboxes removed and cleaned up.
-*   User "Profile" area cleaned up and simplified.
-*   New custom icon pack.
-*   Current user role added as an admin body class.
-*   Removed "How are you.." from the top-right corner.
-*   Re-designed login screen.
-*   Admin bar de-cluttered.
-*   New dashboard widgets.
-*   WordPress and plugins support links on dashboard.
-*   "Update" notifications hidden from Editors.
-*   "Post Format" removed from posts.
-*   Multisite support.
-*   Gutenberg support.
-*   View server information directly on the dashboard.
-*   Media Library support for clear PNG images.
-*   Aquila Settings page to control most of these options.
+Open **Settings > Aquila** for site settings and **Dashboard > My workspace** for personal preferences. Network policy is available under **Network Admin > Settings > Aquila**.
+
+Custom page colours are on by default. Switch off **Colours > Page and surfaces > Use custom page colours** for native page styling. Saved colours remain available; Workspace defaults can exclude entire screens.
+
+Aquila uses local assets and system fonts. It does not collect visitor analytics. Site totals come from WordPress; the optional WooCommerce overview uses the order API and requires reporting permissions.
+
+Complete English (US), English (UK) and Italian translations are bundled. Unsupported locales fall back to source English.
 
 == Installation ==
 
-**Via FTP**
+**New installation**
 
-1. Upload **aquila-admin-theme** to the /wp-content/plugins/ directory.
-2. Activate **Aquila Admin Theme** through the 'Plugins' menu in WordPress.
-3. That's it! The default settings are applied automatically, and you can hide other pages in the options page at **Settings > Aquila Settings** if you wish.
+1. Confirm WordPress 6.4+ and PHP 7.4+.
+2. Install Aquila through **Plugins > Add New**, or choose **Upload Plugin** and select an installable Aquila ZIP.
+3. Activate the plugin and open **Settings > Aquila**.
+4. Preview a preset in **Colours**, choose logos under **Logos & login images**, and save your changes.
+5. Open **Dashboard > My workspace** for your own display preferences. Administrators can restrict personal choices.
 
-**Via WordPress Admin**
+For a manual installation, extract the package to /wp-content/plugins/aquila-admin-theme/ and activate it through Plugins. The package folder must contain aquila-admin-theme.php directly.
 
-1. Go to **Plugins** > **Add New**.
-2. Search for **Aquila Admin Theme** and click **Install**.
-3. Click **Activate** once installation is complete.
-4. That's it! The default settings are applied automatically, and you can hide other pages in the options page at **Settings > Aquila Settings** if you wish.
+**Upgrade an existing site**
+
+1. Back up the complete database and files, and test the update on staging.
+2. Use WordPress's plugin update or ZIP replacement workflow. For manual file updates, replace the plugin directory rather than merging files, so obsolete code is removed.
+3. Check saved colours, both logos, toolbar/login preferences, publishing and required integrations. On multisite, also check Network Admin and branded subsites.
+4. Keep the previous package and its matching database/files backup for rollback.
+
+A normal upgrade retains existing settings. **Restore all defaults is an optional settings reset, not an upgrade step.** Aquila settings history covers its configuration only; it is not a full-site backup.
 
 == Frequently Asked Questions ==
 
-= Do I need to configure this plugin or change any settings? =
+= Where do I change the design and logos? =
 
-No. All settings are applied automatically once the plugin is activated, but there is now an "Aquila Settings" page to refine these options if you wish to do so.
+Use Settings > Aquila. Design & layout controls the overview and layout; Colours contains presets and palette fields; Logos & login images contains branding and login images. Find a setting searches the tabs you can access.
 
-= Can I change the Aquila "eagle" logo to my own company's logo? =
+= Who can change the settings? =
 
-Yes. Go to **Settings > Aquila Settings** to upload a new logo image. PNGs with a clear background and white foreground work best.
+Administrators normally manage site settings. Network policy and Custom CSS require their corresponding WordPress capabilities. My workspace changes only your preferences on that site. Toolbar preferences do not grant permissions.
 
-= Can I change the colors to my own website's style? =
+= Can I use native page colours or exclude a screen? =
 
-Yes. Go to **Settings > Aquila Settings** and click the **Color Scheme** tab. Here you can choose new colors for the admin area.
+Switch off Use custom page colours under Colours > Page and surfaces. Saved surface colours stay visible as disabled controls and can be edited again when the toggle is on. Navigation, toolbar and login colours retain their own roles. Workspace defaults can exclude an entire screen. The retired per-screen content-colour choices remain stored but no longer affect styling.
 
-= Does this plugin make any changes to the website's front-end? =
+= What does compact mode change? =
 
-No. It only changes the admin area, the login page and the admin bar for logged-in users.
+It uses a 32 px desktop toolbar and 160 px sidebar with tighter spacing. Mobile retains its touch targets. My workspace provides personal spacing/text size when allowed; network locks can enforce shared values. Light/dark presets use one site palette.
+
+= How do I recover from a styling conflict? =
+
+Turn off custom page colours or exclude the affected screen. An administrator can open /wp-admin/options-general.php?page=aquilaSettings&aquila_native=1 for the native-shell recovery view. To suspend saved CSS overrides, add `define( 'AQUILA_DISABLE_CUSTOM_CSS', true );` to wp-config.php before its final WordPress load statement. Remove the constant when troubleshooting is complete. Disabling the admin theme or deactivating Aquila retains its settings.
+
+= Are saved settings retained when upgrading or deleting the plugin? =
+
+Yes. Existing option rows, saved zero values, branding and extension keys are retained. Missing preferences use defaults. Deactivation and deletion retain Aquila settings. A factory reset deliberately changes the configuration after first creating an Aquila settings backup.
+
+= What is included in settings export and import? =
+
+Backups & import provides JSON exports and reviewed imports up to 2 MB. Previews expire after 15 minutes and cannot apply to a changed configuration. Aquila retains ten settings configurations. Personal preferences, passwords and other plugins' settings are excluded. Network policy has separate imports, history and resets.
+
+= How does multisite branding work? =
+
+Network policy is off by default. An unlocked network value fills a missing site choice; a lock overrides the effective value without deleting the site's saved choice. Removing a lock reveals that choice again. Site administrators cannot edit network policy.
+
+= What happens to the public site and login page? =
+
+Aquila styles the authenticated WordPress toolbar; anonymous public pages do not load its assets. Login styling is independent. Extra welcome copy is off by default and can be enabled under Design & layout. Disable all Aquila login styling under Behaviour when using another login customiser.
+
+= Which integrations and accessibility features are verified? =
+
+Recorded tests cover selected WooCommerce, Jetpack, native plugin-control and login workflows, rather than every edition, connected service or future version. Pro Sites, Divi, WPBakery, LearnDash, WP Ultima, Cartzilla and Team Members Pro remain unverified. A screen exclusion is a workaround, not a compatibility guarantee.
+
+Automated checks cover Aquila interfaces and selected keyboard/mobile flows. Manual screen-reader and independent language acceptance remain pending.
+
+= How do I request support? =
+
+Use the [support forum](https://wordpress.org/support/plugin/aquila-admin-theme/) or [GitHub issues](https://github.com/GuyPrimavera/aquila-admin-theme/issues). Include WordPress/PHP/Aquila and integration versions, user role, affected screen, display choices, reproduction steps and expected/actual results. Help & diagnostics provides an optional report preview and Copy button. It excludes URLs, paths, users, saved content, CSS, passwords and tokens. Review it before sharing and redact private information from logs or screenshots. Nothing is sent automatically.
 
 == Screenshots ==
 
-1. Edit page with default Aquila options.
-2. Dashboard with custom colors and logo.
-3. Aquila general settings.
-4. Custom logo upload screen.
-5. Color scheme creator.
-6. Example admin page with custom colors and logo.
-7. Front-end showing admin bar icon instead of full admin bar (logged-in).
+1. Choose from light and dark colour presets in Aquila settings, shown here with the Dark preset selected.
+2. Aquila purple dashboard with a welcome panel, site totals, publishing activity and quick actions.
+3. Custom dashboard branding with a site logo and coordinated sidebar, toolbar and accent colours.
+4. WordPress Posts screen with a dark burgundy palette, custom branding, filters and row actions.
+5. Collapsed sidebar with a compact logo and fly-out navigation, shown with a warm brown and amber palette.
+6. Branded login page with a custom logo, matching dark colours and the WordPress language selector.
 
 == Changelog ==
 
-= 3.1.1 - 31/05/2021 =
-* Code refactored.
-* Bug fixes.
-* New support links for adminbar.
-* Footer credit removed.
-* Removed FontAwesome dependency.
-* Version updated.
+= 4.0.0 =
 
-= 3.0.3 - 03/10/2020 =
-* Login styling updated.
-* Code updated for PHP 7.4 compatibility.
+* Rebuild the admin workspace while preserving native navigation, permissions and editor controls.
+* Retain existing colours, logos, legacy checkbox values and extension settings on upgrade.
+* Add 20 colour presets, live preview and a site-wide custom page-colour toggle.
+* Add compact navigation, personal text size, toolbar pinning/order and More placement.
+* Add branding, logo destinations, login images and optional welcome copy.
+* Use native dashboard metaboxes and real publishing totals; use WooCommerce's order API for the optional store overview.
+* Add optional network defaults and locks, with separate policy backups and imports.
+* Add reviewed JSON imports, backup-first resets, stale-form checks and protection against overlapping writes.
+* Improve dark controls, responsive layouts, RTL navigation and selected integration screens.
+* Use WordPress's native command palette where available, and keep public signup/background requests outside the admin workspace.
+* Replace runtime LESS compilation with local styles and system fonts.
+* Enforce WordPress coding standards and an approved release inventory; remove unused experimental scripts and verify exact package contents.
 
-= 2.4.3 - 19/05/2019 =
-* Added option to hide admin bar logo drop-down menu.
-* Fixed issue with Gutenberg blocks being hidden behind admin menu.
-* Fixed issue with Gutenberg notices being partially obstructed behind Gutenberg top bar.
-* Fixed admin bar CSS on front-end.
-* Fixed alignment of WPBakery Page Builder modal windows.
-
-= 2.4.2 - 31/01/2019 =
-* Fixed error with lessc_formatter_compressed class.
-* Added option to disable login page styling.
-* Fixed styling of password reset page.
-* Fixed styling of registration page.
-* Fixed undefined variable "visibleText".
-* Fixed styling of input boxes.
-* Updated part of welcome widget.
-* Added darker background to clear PNG images in Media Library.
-* Added option to change the admin area link colors.
-
-= 2.4.1 - 07/12/2018 =
-* Fixed issue with body classes.
-
-= 2.4 - 13/11/2018 =
-* Added versioning to loaded resources.
-
-= 2.3 - 13/11/2018 =
-* New admin bar with icon and hidden top-bar.
-* Added versioning for main JS file to allow easier updating of the plugin.
-* Added failsafe check for lessc compiler in case it's already being used by another plugin.
-* Reverted the color picker to standard WordPress function, as the other one was rubbish.
-* Option to show admin bar by default on front-end.
-* Revised options page.
-* New "Menu Text Color" option.
-* Better method of hiding admin bar links.
-* Actions links added to plugins page.
-* Added "Help" tab to the settings page.
-* Re-structured settings area code.
-* Failsafe check added to postToBlog.php to see if the submenus exist before modifying them.
-* Login page logo title changed to site title.
-* Interim login styling issue fixed.
-* New asset images for WP repo.
-* New translation files added for English (UK) and Italian.
-* Tested with WP 5.0-beta4 and Gutenberg.
-
-= 2.2.1 - 29/09/2017 =
-* Fixed readme file.
-
-= 2.2 - 29/09/2017 =
-* Added customisable color scheme with a color-picker in the admin area.
-* Material Design color picker.
-* Create a new tabbed options page.
-* New icons for WooCommerce product types in the admin area.
-* Added "Analytify" and "Always Show Hooks" plugins to the list of removed adminbar links.
-* Added an option to remove the footer credit link.
-* Added an option to show WP upgrade notices.
-* Fixed bug with renaming "posts" to "blog" when user has specific custom user role.
-* LessPHP used to convert selected colors to CSS variables.
-* Fixed margin of metaboxes in "WP Optimize" plugin.
-* Fixed layout bug with the login CAPTCHA in "All-in-one Security" plugin.
-* Created a list of Material Design Color Palette colors as PHP variables for use throughout plugin.
-* Plugin set up for translation.
-* Minor bug fixes.
-
-= 2.2 - 29/09/2017 =
-* Same as v2.2 (re-committed).
-
-= 2.0.3 - 17/07/2017 =
-* Fixed conflict with WP All Import plugin when custom logo is used.
-
-= 2.0.2 - 14/06/2017 =
-* Fixed custom logo alignment in FireFox.
-
-= 2.0.1 - 14/06/2017 =
-* Fixed "Headers already sent" error.
-
-= 2.0 - 14/06/2017 =
-* Ability to use your own logo images instead of the WordPress or Aquila logos.
-* CSS re-written using LESS. Complete re-design.
-* 35 new custom SVG icons added.
-* Tweaked color scheme to Google's Material Design spec.
-* "Dashboard" no longer renamed.
-* Dashboard icon back to standard dashicons.
-* Added body classes "aquila", "aquilaFront" and "aquilaAdmin" to help with CSS targeting.
-* "Aquila Support" metabox removed.
-* Links removed under admin bar WP-Logo, and Aquila/WordPress support links added.
-* Typeface changes - now "Roboto" to match Material Design style.
-* Plugin support added for 103 popular plugins.
-* "Contextual Help" and "Screen Options" links removed from title area. Added smaller icon links in the admin bar for these.
-* Current admin page title added to Admin Bar.
-* Admin Bar de-cluttered.
-* New admin menu icons.
-* Plugin support widget now links to settings page to change view capabilities.
-* Footer text width issue fixed.
-* WooCommerce Status metabox fixed.
-* Added server stats to Dashboard metabox (server IP address, PHP version, server memory usage and memory limit etc.).
-* Clear PNG images given a grey background for easier visibility in the Media Library.
-* Added option to leave "Posts" post type as it is, or rename it to "Blog".
-* Dashicons in Admin Bar fixed when all links are displayed.
-
-= 1.0 - 27/06/2016 =
-* Aquila Settings page to control various functions.
-* Multisite support for "Plugins Support" widget.
-* Admin menu icons added for various plugins.
-* Many plugin links removed from admin bar to keep it clean.
-* Tested with over 100 popular plugins for conflicts.
-
-= 0.95 - 20/06/2016 =
-* Fixed issue with wp-logo in top-left of admin area.
-
-= 0.94 - 20/06/2016 =
-* Temporarily removed "plugin support" metabox due to issue on MultiSite installations.
-
-= 0.93 - 20/06/2016 =
-* New login screen.
-* CSS (LESS) reformatted.
-* Added more CSS cross-browser support.
-* Fixed-position background logo.
-* Functions organised and separated.
-* Support links for all installed plugins now available to admins on dashboard.
-* "Welcome" widget removed.
-* Theme info in dashboard metabox.
-
-= 0.92 - 15/06/2016 =
-* ReadMe file updated.
-* Asset images added.
-
-= 0.91 - 10/06/2016 =
-* Beta release.
+Detailed changes, earlier releases and their upgrade notices are included in changelog.txt in the plugin folder.
 
 == Upgrade Notice ==
 
-= 3.1.1 =
-* Code refactored.
-* Bug fixes.
-* New support links for adminbar.
-* Footer credit removed.
-* Removed FontAwesome dependency.
-* Version updated.
-
-= 3.0.3 =
-* Login styling updated.
-* Code updated to be compatible with PHP 7.4.
-
-= 2.4.3 =
-* Minor bug fixes.
-
-= 2.4.2 =
-* Bug fixes.
-
-= 2.4.1 =
-* Bug fixes.
-
-= 2.4 =
-* Bug fixes.
-
-= 2.3 =
-* New admin bar with icon and hidden top-bar.
-* New color options.
-* Bug fixes.
-
-= 2.1 =
-* Added customisable color scheme with a new color-picker in the admin area.
-* Material Design Color Palette Color-Picker.
-* New tabbed options page.
-* English (UK) translation added.
-* Italian translation added.
-* Lots of little bug fixes.
-
-= 2.0.3 =
-* Fixed conflict with WPAI plugin.
-* Minor bug fixes.
-
-= 2.0.2 =
-* Fixed custom logo alignment in FireFox.
-
-= 2.0.1 =
-* Minor bug fixes.
-
-= 2.0 =
-Entire plugin re-written.
-
-= 1.0 =
-Fixed things that needed fixing.
-
-= 0.95 =
-Beta release 5.
-
-= 0.94 =
-Beta release 4.
-
-= 0.93 =
-Beta release 3.
-
-= 0.92 =
-Beta release 2.
+= 4.0.0 =
+Requires WordPress 6.4+ and PHP 7.4+. Back up files and database before upgrading. Existing colours, logos and preferences are retained; do not factory reset during an upgrade.

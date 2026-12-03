@@ -1,0 +1,1044 @@
+/* Aquila 4.0. Native WordPress controls stay in place and keep their semantics. */
+html.wp-toolbar {
+    padding-top: var(--aq-toolbar-height, 64px);
+}
+body.aquila-admin {
+    --aq-page-gutter: 24px;
+    --aq-page-gap: 24px;
+    --aq-panel-inset: 24px;
+    --aq-row-inset: 16px;
+    --aq-control-height: 36px;
+    --aq-nav-row: 44px;
+    --aq-nav-item-gap: 4px;
+    --aq-submenu-row: 36px;
+    --aq-flyout-gap: 8px;
+    background: var(--aq-background);
+    color: var(--aq-text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+/* Density token ownership stays beside the comfortable defaults. */
+body.aquila-admin.aq-density-compact {
+    --aq-page-gutter: 16px;
+    --aq-page-gap: 16px;
+    --aq-panel-inset: 16px;
+    --aq-row-inset: 8px;
+    --aq-control-height: 32px;
+    --aq-nav-row: 36px;
+    --aq-nav-item-gap: 2px;
+    --aq-submenu-row: 32px;
+}
+.aquila-admin #wpcontent,
+.aquila-admin #wpfooter {
+    margin-left: var(--aq-menu-width);
+}
+.aquila-admin #wpcontent {
+    padding: 0 var(--aq-page-gutter);
+}
+.aquila-admin #wpbody-content {
+    padding-bottom: 64px;
+}
+.aquila-admin .wrap {
+    margin: var(--aq-page-gap) 0 0;
+}
+.aquila-admin .wrap > h1 {
+    font-size: 26px;
+    font-weight: 650;
+    color: var(--aq-text);
+    margin-bottom: 16px;
+}
+.aquila-admin a {
+    color: var(--aq-link);
+}
+.aquila-admin a:focus-visible,
+.aquila-admin button:focus-visible,
+.aquila-admin summary:focus-visible {
+    outline: 2px solid var(--aq-primary);
+    outline-offset: 3px;
+    box-shadow: none;
+}
+.aquila-admin h1,
+.aquila-admin h2,
+.aquila-admin h3,
+.aquila-admin h4 {
+    color: var(--aq-text);
+}
+.aquila-admin #adminmenuback,
+.aquila-admin #adminmenuwrap,
+.aquila-admin #adminmenu {
+    width: var(--aq-menu-width);
+    background: var(--aq-menu);
+}
+.aquila-admin #adminmenuback {
+    overflow: hidden;
+}
+.aquila-admin #adminmenu {
+    margin: 8px 0 0;
+    padding: 0 12px 24px;
+    box-sizing: border-box;
+}
+.aquila-admin #adminmenu .aq-brand {
+    position: absolute;
+    inset-inline: 0;
+    top: calc(-1 * var(--wp-admin--admin-bar--height, 64px));
+    height: var(--wp-admin--admin-bar--height, 64px);
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+.aquila-admin #adminmenu .aq-brand .aq-brand-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: var(--wp-admin--admin-bar--height, 64px);
+    padding: 0;
+    color: var(--aq-menu-text);
+    background: transparent;
+    box-shadow: none;
+}
+.aquila-admin .aq-brand .dashicons {
+    width: 32px;
+    height: 32px;
+    font-size: 32px;
+}
+.aquila-admin .aq-brand-name {
+    font-size: 17px;
+    font-weight: 650;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.aquila-admin .aq-brand img {
+    object-fit: contain;
+    max-height: 42px;
+    max-width: calc(100% - 44px);
+}
+.aquila-admin .aq-version {
+    font-size: 10px;
+    padding: 3px 6px;
+    line-height: 1.3;
+    border-radius: 10px;
+    background: var(--aq-menu-hover);
+    margin-inline-start: auto;
+}
+.aquila-admin .aq-brand-compact {
+    display: none;
+}
+.aquila-admin #adminmenu li.menu-top {
+    border: 0;
+    margin-bottom: var(--aq-nav-item-gap);
+    min-height: 0;
+}
+.aquila-admin #adminmenu a {
+    color: var(--aq-menu-text);
+}
+.aquila-admin #adminmenu a.menu-top {
+    border-radius: 9px;
+    font-size: 13px;
+    min-height: 42px;
+    font-weight: 500;
+}
+.aquila-admin #adminmenu div.wp-menu-name {
+    padding: 11px 4px 11px 37px;
+}
+.aquila-admin #adminmenu div.wp-menu-image {
+    width: 34px;
+    height: 40px;
+}
+.aquila-admin #adminmenu div.wp-menu-image::before {
+    color: var(--aq-menu-text);
+    font-size: 20px;
+    padding: 11px 0;
+}
+.aquila-admin #adminmenu .wp-menu-image img {
+    padding: 11px 0 0;
+}
+.aquila-admin #adminmenu li.menu-top:hover,
+.aquila-admin #adminmenu li.opensub > a.menu-top,
+.aquila-admin #adminmenu a.menu-top:focus {
+    background: var(--aq-menu-hover);
+    color: var(--aq-menu-text);
+    border-radius: 9px;
+}
+.aquila-admin #adminmenu li.wp-has-current-submenu a.wp-has-current-submenu,
+.aquila-admin #adminmenu li.current a.menu-top {
+    background: var(--aq-accent-fill);
+    color: var(--aq-active-text);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--aq-primary) 20%, transparent);
+}
+.aquila-admin #adminmenu .wp-has-current-submenu .wp-menu-image::before,
+.aquila-admin #adminmenu .current .wp-menu-image::before {
+    color: var(--aq-active-text);
+}
+.aquila-admin #adminmenu .wp-submenu {
+    background: var(--aq-menu-hover);
+    border-radius: 9px;
+    padding: 8px 0;
+    inset-inline-start: calc(var(--aq-menu-width) - 12px);
+}
+.aquila-admin #adminmenu .wp-has-current-submenu .wp-submenu {
+    inset-inline-start: auto;
+    margin-top: 4px;
+}
+.aquila-admin #adminmenu .wp-submenu a {
+    color: var(--aq-menu-text);
+    padding-block: 8px;
+}
+.aquila-admin #adminmenu .wp-submenu a:hover,
+.aquila-admin #adminmenu .wp-submenu a:focus {
+    text-decoration: underline;
+    color: var(--aq-menu-text);
+}
+.aquila-admin #adminmenu .wp-submenu li.current a {
+    color: var(--aq-menu-text);
+    font-weight: 700;
+}
+.aquila-admin #adminmenu .wp-submenu-head {
+    color: var(--aq-menu-text);
+    background: var(--aq-menu-hover);
+}
+.aquila-admin #adminmenu .awaiting-mod,
+.aquila-admin #adminmenu .update-plugins {
+    background: var(--aq-primary);
+    color: var(--aq-active-text);
+    border-radius: 10px;
+}
+.aquila-admin #adminmenu .wp-menu-arrow,
+.aquila-admin #adminmenu a.wp-has-current-submenu::after,
+.aquila-admin #adminmenu li.current a.menu-top::after {
+    display: none;
+}
+.aquila-admin #adminmenu li.wp-menu-separator {
+    height: 12px;
+    margin: 0;
+}
+.aquila-admin #collapse-button {
+    color: var(--aq-menu-text);
+    border: 0;
+    padding: 14px 0;
+    margin-top: 16px;
+}
+.aquila-admin .button,
+.aquila-admin .button-secondary {
+    background: var(--aq-surface);
+    border-color: var(--aq-border);
+    color: var(--aq-text);
+    border-radius: 7px;
+}
+.aquila-admin .button:hover {
+    background: var(--aq-background);
+    border-color: var(--aq-primary);
+    color: var(--aq-link);
+}
+.aquila-admin .button-primary {
+    background: var(--aq-accent-fill);
+    color: var(--aq-active-text);
+    border-color: var(--aq-primary);
+    box-shadow: 0 3px 6px color-mix(in srgb, var(--aq-primary) 15%, transparent);
+}
+.aquila-admin .button-primary:hover,
+.aquila-admin .button-primary:focus {
+    background: var(--aq-primary);
+    color: var(--aq-active-text);
+    border-color: var(--aq-primary);
+}
+
+.aquila-admin input[type='text'],
+.aquila-admin input[type='url'],
+.aquila-admin input[type='search'],
+.aquila-admin input[type='number'],
+.aquila-admin input[type='email'],
+.aquila-admin input[type='password'],
+.aquila-admin textarea,
+.aquila-admin select {
+    border-color: var(--aq-border);
+    border-radius: 7px;
+    background-color: var(--aq-surface);
+    color: var(--aq-text);
+}
+.aquila-admin input:focus,
+.aquila-admin textarea:focus,
+.aquila-admin select:focus {
+    border-color: var(--aq-primary);
+    box-shadow: 0 0 0 1px var(--aq-primary);
+}
+.aquila-admin .postbox,
+.aquila-admin .stuffbox,
+.aquila-admin .widefat {
+    border-color: var(--aq-border);
+    background: var(--aq-surface);
+    color: var(--aq-text);
+    box-shadow: var(--aq-shadow);
+}
+.aquila-admin .postbox {
+    border-radius: var(--aq-radius);
+    overflow: visible;
+}
+.aquila-admin .postbox-header {
+    border-color: var(--aq-border);
+}
+.aquila-admin .widefat th,
+.aquila-admin .widefat td {
+    color: var(--aq-text);
+}
+.aquila-admin .striped > tbody > :nth-child(odd) {
+    background: var(--aq-background);
+}
+.aquila-admin .notice {
+    border-radius: 6px;
+    background: var(--aq-surface);
+}
+.aquila-admin .notice-success {
+    border-left-color: var(--aq-success);
+}
+.aquila-admin .notice-warning {
+    border-left-color: var(--aq-warning);
+}
+.aquila-admin .notice-error {
+    border-left-color: var(--aq-error);
+}
+.aquila-admin .notice-info {
+    border-left-color: var(--aq-primary);
+}
+.aquila-admin .description,
+.aquila-admin .howto {
+    color: var(--aq-muted);
+}
+.aq-dashboard {
+    margin: 24px 0 0;
+}
+.aq-dashboard-title {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    margin-bottom: 22px;
+}
+.aq-dashboard-title h1 {
+    margin: 0;
+    font-size: 25px;
+    line-height: 1.3;
+    letter-spacing: -0.6px;
+}
+.aq-dashboard-title > span {
+    color: var(--aq-muted);
+    font-size: 12px;
+}
+.aquila-dashboard-enabled.index-php #wpbody-content > .wrap > h1 {
+    display: none;
+}
+.aquila-dashboard-enabled.index-php #wpbody-content > .wrap {
+    margin-top: 18px;
+}
+.aquila-dashboard-enabled #welcome-panel {
+    display: none;
+}
+.aq-card {
+    box-sizing: border-box;
+    border: 1px solid var(--aq-border);
+    background: var(--aq-surface);
+    border-radius: var(--aq-radius);
+    box-shadow: var(--aq-shadow);
+}
+.aq-welcome {
+    display: grid;
+    grid-template-columns: 1.6fr 0.9fr 0.8fr;
+    min-height: 192px;
+    padding: var(--aq-panel-inset);
+    gap: 16px;
+    background: var(--aq-banner-fill);
+    overflow: hidden;
+    position: relative;
+}
+.aq-welcome-copy,
+.aq-get-started {
+    position: relative;
+    z-index: 1;
+}
+.aq-welcome .aq-eyebrow {
+    font-size: 10px;
+    letter-spacing: 1.4px;
+    color: var(--aq-link);
+    font-weight: 650;
+}
+.aq-welcome h2 {
+    font-size: clamp(24px, 2.2vw, 34px);
+    letter-spacing: -1px;
+    line-height: 1.2;
+    margin: 9px 0 10px;
+    font-weight: 700;
+}
+.aq-welcome p {
+    color: var(--aq-muted);
+    margin: 0 0 18px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+.aq-welcome-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+.aq-welcome-buttons .button {
+    padding: 5px 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 500;
+    font-size: 12px;
+}
+.aq-welcome-buttons .dashicons {
+    font-size: 17px;
+    width: 17px;
+    height: 17px;
+}
+.aq-welcome-art {
+    opacity: var(--aq-decoration-opacity, 1);
+    position: relative;
+    min-height: 130px;
+    align-self: stretch;
+}
+.aq-welcome-art::before {
+    content: '';
+    position: absolute;
+    inset: 25% -30% -100% -40%;
+    background: var(--aq-accent-fill);
+    opacity: 0.08;
+    border-radius: 50%;
+    transform: rotate(-30deg);
+}
+.aq-art-window {
+    width: 245px;
+    height: 160px;
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-5deg);
+    background: color-mix(in srgb, var(--aq-surface) 65%, transparent);
+    border: 1px solid var(--aq-surface);
+    border-radius: 12px;
+    box-shadow: 0 12px 30px color-mix(in srgb, var(--aq-primary) 12%, transparent);
+}
+.aq-art-dots {
+    display: flex;
+    gap: 6px;
+    padding: 10px;
+    background: var(--aq-surface);
+    border-radius: 12px 12px 0 0;
+}
+.aq-art-dots i {
+    width: 6px;
+    height: 6px;
+    border-radius: 100%;
+    background: var(--aq-secondary);
+}
+.aq-art-dots i:nth-child(2) {
+    opacity: 0.6;
+}
+.aq-art-dots i:nth-child(3) {
+    opacity: 0.3;
+}
+.aq-art-body {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px;
+    color: var(--aq-primary);
+    opacity: 0.35;
+}
+.aq-art-body > .dashicons {
+    font-size: 60px;
+    width: 130px;
+    height: 90px;
+    display: grid;
+    place-content: center;
+    background: var(--aq-secondary);
+    border-radius: 5px;
+    color: var(--aq-active-text);
+}
+.aq-art-body div {
+    flex: 1;
+}
+.aq-art-body i {
+    display: block;
+    height: 8px;
+    margin-bottom: 9px;
+    background: var(--aq-secondary);
+    border-radius: 2px;
+}
+.aq-art-body i:first-child {
+    height: 25px;
+}
+.aq-get-started {
+    padding-inline-start: 18px;
+    align-self: center;
+}
+.aq-get-started h3 {
+    font-size: 16px;
+    margin: 0 0 12px;
+}
+.aq-get-started a {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 12px;
+    font-size: 12px;
+    text-decoration: none;
+    color: var(--aq-text);
+}
+.aq-get-started .dashicons {
+    color: var(--aq-primary);
+    font-size: 20px;
+}
+.aq-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+    margin-top: 16px;
+}
+.aq-stat {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 20px 16px;
+    text-decoration: none;
+    color: var(--aq-text) !important;
+    transition:
+        border-color 0.15s,
+        transform 0.15s;
+}
+.aq-stat:hover {
+    border-color: var(--aq-primary);
+    transform: translateY(-2px);
+}
+.aq-stat-icon {
+    display: grid;
+    place-content: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 11px;
+    background: color-mix(in srgb, var(--aq-primary) 9%, var(--aq-surface));
+    color: var(--aq-primary);
+}
+.aq-stat-icon .dashicons {
+    font-size: 24px;
+    width: 24px;
+    height: 24px;
+}
+.aq-stat-copy {
+    display: grid;
+    gap: 5px;
+}
+.aq-stat-copy > span {
+    font-size: 12px;
+    font-weight: 500;
+}
+.aq-stat strong {
+    font-size: 25px;
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+}
+.aq-stat small {
+    font-size: 10px;
+    color: var(--aq-muted);
+}
+.aq-overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 16px;
+    margin-top: 18px;
+    align-items: stretch;
+}
+.aq-overview-grid > .aq-card {
+    padding: 18px;
+    min-width: 0;
+}
+.aq-card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+.aq-card-heading h2 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 14px;
+    font-weight: 650;
+    margin: 0;
+}
+.aq-card-heading h2 .dashicons {
+    color: var(--aq-primary);
+    font-size: 20px;
+    flex-shrink: 0;
+}
+.aq-period {
+    font-size: 10px;
+    padding: 5px 8px;
+    border: 1px solid var(--aq-border);
+    border-radius: 7px;
+    color: var(--aq-muted);
+    white-space: nowrap;
+}
+.aq-chart-summary {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    align-items: center;
+}
+.aq-chart-summary strong {
+    display: block;
+    font-size: 24px;
+    line-height: 1.2;
+}
+.aq-chart-summary div > span {
+    color: var(--aq-muted);
+    font-size: 12px;
+}
+.aq-live-label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--aq-success);
+    font-size: 10px;
+}
+.aq-live-label .dashicons {
+    font-size: 15px;
+    width: 15px;
+    height: 15px;
+}
+.aq-chart {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 6px;
+    color: var(--aq-primary);
+}
+.aq-gridline {
+    stroke: var(--aq-border);
+    stroke-width: 1;
+}
+.aq-chart-labels {
+    display: flex;
+    justify-content: space-between;
+    color: var(--aq-muted);
+    font-size: 9px;
+    padding: 0 3%;
+}
+.aq-chart-data {
+    font-size: 11px;
+    color: var(--aq-muted);
+    margin-top: 12px;
+}
+.aq-chart-data summary {
+    cursor: pointer;
+}
+.aq-chart-data table {
+    margin-top: 12px;
+}
+.aq-commerce {
+    position: relative;
+    overflow: hidden;
+}
+.aq-commerce > :not(.aq-commerce-decoration) {
+    position: relative;
+    z-index: 1;
+}
+.aq-commerce-totals {
+    display: flex;
+    gap: 24px;
+    margin: 24px 0;
+}
+.aq-commerce-totals > div {
+    flex: 1;
+}
+.aq-commerce-totals > div + div {
+    border-inline-start: 1px solid var(--aq-border);
+    padding-inline-start: 24px;
+}
+.aq-commerce-totals strong {
+    display: block;
+    font-size: clamp(20px, 1.7vw, 28px);
+    line-height: 1.3;
+}
+.aq-commerce-totals span:not(.woocommerce-Price-amount):not(.woocommerce-Price-currencySymbol) {
+    font-size: 12px;
+    color: var(--aq-muted);
+}
+.aq-muted {
+    color: var(--aq-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+.aq-report-link {
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 550;
+}
+.aq-commerce-decoration {
+    position: absolute;
+    bottom: -30px;
+    right: 8px;
+    color: var(--aq-primary);
+    opacity: 0.06;
+}
+.aq-commerce-decoration .dashicons {
+    width: 170px;
+    height: 170px;
+    font-size: 170px;
+}
+.aq-action-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 100px), 1fr));
+    gap: 12px;
+}
+.aq-action-grid a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 5px;
+    min-height: 48px;
+    border: 1px solid var(--aq-border);
+    border-radius: 9px;
+    background: var(--aq-background);
+    color: var(--aq-text);
+    text-decoration: none;
+    font-size: 11px;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+.aq-action-grid .dashicons {
+    color: var(--aq-primary);
+    font-size: 23px;
+    height: 23px;
+    width: 23px;
+}
+.aq-action-grid a:hover {
+    border-color: var(--aq-primary);
+    background: var(--aq-surface);
+}
+.aquila-dashboard-enabled #dashboard-widgets .postbox {
+    box-shadow: var(--aq-shadow);
+    border-color: var(--aq-border);
+}
+.aquila-dashboard-enabled #dashboard-widgets .postbox-header {
+    border-bottom: 0;
+    padding: 5px 5px 0;
+}
+.aquila-dashboard-enabled #dashboard-widgets h2 {
+    font-size: 14px;
+    font-weight: 650;
+}
+.aquila-dashboard-enabled #dashboard-widgets .inside {
+    padding: 0 16px 12px;
+}
+.aquila-dashboard-enabled #dashboard-widgets .postbox-container {
+    padding-inline: 7px;
+    box-sizing: border-box;
+}
+.aquila-dashboard-enabled #dashboard-widgets {
+    margin-inline: -7px;
+}
+.aquila-dashboard-enabled #dashboard-widgets textarea {
+    min-height: 100px;
+}
+/* Collapsed desktop navigation uses core's stored user preference. */
+.aquila-admin.folded #adminmenuback,
+.aquila-admin.folded #adminmenuwrap,
+.aquila-admin.folded #adminmenu {
+    width: 64px;
+}
+.aquila-admin.folded #wpcontent,
+.aquila-admin.folded #wpfooter {
+    margin-left: 64px;
+}
+.aquila-admin.folded #wpadminbar {
+    inset-inline-start: 64px;
+    width: calc(100% - 64px);
+}
+.aquila-admin.folded #adminmenu {
+    padding-inline: 7px;
+}
+.aquila-admin.folded #adminmenu .aq-brand {
+    padding-inline: 14px;
+}
+.aquila-admin.folded .aq-brand-full,
+.aquila-admin.folded .aq-brand-name,
+.aquila-admin.folded .aq-version {
+    display: none;
+}
+.aquila-admin.folded .aq-brand-compact {
+    display: block;
+    max-width: 36px;
+}
+.aquila-admin.folded #adminmenu div.wp-menu-image {
+    width: 50px;
+}
+.aquila-admin.folded #adminmenu .wp-submenu {
+    inset-inline-start: 57px;
+}
+.aquila-admin.folded #adminmenu .wp-submenu-head {
+    display: block;
+}
+/* Do not resize or recolour the block canvas. Fullscreen editors own their layout. */
+.aquila-admin.is-fullscreen-mode #wpcontent {
+    margin-left: 0;
+    padding: 0;
+}
+.aquila-admin.is-fullscreen-mode #wpbody-content {
+    padding-bottom: 0;
+}
+body.rtl.aquila-admin #wpcontent,
+body.rtl.aquila-admin #wpfooter {
+    margin-left: 0;
+    margin-right: var(--aq-menu-width);
+}
+body.rtl.aquila-admin.folded #wpcontent,
+body.rtl.aquila-admin.folded #wpfooter {
+    margin-right: 64px;
+}
+@media (min-width: 783px) and (max-width: 960px) {
+    .auto-fold.aquila-admin #adminmenuback,
+    .auto-fold.aquila-admin #adminmenuwrap,
+    .auto-fold.aquila-admin #adminmenu {
+        width: 64px;
+    }
+    .auto-fold.aquila-admin #wpcontent,
+    .auto-fold.aquila-admin #wpfooter {
+        margin-left: 64px;
+    }
+    .auto-fold.aquila-admin #wpadminbar {
+        inset-inline-start: 64px;
+        width: calc(100% - 64px);
+    }
+    .auto-fold.aquila-admin #adminmenu {
+        padding-inline: 7px;
+    }
+    .auto-fold.aquila-admin #adminmenu .aq-brand {
+        padding-inline: 14px;
+    }
+    .auto-fold.aquila-admin .aq-brand-full,
+    .auto-fold.aquila-admin .aq-brand-name,
+    .auto-fold.aquila-admin .aq-version {
+        display: none;
+    }
+    .auto-fold.aquila-admin .aq-brand-compact {
+        display: block;
+        max-width: 36px;
+    }
+    .auto-fold.aquila-admin #adminmenu div.wp-menu-image {
+        width: 50px;
+    }
+    .auto-fold.aquila-admin #adminmenu .wp-submenu {
+        inset-inline-start: 57px;
+    }
+}
+@media (max-width: 1200px) {
+    .aq-welcome {
+        grid-template-columns: 1.7fr 1fr;
+    }
+    .aq-welcome-art {
+        display: none;
+    }
+    .aq-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+@media (max-width: 782px) {
+    html.wp-toolbar {
+        padding-top: 46px;
+    }
+    .aquila-admin #wpcontent,
+    .aquila-admin.folded #wpcontent {
+        margin-left: 0;
+        padding: 0 16px;
+    }
+    .aquila-admin #wpfooter,
+    .aquila-admin.folded #wpfooter {
+        margin-left: 0;
+    }
+    .aquila-admin #wpadminbar,
+    .aquila-admin.folded #wpadminbar {
+        width: 100%;
+        inset-inline-start: 0;
+        height: 46px;
+    }
+    .aquila-admin #wp-toolbar {
+        padding: 0 5px;
+    }
+    .aquila-admin #wpadminbar .ab-top-menu > li > .ab-item {
+        height: 46px;
+        line-height: 46px;
+    }
+    .aquila-admin #wpadminbar .ab-icon {
+        margin-top: 0;
+    }
+    .aquila-admin #wpadminbar #wp-admin-bar-menu-toggle .ab-icon::before {
+        color: var(--aq-toolbar-text);
+    }
+    .aquila-admin #adminmenuwrap {
+        padding-top: 0;
+    }
+    /* The themed document already reserves the mobile toolbar height. */
+    .aquila-admin #wpbody {
+        padding-top: 0;
+    }
+    .aquila-admin #adminmenu {
+        top: 0;
+        margin-top: 8px;
+    }
+    .aquila-admin #adminmenu .aq-brand {
+        top: 0;
+    }
+    .aquila-admin #adminmenu .aq-brand-compact {
+        display: none;
+    }
+    .aquila-admin #adminmenu .aq-brand-full {
+        display: block;
+    }
+    .aquila-admin #adminmenu .wp-submenu {
+        inset-inline-start: auto;
+    }
+    .aquila-admin.wp-responsive-open #wpbody {
+        right: auto;
+    }
+    .aquila-admin.wp-responsive-open #adminmenuwrap,
+    .aquila-admin.wp-responsive-open #adminmenuback {
+        width: var(--aq-menu-width);
+    }
+    .aq-dashboard {
+        margin-top: 20px;
+    }
+    .aq-welcome {
+        grid-template-columns: 1fr;
+        padding: 22px;
+    }
+    .aq-get-started {
+        padding: 5px 0 0;
+        border-top: 1px solid var(--aq-border);
+    }
+    .aq-get-started h3 {
+        margin-top: 15px;
+    }
+    .aq-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+    .aq-stat {
+        padding: 16px 12px;
+        gap: 10px;
+    }
+    .aq-stat-icon {
+        width: 34px;
+        height: 34px;
+    }
+    .aq-stat strong {
+        font-size: 23px;
+    }
+    .aq-overview-grid {
+        grid-template-columns: 1fr;
+    }
+    .aq-dashboard-title > span {
+        display: none;
+    }
+    body.rtl.aquila-admin #wpcontent,
+    body.rtl.aquila-admin #wpfooter {
+        margin-right: 0;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .aquila-admin *,
+    .aquila-admin *::before,
+    .aquila-admin *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important;
+    }
+}
+.aquila-admin .button-primary .dashicons {
+    color: var(--aq-active-text);
+}
+.aquila-admin #adminmenu .wp-submenu {
+    width: calc(var(--aq-menu-width) - 24px);
+    min-width: calc(var(--aq-menu-width) - 24px);
+    box-sizing: border-box;
+}
+.aquila-admin #wpadminbar #wp-admin-bar-top-secondary {
+    display: flex;
+    flex-direction: row-reverse;
+}
+/* WordPress 7.1 retains its toolbar in fullscreen editing. Share the real height. */
+body.aquila-admin {
+    --wp-admin--admin-bar--height: var(--aq-toolbar-height, 64px);
+}
+.aquila-admin #wpadminbar .aq-toolbar-logo {
+    width: 30px;
+    height: 25px;
+    max-width: 30px;
+    max-height: 25px;
+    object-fit: contain;
+}
+.aquila-admin.is-fullscreen-mode #wpadminbar {
+    inset-inline-start: 0;
+    width: 100%;
+}
+.aquila-admin:not(.is-fullscreen-mode) .interface-interface-skeleton {
+    top: var(--aq-toolbar-height, 64px);
+    left: var(--aq-menu-width);
+}
+.aquila-admin.folded:not(.is-fullscreen-mode) .interface-interface-skeleton {
+    left: 64px;
+}
+body.rtl.aquila-admin:not(.is-fullscreen-mode) .interface-interface-skeleton {
+    left: 0;
+    right: var(--aq-menu-width);
+}
+@media (min-width: 783px) and (max-width: 960px) {
+    .auto-fold.aquila-admin:not(.is-fullscreen-mode) .interface-interface-skeleton {
+        left: 64px;
+    }
+}
+@media (max-width: 782px) {
+    body.aquila-admin {
+        --wp-admin--admin-bar--height: 46px;
+    }
+    .aquila-admin #wpadminbar {
+        position: fixed;
+        top: 0;
+    }
+    .aquila-admin:not(.is-fullscreen-mode) .interface-interface-skeleton,
+    .aquila-admin.folded:not(.is-fullscreen-mode) .interface-interface-skeleton {
+        top: 46px;
+        left: 0;
+    }
+    body.rtl.aquila-admin:not(.is-fullscreen-mode) .interface-interface-skeleton {
+        right: 0;
+    }
+}
+/* Carry the configurable status palette into native Site Health widgets. */
+.aquila-admin .site-health-progress svg circle {
+    stroke: var(--aq-border);
+}
+.aquila-admin .site-health-progress svg #bar {
+    stroke: var(--aq-error);
+}
+.aquila-admin .green .site-health-progress svg #bar {
+    stroke: var(--aq-success);
+}
+.aquila-admin .orange .site-health-progress svg #bar {
+    stroke: var(--aq-warning);
+}
+.aquila-admin .loading .site-health-progress svg #bar {
+    stroke: var(--aq-border);
+}
+/* Native component controls use the same accent as the surrounding workspace. */
+body.aquila-admin {
+    --wp-admin-theme-color: var(--aq-primary);
+    --wp-admin-theme-color--rgb: var(--aq-primary-rgb);
+    --wp-admin-theme-color-darker-10: var(--aq-primary);
+    --wp-admin-theme-color-darker-10--rgb: var(--aq-primary-rgb);
+    --wp-admin-theme-color-darker-20: var(--aq-primary);
+    --wp-admin-theme-color-darker-20--rgb: var(--aq-primary-rgb);
+}

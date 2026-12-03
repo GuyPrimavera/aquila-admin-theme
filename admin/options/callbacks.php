@@ -1,31 +1,51 @@
-<?php if (__FILE__ == $_SERVER['SCRIPT_FILENAME']) { exit; }
+<?php
+/**
+ * Legacy settings callbacks.
+ *
+ * @package Aquila_Admin_Theme
+ */
 
-// Callbacks
-function aquilaDashboardCallback() {
-	//echo __('Configure your Dashboard', 'aquila-admin-theme');
+defined( 'ABSPATH' ) || exit;
+
+// Callbacks.
+/**
+ * Render the legacy dashboard section guidance.
+ */
+function aquila_dashboard_callback() {
 }
 
-function aquilaAdminbarCallback() {
-	//echo __('Configure your admin bar', 'aquila-admin-theme');
+/**
+ * Render the legacy adminbar section guidance.
+ */
+function aquila_adminbar_callback() {
 }
 
-function aquilaLoginCallback() {
-	/*echo '<form action="#">
-		<div class="mdl-textfield mdl-js-textfield mdl-textfield--floating-label">
-			<input class="mdl-textfield__input" type="text" id="sample3">
-			<label class="mdl-textfield__label" for="sample3">Text...</label>
-		</div>
-	</form>';*/
+/**
+ * Render the legacy login section guidance.
+ */
+function aquila_login_callback() {
 }
 
-function aquilaLogoCallback() {
-	echo __('Choose a custom logo for your admin area.', 'aquila-admin-theme');
+/**
+ * Render the legacy logo section guidance.
+ */
+function aquila_logo_callback() {
+
+	esc_html_e( 'Choose a custom logo for your admin area.', 'aquila-admin-theme' );
 }
 
-function aquilaColourCallback() { 
-	echo __('Select a new color scheme for the admin area.', 'aquila-admin-theme');
+/**
+ * Render the legacy colour section guidance.
+ */
+function aquila_colour_callback() {
+
+	esc_html_e( 'Select a new color scheme for the admin area.', 'aquila-admin-theme' );
 }
 
-function aquilaColourMenuCallback() { 
-	echo __('Select colors for the admin menu and admin bar.', 'aquila-admin-theme');
+/**
+ * Render the legacy colour menu section guidance.
+ */
+function aquila_colour_menu_callback() {
+
+	esc_html_e( 'Select colors for the admin menu and admin bar.', 'aquila-admin-theme' );
 }

@@ -1,1 +1,8 @@
-<?php if (__FILE__ == $_SERVER['SCRIPT_FILENAME']) { exit; }
+<?php
+/**
+ * Legacy admin options.
+ *
+ * @package Aquila_Admin_Theme
+ */
+
+defined( 'ABSPATH' ) || exit;

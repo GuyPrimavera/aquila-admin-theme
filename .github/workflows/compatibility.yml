@@ -1,0 +1,264 @@
+name: Compatibility
+on: [push, pull_request, workflow_dispatch]
+permissions: {contents: read}
+jobs:
+  standards:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with: {php-version: '8.3', tools: 'composer, wp-cli'}
+      - run: composer install --no-interaction --prefer-dist
+      - run: composer lint
+      - run: composer compatibility
+      - name: Audit translation catalogues
+        run: |
+          sudo apt-get update && sudo apt-get install -y gettext
+          bash bin/check-translations.sh
+      - uses: actions/setup-node@v7
+        with: {node-version: '24', cache: npm}
+      - run: npm ci && npm run test:static
+      - run: python3 tests/release-package.py
+      - run: python3 bin/build-release.py
+      - uses: actions/upload-artifact@v7
+        with: {name: plugin-zip, path: 'build/*.zip'}
+  wordpress:
+    needs: standards
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {php: '7.4', wordpress: '6.4', multisite: false}
+          - {php: '8.3', wordpress: latest, multisite: false}
+          - {php: '8.5', wordpress: latest, multisite: false}
+          - {php: '8.3', wordpress: latest, multisite: true}
+    services:
+      mysql:
+        image: mysql:8.0
+        env: {MYSQL_ROOT_PASSWORD: root, MYSQL_DATABASE: aquila_test}
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="mysqladmin ping -proot"
+          --health-interval=10s --health-timeout=5s --health-retries=10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with: {php-version: '${{ matrix.php }}', tools: wp-cli}
+      - uses: actions/download-artifact@v7
+        with: {name: plugin-zip, path: /tmp/aquila-artifact}
+      - name: Install disposable WordPress
+        env: {WP_VERSION: '${{ matrix.wordpress }}'}
+        run: |
+          wp core download --path=/tmp/aquila-wp --version="$WP_VERSION"
+          wp config create --path=/tmp/aquila-wp --dbname=aquila_test --dbuser=root --dbpass=root --dbhost=127.0.0.1 --extra-php <<'PHP'
+          define('WP_ENVIRONMENT_TYPE', 'local');
+          define('AUTOMATIC_UPDATER_DISABLED', true);
+          define('DISABLE_WP_CRON', true);
+          PHP
+          wp core install --path=/tmp/aquila-wp --url=http://aquila.test --title=Aquila --admin_user=admin --admin_password=test-only --admin_email=admin@example.test --skip-email
+          wp plugin install /tmp/aquila-artifact/aquila-admin-theme-4.0.0.zip --activate --path=/tmp/aquila-wp
+          python3 bin/verify-package.py /tmp/aquila-artifact/aquila-admin-theme-4.0.0.zip /tmp/aquila-wp/wp-content/plugins/aquila-admin-theme
+      - if: matrix.multisite
+        run: |
+          wp core multisite-convert --path=/tmp/aquila-wp --title=Aquila --base=/
+          wp plugin activate aquila-admin-theme --path=/tmp/aquila-wp --network
+      - name: Run integration tests
+        env: {AQUILA_TEST_SITE: '1'}
+        run: |
+          wp --path=/tmp/aquila-wp eval-file "$GITHUB_WORKSPACE/tests/integration.php"
+          wp --path=/tmp/aquila-wp eval-file "$GITHUB_WORKSPACE/tests/issue-regressions.php"
+          wp --path=/tmp/aquila-wp eval-file "$GITHUB_WORKSPACE/tests/phpcs-regressions.php"
+          wp --path=/tmp/aquila-wp eval-file "$GITHUB_WORKSPACE/tests/workspace.php"
+          wp --path=/tmp/aquila-wp eval-file "$GITHUB_WORKSPACE/tests/release.php"
+          wp --path=/tmp/aquila-wp eval-file "$GITHUB_WORKSPACE/tests/review.php"
+          wp --path=/tmp/aquila-wp eval-file "$GITHUB_WORKSPACE/tests/improvements.php"
+          wp --path=/tmp/aquila-wp eval-file "$GITHUB_WORKSPACE/tests/translations.php"
+          wp --path=/tmp/aquila-wp eval-file "$GITHUB_WORKSPACE/tests/settings-refresh.php"
+          wp --path=/tmp/aquila-wp eval-file "$GITHUB_WORKSPACE/tests/deep-audit.php"
+          wp --path=/tmp/aquila-wp eval-file "$GITHUB_WORKSPACE/tests/native-content.php"
+          wp --path=/tmp/aquila-wp eval-file "$GITHUB_WORKSPACE/tests/presets.php"
+          wp --path=/tmp/aquila-wp eval-file "$GITHUB_WORKSPACE/tests/dark-surfaces.php"
+      - if: matrix.multisite
+        env: {AQUILA_TEST_SITE: '1'}
+        run: |
+          wp --path=/tmp/aquila-wp eval-file "$GITHUB_WORKSPACE/tests/multisite.php"
+          wp --path=/tmp/aquila-wp eval-file "$GITHUB_WORKSPACE/tests/network.php"
+  browsers:
+    needs: standards
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: {browser: [chromium, firefox, webkit], wordpress: ['6.4', latest]}
+    services:
+      mysql:
+        image: mysql:8.0
+        env: {MYSQL_ROOT_PASSWORD: root, MYSQL_DATABASE: aquila_test}
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="mysqladmin ping -proot"
+          --health-interval=10s --health-timeout=5s --health-retries=10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with: {php-version: '8.3', tools: wp-cli}
+      - uses: actions/setup-node@v7
+        with: {node-version: '24', cache: npm}
+      - run: npm ci && npx playwright install --with-deps '${{ matrix.browser }}'
+      - uses: actions/download-artifact@v7
+        with: {name: plugin-zip, path: /tmp/aquila-artifact}
+      - name: Install disposable browser site
+        env: {WP_VERSION: '${{ matrix.wordpress }}'}
+        run: |
+          wp core download --path=/tmp/aquila-wp --version="$WP_VERSION"
+          wp config create --path=/tmp/aquila-wp --dbname=aquila_test --dbuser=root --dbpass=root --dbhost=127.0.0.1 --extra-php <<'PHP'
+          define('WP_ENVIRONMENT_TYPE', 'local');
+          define('AUTOMATIC_UPDATER_DISABLED', true);
+          define('DISABLE_WP_CRON', true);
+          PHP
+          wp core install --path=/tmp/aquila-wp --url=http://127.0.0.1:8080 --title=Aquila --admin_user=admin --admin_password=test-only --admin_email=admin@example.test --skip-email
+          wp plugin install /tmp/aquila-artifact/aquila-admin-theme-4.0.0.zip --activate --path=/tmp/aquila-wp
+          python3 bin/verify-package.py /tmp/aquila-artifact/aquila-admin-theme-4.0.0.zip /tmp/aquila-wp/wp-content/plugins/aquila-admin-theme
+          nohup env PHP_CLI_SERVER_WORKERS=4 php -S 127.0.0.1:8080 -t /tmp/aquila-wp >/tmp/aquila-server.log 2>&1 &
+      - name: Seed layout samples
+        env: {AQUILA_TEST_SITE: '1'}
+        run: wp --path=/tmp/aquila-wp eval-file "$GITHUB_WORKSPACE/tests/fixtures/sample-content.php"
+      - name: Browser workflows and cleanup
+        env: {AQUILA_BROWSER: '${{ matrix.browser }}', AQUILA_TEST_URL: 'http://127.0.0.1:8080', AQUILA_TEST_ARTIFACTS: '/tmp/aquila-browser', AQUILA_TEST_SITE: '1'}
+        run: |
+          mkdir -p "$AQUILA_TEST_ARTIFACTS"
+          for suite in workspace brand-menu dashboard-metaboxes ui-polish ui-audit review release spacing mobile-spacing improvements auth-security presets settings-refresh compact-colours deep-audit; do
+            export AQUILA_TEST_ARTIFACTS="/tmp/aquila-browser/$suite"
+            bash tests/run-browser.sh /tmp/aquila-wp "$suite"
+          done
+          if [ "$AQUILA_BROWSER" = chromium ]; then
+            for suite in frontend accessibility write-safety; do
+              export AQUILA_TEST_ARTIFACTS="/tmp/aquila-browser/$suite"
+              bash tests/run-browser.sh /tmp/aquila-wp "$suite"
+            done
+          fi
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: 'browser-${{ matrix.browser }}-${{ matrix.wordpress }}'
+          path: |
+            /tmp/aquila-browser/**/*.json
+            /tmp/aquila-browser/**/*.png
+  woocommerce:
+    needs: standards
+    runs-on: ubuntu-latest
+    strategy: {matrix: {hpos: ['yes', 'no']}}
+    services:
+      mysql:
+        image: mysql:8.0
+        env: {MYSQL_ROOT_PASSWORD: root, MYSQL_DATABASE: aquila_test}
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="mysqladmin ping -proot"
+          --health-interval=10s --health-timeout=5s --health-retries=10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with: {php-version: '8.3', tools: wp-cli}
+      - uses: actions/download-artifact@v7
+        with: {name: plugin-zip, path: /tmp/aquila-artifact}
+      - name: Install disposable store
+        run: |
+          wp core download --path=/tmp/aquila-wp
+          wp config create --path=/tmp/aquila-wp --dbname=aquila_test --dbuser=root --dbpass=root --dbhost=127.0.0.1 --extra-php <<'PHP'
+          define('WP_ENVIRONMENT_TYPE', 'local');
+          define('AUTOMATIC_UPDATER_DISABLED', true);
+          define('DISABLE_WP_CRON', true);
+          PHP
+          wp core install --path=/tmp/aquila-wp --url=http://aquila.test --title=Aquila --admin_user=admin --admin_password=test-only --admin_email=admin@example.test --skip-email
+          wp plugin install /tmp/aquila-artifact/aquila-admin-theme-4.0.0.zip --activate --path=/tmp/aquila-wp
+          python3 bin/verify-package.py /tmp/aquila-artifact/aquila-admin-theme-4.0.0.zip /tmp/aquila-wp/wp-content/plugins/aquila-admin-theme
+          wp plugin install woocommerce --activate --path=/tmp/aquila-wp
+          wp option update woocommerce_custom_orders_table_enabled '${{ matrix.hpos }}' --path=/tmp/aquila-wp
+      - env: {AQUILA_TEST_SITE: '1', AQUILA_HPOS: '${{ matrix.hpos }}'}
+        run: wp --path=/tmp/aquila-wp eval-file "$GITHUB_WORKSPACE/tests/woocommerce.php"
+
+  integrations:
+    needs: standards
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix: {suite: [jetpack, security, dark-surfaces]}
+    services:
+      mysql:
+        image: mysql:8.0
+        env: {MYSQL_ROOT_PASSWORD: root, MYSQL_DATABASE: aquila_test}
+        ports: ['3306:3306']
+        options: --health-cmd="mysqladmin ping -proot" --health-interval=10s --health-timeout=5s --health-retries=10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with: {name: plugin-zip, path: /tmp/aquila-artifact}
+      - uses: shivammathur/setup-php@v2
+        with: {php-version: '8.3', tools: wp-cli}
+      - uses: actions/setup-node@v7
+        with: {node-version: '24', cache: npm}
+      - run: npm ci && npx playwright install --with-deps chromium
+      - name: Install isolated integration site
+        env: {AQUILA_INTEGRATION: '${{ matrix.suite }}'}
+        run: bash bin/ci-site.sh /tmp/aquila-wp "$AQUILA_INTEGRATION"
+      - name: Integration regression and cleanup
+        env: {AQUILA_TEST_SITE: '1', AQUILA_TEST_URL: 'http://127.0.0.1:8080', AQUILA_TEST_ARTIFACTS: '/tmp/aquila-integration', AQUILA_BROWSER: chromium, AQUILA_INTEGRATION: '${{ matrix.suite }}'}
+        run: |
+          if [ "$AQUILA_INTEGRATION" = security ]; then
+            bash tests/run-security-browser.sh /tmp/aquila-wp
+          elif [ "$AQUILA_INTEGRATION" = dark-surfaces ]; then
+            export AQUILA_PUBLIC_SURFACES=1
+            bash tests/run-dark-surfaces.sh /tmp/aquila-wp
+          else
+            bash tests/run-browser.sh /tmp/aquila-wp jetpack
+          fi
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: 'integration-${{ matrix.suite }}'
+          path: |
+            /tmp/aquila-integration/*.json
+            /tmp/aquila-integration/*.png
+
+  visual:
+    needs: standards
+    runs-on: ubuntu-24.04
+    services:
+      mysql:
+        image: mysql:8.0
+        env: {MYSQL_ROOT_PASSWORD: root, MYSQL_DATABASE: aquila_test}
+        ports: ['3306:3306']
+        options: --health-cmd="mysqladmin ping -proot" --health-interval=10s --health-timeout=5s --health-retries=10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with: {name: plugin-zip, path: /tmp/aquila-artifact}
+      - uses: shivammathur/setup-php@v2
+        with: {php-version: '8.3', tools: wp-cli}
+      - uses: actions/setup-node@v7
+        with: {node-version: '24', cache: npm}
+      - run: npm ci && npx playwright install --with-deps chromium
+      - run: bash bin/ci-site.sh /tmp/aquila-wp visual
+      - name: Compare approved images; never update baselines in CI
+        env: {AQUILA_TEST_SITE: '1', AQUILA_TEST_URL: 'http://127.0.0.1:8080', AQUILA_TEST_ARTIFACTS: '/tmp/aquila-visual', AQUILA_UPDATE_SNAPSHOTS: '0'}
+        run: |
+          bash tests/run-browser.sh /tmp/aquila-wp visual
+          bash tests/run-browser.sh /tmp/aquila-wp localisation
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: visual-differences
+          path: |
+            /tmp/aquila-visual/**/*.png
+            /tmp/aquila-visual/visual.json
+
+  release-checks:
+    if: always()
+    needs: [standards, wordpress, browsers, woocommerce, integrations, visual]
+    runs-on: ubuntu-latest
+    steps:
+      - name: All required release checks must succeed
+        env:
+          RESULTS: ${{ join(needs.*.result, ',') }}
+        run: test "$RESULTS" = "success,success,success,success,success,success"

@@ -1,0 +1,16 @@
+/* Native page surfaces remain owned by WordPress and third-party plugins. */
+body.aquila-admin.aq-content-native #wpbody :is(.button-primary, .page-title-action) {
+    background: var(--aq-primary);
+    border-color: var(--aq-primary);
+    color: var(--aq-active-text);
+}
+body.aquila-admin.aq-content-native
+    #wpbody
+    :is(.button-primary, .page-title-action):is(:hover, :focus-visible) {
+    background: var(--aq-secondary);
+    border-color: var(--aq-secondary);
+    color: var(--aq-active-text);
+}
+body.aquila-admin.aq-content-native #wpbody :is(.button-primary, .page-title-action) .dashicons {
+    color: inherit;
+}

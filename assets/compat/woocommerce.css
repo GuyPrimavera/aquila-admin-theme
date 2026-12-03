@@ -1,0 +1,142 @@
+/* WooCommerce classic and React screens inherit the same palette and surfaces. */
+.aquila-admin .woocommerce-layout__header {
+    position: sticky;
+    top: var(--wp-admin--admin-bar--height, 64px);
+    inset-inline: auto;
+    width: auto;
+    margin: 0;
+    background: var(--aq-surface);
+    border: 1px solid var(--aq-border);
+    border-radius: var(--aq-radius);
+    z-index: 90;
+}
+.aquila-admin .woocommerce-layout__header-heading {
+    background: transparent;
+    color: var(--aq-text);
+}
+.aquila-admin
+    :is(
+        .woocommerce-layout__main,
+        .woocommerce-layout__primary,
+        .woocommerce-embed-page #wpbody,
+        .woocommerce-embed-page #wpbody-content
+    ) {
+    background: var(--aq-background);
+}
+.aquila-admin
+    :is(
+        .woocommerce-card,
+        .woocommerce-chart,
+        .woocommerce-table,
+        .woocommerce-summary,
+        .woocommerce-list,
+        .woocommerce-inbox-message,
+        .wc-settings-ui-shell__content
+    ) {
+    background: var(--aq-surface);
+    border-color: var(--aq-border);
+    color: var(--aq-text);
+    border-radius: var(--aq-radius);
+    box-shadow: var(--aq-shadow);
+}
+.aquila-admin .woocommerce-summary {
+    overflow: hidden;
+}
+.aquila-admin .woocommerce-summary__item {
+    background: var(--aq-surface);
+    border-color: var(--aq-border);
+    color: var(--aq-text);
+}
+.aquila-admin .woocommerce-summary__item:hover {
+    background: var(--aq-background);
+}
+.aquila-admin
+    :is(
+        .woocommerce-chart__header,
+        .woocommerce-table__header,
+        .woocommerce-table__footer,
+        .woocommerce-card__header,
+        .woocommerce-card__footer
+    ) {
+    background: var(--aq-surface);
+    border-color: var(--aq-border);
+    color: var(--aq-text);
+}
+.aquila-admin .woocommerce-layout__activity-panel {
+    top: calc(var(--wp-admin--admin-bar--height, 64px) + 60px);
+    background: var(--aq-surface);
+    color: var(--aq-text);
+    border-color: var(--aq-border);
+}
+.aquila-admin .woocommerce-layout__activity-panel-tabs .components-button.is-active {
+    color: var(--aq-link);
+    box-shadow: inset 0 -3px var(--aq-primary);
+}
+.aquila-admin
+    :is(
+        #woocommerce-product-data ul.wc-tabs,
+        .woocommerce_options_panel,
+        #woocommerce-product-data .panel-wrap
+    ) {
+    background: var(--aq-surface);
+    color: var(--aq-text);
+    border-color: var(--aq-border);
+}
+.aquila-admin #woocommerce-product-data ul.wc-tabs li.active a {
+    color: var(--aq-link);
+    background: var(--aq-background);
+}
+.aquila-admin .woocommerce_options_panel input {
+    max-width: 100%;
+}
+@media (max-width: 782px) {
+    .aquila-admin .woocommerce-layout__header {
+        border-radius: 8px;
+    }
+    .aquila-admin .woocommerce-layout__main {
+        padding-inline: 0;
+    }
+}
+.aquila-admin.woocommerce-embed-page #mainform {
+    background: var(--aq-surface);
+    color: var(--aq-text);
+    box-sizing: border-box;
+    max-width: 100%;
+}
+@media (max-width: 782px) {
+    .aquila-admin.woocommerce-embed-page #mainform .woo-nav-tab-wrapper {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        height: auto;
+        overflow: visible;
+        white-space: normal;
+        padding: 0 0 12px;
+    }
+    .aquila-admin.woocommerce-embed-page #mainform .woo-nav-tab-wrapper .nav-tab {
+        margin: 0;
+    }
+}
+/* Later-loading Woo dashboard styles must also follow the chosen surface colour. */
+body.aquila-admin .woocommerce-summary .woocommerce-summary__item {
+    background: var(--aq-surface);
+    color: var(--aq-text);
+    border-color: var(--aq-border);
+}
+.aquila-admin .woocommerce-layout__footer {
+    margin-inline: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    color: var(--aq-muted);
+    background: var(--aq-surface);
+    border-color: var(--aq-border);
+}
+/* Woo's notification footer is fixed to the viewport, not the padded content box. */
+body.aquila-admin .woocommerce-layout__footer {
+    left: 0;
+    right: 0;
+    inset-inline-start: var(--aq-sidebar-space);
+    inset-inline-end: 0;
+    width: auto;
+    max-width: calc(100% - var(--aq-sidebar-space));
+}

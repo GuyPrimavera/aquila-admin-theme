@@ -1,0 +1,116 @@
+/* Preserve onboarding actions and warning prominence within the admin gutter. */
+body.aquila-admin #wf-onboarding-banner {
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0 0 16px;
+    padding: 10px 14px;
+    gap: 12px;
+    flex-wrap: wrap;
+    color: var(--aq-text);
+    background: color-mix(in srgb, var(--aq-warning) 16%, var(--aq-surface));
+    border: 1px solid var(--aq-border);
+    border-inline-start: 4px solid var(--aq-warning);
+    border-radius: 8px;
+    font-family: inherit;
+}
+body.aquila-admin #wf-onboarding-banner > li {
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+body.aquila-admin #wf-onboarding-banner > li:last-child {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-inline-start: auto;
+}
+body.aquila-admin #wf-onboarding-banner :is(.wf-btn, .wf-onboarding-btn) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-height: 36px;
+    margin: 0;
+    padding: 7px 12px;
+    line-height: 1.5;
+    color: var(--aq-text);
+    background: var(--aq-surface);
+    border: 1px solid var(--aq-border);
+    border-radius: 6px;
+}
+body.aquila-admin
+    #wf-onboarding-banner
+    :is(.wf-btn, .wf-onboarding-btn):is(:hover, :focus-visible) {
+    color: var(--aq-link);
+    border-color: var(--aq-primary);
+}
+@media (max-width: 782px) {
+    body.aquila-admin #wf-onboarding-banner > li:last-child {
+        margin-inline-start: 0;
+    }
+}
+
+/* Registration content is a separate white panel in Wordfence's own stylesheet. */
+body.aquila-admin #wf-onboarding-plugin-header {
+    color: var(--aq-text);
+    background-color: var(--aq-surface);
+    border: 1px solid var(--aq-border);
+    border-radius: var(--aq-radius);
+    overflow: hidden;
+}
+body.aquila-admin #wf-onboarding-plugin-header #wf-onboarding-plugin-header-header {
+    color: var(--aq-active-text);
+    background-color: var(--aq-primary);
+}
+body.aquila-admin #wf-onboarding-plugin-header #wf-onboarding-plugin-header-content,
+body.aquila-admin #wf-onboarding-fresh-install {
+    color: var(--aq-text);
+    background-color: var(--aq-surface);
+}
+body.aquila-admin
+    #wf-onboarding-plugin-header
+    #wf-onboarding-plugin-header-content
+    :is(p, li, label, h1, h2, h3, h4),
+body.aquila-admin #wf-onboarding-fresh-install :is(p, li, label, h1, h2, h3, h4) {
+    color: var(--aq-text);
+}
+body.aquila-admin #wf-onboarding-plugin-header a:not(.wf-btn),
+body.aquila-admin #wf-onboarding-fresh-install a:not(.wf-btn) {
+    color: var(--aq-link);
+}
+body.aquila-admin :is(#wf-onboarding-plugin-header, #wf-onboarding-fresh-install) .wf-btn {
+    color: var(--aq-text);
+    background-color: var(--aq-surface);
+    border-color: var(--aq-border);
+}
+body.aquila-admin :is(#wf-onboarding-plugin-header, #wf-onboarding-fresh-install) .wf-btn-primary {
+    color: var(--aq-active-text);
+    background-color: var(--aq-primary);
+    border-color: var(--aq-primary);
+}
+body.aquila-admin
+    :is(#wf-onboarding-plugin-header, #wf-onboarding-fresh-install)
+    .wf-btn:is(:hover, :focus-visible) {
+    border-color: var(--aq-link);
+    outline-color: var(--aq-link);
+}
+/* Wordfence also supplies button/dismiss colours through its runtime inline styles. */
+body.aquila-admin #wf-onboarding-plugin-header #wf-onboarding-plugin-header-dismiss {
+    color: var(--aq-active-text) !important;
+}
+body.aquila-admin
+    :is(#wf-onboarding-plugin-header, #wf-onboarding-fresh-install)
+    a.wf-btn.wf-btn-primary {
+    color: var(--aq-active-text) !important;
+    background-color: var(--aq-primary) !important;
+    border-color: var(--aq-primary) !important;
+}
+@media (max-width: 782px) {
+    body.aquila-admin #wf-onboarding-banner :is(.wf-btn, .wf-onboarding-btn),
+    body.aquila-admin #wf-onboarding-plugin-header .wf-btn {
+        min-height: 44px;
+    }
+}

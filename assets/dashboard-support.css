@@ -1,0 +1,41 @@
+.aq-support-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.aq-content-native .aq-support-list {
+    --aq-border: #dcdcde;
+    --aq-muted: #50575e;
+}
+.aq-support-list li {
+    margin: 0;
+    border-bottom: 1px solid var(--aq-border);
+}
+.aq-support-list li:last-child {
+    border-bottom: 0;
+}
+.aq-support-list .aq-plugin-details {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    padding: 9px 0;
+    text-decoration: none;
+}
+.aq-support-list .aq-plugin-name {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+.aq-support-list .aq-plugin-version {
+    flex: 0 0 auto;
+    color: var(--aq-muted);
+    font-size: 0.9em;
+    white-space: nowrap;
+}
+.aq-support-list .aq-plugin-external {
+    flex: 0 0 auto;
+    margin-inline-start: auto;
+}

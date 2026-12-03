@@ -1,0 +1,14 @@
+/node_modules/
+/tests/artifacts/
+
+/vendor/
+/build/
+
+__pycache__/
+*.pyc
+docs/accessibility-and-localisation.md
+docs/development.md
+docs/phpcs-remediation-2026-12-02.md
+docs/pre-release-4.0.0.md
+docs/release-contents-review-2026-12-02.md
+docs/standards-audit-2026-12-02.md

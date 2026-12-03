@@ -1,0 +1,15 @@
+/* EML's fixed canvas follows the shell and scrolls when notices fill the viewport. */
+body.aquila-admin.upload-php.eml-grid #wpbody {
+    top: var(--wp-admin--admin-bar--height, 64px);
+    left: 0;
+    right: 0;
+    inset-inline-start: var(--aq-sidebar-space);
+    overflow-y: auto;
+}
+body.aquila-admin.upload-php.eml-grid #wpbody-content {
+    height: 100%;
+    padding: 0;
+}
+body.aquila-admin.upload-php.eml-grid #wpbody-content > .wrap {
+    min-height: var(--aq-eml-height, 100%);
+}

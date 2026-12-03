@@ -1,317 +1,1993 @@
+# Copyright (C) 2026 Guy Primavera
+# This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Aquila Admin Theme\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2018-11-13 14:47+0000\n"
-"PO-Revision-Date: 2018-11-13 14:54+0000\n"
-"Last-Translator: admin <wp2@designbymito.com>\n"
-"Language-Team: English (UK)\n"
+"Project-Id-Version: Aquila Admin Theme 4.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/aquila-admin-theme/\n"
+"POT-Creation-Date: 2026-12-02T22:47:26+00:00\n"
+"PO-Revision-Date: 2026-12-02 12:16+0000\n"
+"Last-Translator: Guy Primavera <guy@guyprimavera.com>\n"
+"Language-Team: English (United Kingdom) <guy@guyprimavera.com>\n"
 "Language: en_GB\n"
-"Plural-Forms: nplurals=2; plural=n != 1;\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Loco https://localise.biz/"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: aquila-admin-theme\n"
 
-#: admin/functions/postToBlog.php:17 admin/functions/postToBlog.php:29
-#: admin/functions/postToBlog.php:30
-msgid "Add Blog Post"
-msgstr "Add Blog Post"
-
-#: admin/options/registerSettings.php:35
-msgid "Admin bar"
-msgstr "Admin bar"
-
-#: admin/options/registerSettings.php:53
-msgid "Admin Menu Colors"
-msgstr "Admin Menu Colours"
-
-#: admin/functions/postToBlog.php:37
-msgid "All Blog Posts"
-msgstr "All Blog Posts"
-
-#: admin/options/registerSettings.php:11 admin/widgets/welcomeWidget.php:40
-msgid "Aquila"
-msgstr "Aquila"
-
-#. Name of the plugin
+#. Plugin Name of the plugin
+#: aquila-admin-theme.php
 msgid "Aquila Admin Theme"
 msgstr "Aquila Admin Theme"
 
-#: admin/options/createOptionsPage.php:6 admin/options/registerSettings.php:10
-msgid "Aquila Settings"
-msgstr "Aquila Settings"
-
-#: admin/adminBar/adminBarLinks.php:69
-msgid "Aquila Support"
-msgstr "Aquila Support"
-
-#: admin/options/help.php:17
-msgid "Ask a question"
-msgstr "Ask a question"
-
-#: admin/functions/postToBlog.php:14 admin/functions/postToBlog.php:27
-#: admin/functions/postToBlog.php:38 admin/functions/postToBlog.php:39
-msgid "Blog"
-msgstr "Blog"
-
-#: admin/functions/postToBlog.php:28 admin/functions/postToBlog.php:32
-msgid "Blog Post"
-msgstr "Blog Post"
-
-#: admin/functions/postToBlog.php:20
-msgid "Blog Tags"
-msgstr "Blog Tags"
-
-#: admin/options/callbacks.php:11
-msgid "Choose a custom logo for your admin area."
-msgstr "Choose a custom logo for your admin area."
-
-#: admin/options/createOptionsPage.php:14 admin/options/registerSettings.php:47
-msgid "Color Scheme"
-msgstr "Colour Scheme"
-
-#: admin/options/createOptionsPage.php:13 admin/options/registerSettings.php:41
-msgid "Custom Logo"
-msgstr "Custom Logo"
-
-#: admin/options/registerSettings.php:121
-msgid "Custom logo"
-msgstr "Custom logo"
-
-#: admin/options/registerSettings.php:128
-msgid "Custom logo (square) <br/><em>Used in the \"folded\" menu</em>"
-msgstr "Custom logo (square) <br/><em>Used in the \"folded\" menu</em>"
-
-#: admin/options/registerSettings.php:29
-msgid "Dashboard"
-msgstr "Dashboard"
-
-#: admin/options/registerSettings.php:82
-msgid "Do not rename <strong>Posts</strong> to <strong>Blog</strong>"
-msgstr "Do not rename <strong>Posts</strong> to <strong>Blog</strong>"
-
-#: admin/options/help.php:62
-msgid "Donate towards this plugin"
-msgstr "Donate towards this plugin"
-
-#: admin/options/help.php:48
-msgid "Download an older version of the plugin."
-msgstr "Download an older version of the plugin."
-
-#: admin/functions/postToBlog.php:31
-msgid "Edit Blog Post"
-msgstr "Edit Blog Post"
-
-#: admin/options/createOptionsPage.php:12
-msgid "General Settings"
-msgstr "General Settings"
-
-#. Author of the plugin
-msgid "Guy Primavera"
-msgstr "Guy Primavera"
-
-#: admin/options/createOptionsPage.php:15
-msgid "Help"
-msgstr "Help"
-
-#: admin/options/registerSettings.php:89
-msgid "Hide <strong>Footer credit</strong> link."
-msgstr "Hide <strong>Footer credit</strong> link."
-
-#. Author URI of the plugin
-msgid "https://guyprimavera.com/"
-msgstr "https://guyprimavera.com/"
-
-#. URI of the plugin
+#. Plugin URI of the plugin
+#: aquila-admin-theme.php
 msgid "https://wordpress.org/plugins/aquila-admin-theme/"
 msgstr "https://wordpress.org/plugins/aquila-admin-theme/"
 
-#: admin/options/help.php:33
-msgid "It's a hub for gits."
-msgstr "It's a hub for gits."
+#. Description of the plugin
+#: aquila-admin-theme.php
+msgid "A configurable, accessible WordPress admin workspace."
+msgstr "A configurable, accessible WordPress admin workspace."
 
-#: admin/options/help.php:28
-msgid "Je voudrais un sandwich."
-msgstr "Je voudrais un sandwich."
+#. Author of the plugin
+#: aquila-admin-theme.php
+msgid "Guy Primavera"
+msgstr "Guy Primavera"
 
-#: admin/options/help.php:57
-msgid "Leave a review"
-msgstr "Leave a review"
+#. Author URI of the plugin
+#: aquila-admin-theme.php
+msgid "https://guyprimavera.com/"
+msgstr "https://guyprimavera.com/"
 
-#: admin/options/help.php:58
-msgid "Let me know what you think!"
-msgstr "Let me know what you think!"
+#: aquila-admin-theme.php:48
+msgid ""
+"Aquila Admin Theme requires WordPress 6.4 or newer and PHP 7.4 or newer. Its "
+"styling is disabled until these requirements are met. Your saved settings "
+"are retained."
+msgstr ""
+"Aquila Admin Theme requires WordPress 6.4 or newer and PHP 7.4 or newer. Its "
+"styling is disabled until these requirements are met. Your saved settings "
+"are retained."
 
-#: admin/widgets/welcomeWidget.php:44
-msgid "Memory Usage"
-msgstr "Memory Usage"
+#: includes/class-analytics.php:23
+msgid "Google Site Kit"
+msgstr "Google Site Kit"
 
-#: admin/options/registerSettings.php:167
-msgid "Menu Background Color"
-msgstr "Menu Background Colour"
+#: includes/class-analytics.php:76 includes/class-workspace.php:50
+msgid "Analytics"
+msgstr "Analytics"
 
-#: admin/options/registerSettings.php:174
-msgid "Menu Text Color"
-msgstr "Menu Text Colour"
+#: includes/class-analytics.php:86
+msgid ""
+"Open your analytics provider for verified statistics and its reporting "
+"period."
+msgstr ""
+"Open your analytics provider for verified statistics and its reporting "
+"period."
 
-#: admin/functions/postToBlog.php:35
-msgid "No Blog Posts found"
-msgstr "No Blog Posts found"
+#: includes/class-analytics.php:88
+msgid "Open analytics reports"
+msgstr "Open analytics reports"
 
-#: admin/functions/postToBlog.php:36
-msgid "No Blog Posts found in Trash"
-msgstr "No Blog Posts found in Bin"
+#: includes/class-appearance.php:393
+msgid "Aquila purple"
+msgstr "Aquila purple"
 
-#: admin/options/help.php:53
-msgid "On GuyPrimavera.com."
-msgstr "On GuyPrimavera.com."
+#: includes/class-appearance.php:394
+msgid "Ocean"
+msgstr "Ocean"
 
-#: admin/options/help.php:13 admin/options/help.php:43
-msgid "On WordPress.org."
-msgstr "On WordPress.org."
+#: includes/class-appearance.php:395
+msgid "Forest"
+msgstr "Forest"
 
-#: admin/widgets/welcomeWidget.php:43
-msgid "PHP"
-msgstr "PHP"
+#: includes/class-appearance.php:396 includes/class-settingstools.php:76
+msgid "Dark"
+msgstr "Dark"
 
-#: admin/functions/pluginList.php:3
-msgid "Plugins Support"
-msgstr "Plugins Support"
+#: includes/class-appearance.php:397
+msgid "Sapphire"
+msgstr "Sapphire"
 
-#: admin/options/help.php:47
-msgid "Previous versions"
-msgstr "Previous versions"
+#: includes/class-appearance.php:398
+msgid "Sky"
+msgstr "Sky"
 
-#: admin/options/registerSettings.php:137
-msgid "Primary Color"
-msgstr "Primary Colour"
+#: includes/class-appearance.php:399
+msgid "Teal"
+msgstr "Teal"
 
-#: admin/options/helpers.php:31
-msgid "Remove logo"
-msgstr "Remove logo"
+#: includes/class-appearance.php:400
+msgid "Mint"
+msgstr "Mint"
 
-#: admin/functions/postToBlog.php:34
-msgid "Search Blog Posts"
-msgstr "Search Blog Posts"
+#: includes/class-appearance.php:401
+msgid "Olive"
+msgstr "Olive"
 
-#: admin/options/registerSettings.php:144
-msgid "Secondary Color"
-msgstr "Secondary Colour"
+#: includes/class-appearance.php:402
+msgid "Amber"
+msgstr "Amber"
 
-#: admin/options/help.php:22
-msgid "See the ChangeLog"
-msgstr "See the ChangeLog"
+#: includes/class-appearance.php:403
+msgid "Coral"
+msgstr "Coral"
 
-#: admin/options/help.php:8
-msgid "See the features and recent updates."
-msgstr "See the features and recent updates."
+#: includes/class-appearance.php:404
+msgid "Rose"
+msgstr "Rose"
 
-#: admin/options/help.php:23
-msgid "See what's changed."
-msgstr "See what's changed."
+#: includes/class-appearance.php:405
+msgid "Magenta"
+msgstr "Magenta"
 
-#: admin/options/callbacks.php:14
-msgid "Select a new color scheme for the admin area."
-msgstr "Select a new colour scheme for the admin area."
+#: includes/class-appearance.php:406
+msgid "Slate"
+msgstr "Slate"
 
-#: admin/options/callbacks.php:17
-msgid "Select colors for the admin menu and admin bar."
-msgstr "Select colours for the admin menu and admin bar."
+#: includes/class-appearance.php:407
+msgid "Midnight"
+msgstr "Midnight"
 
-#: admin/widgets/welcomeWidget.php:42
-msgid "Server IP"
-msgstr "Server IP"
+#: includes/class-appearance.php:408
+msgid "Deep ocean"
+msgstr "Deep ocean"
 
-#: admin/options/registerSettings.php:191
+#: includes/class-appearance.php:409
+msgid "Pine"
+msgstr "Pine"
+
+#: includes/class-appearance.php:410
+msgid "Burgundy"
+msgstr "Burgundy"
+
+#: includes/class-appearance.php:411
+msgid "Aubergine"
+msgstr "Aubergine"
+
+#: includes/class-appearance.php:412
+msgid "Graphite"
+msgstr "Graphite"
+
+#: includes/class-appearance.php:420
+msgid "Choose your colours"
+msgstr "Choose your colours"
+
+#: includes/class-appearance.php:420
+msgid ""
+"Choose one preset, then adjust any colours below to make it your own. Light "
+"and dark presets use the same settings. Select Save Changes to apply your "
+"palette."
+msgstr ""
+"Choose one preset, then adjust any colours below to make it your own. Light "
+"and dark presets use the same settings. Select Save Changes to apply your "
+"palette."
+
+#: includes/class-appearance.php:429
+msgid "Revert unsaved colours"
+msgstr "Revert unsaved colours"
+
+#: includes/class-appearance.php:429
+msgid "Enable JavaScript to preview presets, or enter your own colours below."
+msgstr "Enable JavaScript to preview presets, or enter your own colours below."
+
+#: includes/class-appearance.php:430 includes/class-settings.php:688
+msgid "Navigation"
+msgstr "Navigation"
+
+#: includes/class-appearance.php:430
+msgid "Your workspace preview"
+msgstr "Your workspace preview"
+
+#: includes/class-appearance.php:430
+msgid "Main text, secondary text and links."
+msgstr "Main text, secondary text and links."
+
+#: includes/class-appearance.php:430
+msgid "View contrast results"
+msgstr "View contrast results"
+
+#: includes/class-appearance.php:430
+msgid "Primary action"
+msgstr "Primary action"
+
+#: includes/class-backups.php:96
+msgid "The settings backup is too large. No settings were changed."
+msgstr "The settings backup is too large. No settings were changed."
+
+#: includes/class-backups.php:101 includes/class-backups.php:105
+msgid "The settings backup could not be saved. No settings were changed."
+msgstr "The settings backup could not be saved. No settings were changed."
+
+#: includes/class-backups.php:120
+msgid "Before saving settings"
+msgstr "Before saving settings"
+
+#: includes/class-backups.php:133 includes/class-settings.php:360
+msgid "You cannot manage Aquila settings."
+msgstr "You cannot manage Aquila settings."
+
+#: includes/class-backups.php:146 includes/class-plugin.php:390
+#: includes/class-settings.php:582
+msgid "Aquila settings"
+msgstr "Aquila settings"
+
+#: includes/class-backups.php:180
+msgid ""
+"These settings could not be exported as a JSON file within the 2 MB limit."
+msgstr ""
+"These settings could not be exported as a JSON file within the 2 MB limit."
+
+#: includes/class-backups.php:213
+msgid "Choose an Aquila JSON export no larger than 2 MB."
+msgstr "Choose an Aquila JSON export no larger than 2 MB."
+
+#: includes/class-backups.php:217
+msgid "This is not a supported Aquila settings export."
+msgstr "This is not a supported Aquila settings export."
+
+#: includes/class-backups.php:231
+msgid "The import contains an invalid settings section."
+msgstr "The import contains an invalid settings section."
+
+#: includes/class-backups.php:244
+msgid "The import contains invalid choices. No settings were changed."
+msgstr "The import contains invalid choices. No settings were changed."
+
+#: includes/class-backups.php:253
+msgid "The import contains invalid values. No settings were changed."
+msgstr "The import contains invalid values. No settings were changed."
+
+#: includes/class-backups.php:289
+msgid "These settings cannot be applied."
+msgstr "These settings cannot be applied."
+
+#: includes/class-backups.php:292 includes/class-write-lock.php:35
+#: includes/class-write-lock.php:49
+msgid "Another settings change is in progress. Try again shortly."
+msgstr "Another settings change is in progress. Try again shortly."
+
+#: includes/class-backups.php:295
+msgid "You cannot restore or change custom CSS."
+msgstr "You cannot restore or change custom CSS."
+
+#: includes/class-backups.php:338
+msgid ""
+"The settings could not be saved. The previous configuration was restored; a "
+"backup is also available."
+msgstr ""
+"The settings could not be saved. The previous configuration was restored; a "
+"backup is also available."
+
+#: includes/class-backups.php:338
+msgid ""
+"The settings could not be fully restored automatically. The previous "
+"configuration is available in Aquila settings backups."
+msgstr ""
+"The settings could not be fully restored automatically. The previous "
+"configuration is available in Aquila settings backups."
+
+#: includes/class-backups.php:354
+msgid "Choose a JSON export to preview."
+msgstr "Choose a JSON export to preview."
+
+#: includes/class-backups.php:371 includes/class-backups.php:397
+msgid "This import preview is no longer available."
+msgstr "This import preview is no longer available."
+
+#: includes/class-backups.php:411
+msgid ""
+"The preview expired or settings changed since preview. Preview the file "
+"again before applying it."
+msgstr ""
+"The preview expired or settings changed since preview. Preview the file "
+"again before applying it."
+
+#: includes/class-backups.php:448
+msgid "Review settings import"
+msgstr "Review settings import"
+
+#: includes/class-backups.php:448
+msgid ""
+"Only recognised Aquila settings are merged. Existing extension keys, access "
+"rules and the original upgrade profile are preserved. Nothing has been saved "
+"yet."
+msgstr ""
+"Only recognised Aquila settings are merged. Existing extension keys, access "
+"rules and the original upgrade profile are preserved. Nothing has been saved "
+"yet."
+
+#: includes/class-backups.php:448 includes/class-network.php:546
+#: includes/class-settingstools.php:67
+msgid "Setting"
+msgstr "Setting"
+
+#: includes/class-backups.php:448 includes/class-network.php:546
+msgid "Current"
+msgstr "Current"
+
+#: includes/class-backups.php:448 includes/class-network.php:546
+msgid "Imported"
+msgstr "Imported"
+
+#: includes/class-backups.php:468
+msgid "Apply reviewed import"
+msgstr "Apply reviewed import"
+
+#: includes/class-backups.php:470
+msgid "There are no changes to apply."
+msgstr "There are no changes to apply."
+
+#: includes/class-backups.php:472
+msgid "Cancel import"
+msgstr "Cancel import"
+
+#: includes/class-backups.php:490
+msgid "Before importing settings"
+msgstr "Before importing settings"
+
+#: includes/class-backups.php:527 includes/class-settings.php:376
+#: includes/class-settings.php:471
+msgid ""
+"Settings changed since this form was opened, or the form was incomplete. "
+"Reload and review the current values before saving. No changes were applied."
+msgstr ""
+"Settings changed since this form was opened, or the form was incomplete. "
+"Reload and review the current values before saving. No changes were applied."
+
+#: includes/class-backups.php:547
+msgid "Before restoring a backup"
+msgstr "Before restoring a backup"
+
+#: includes/class-backups.php:550
+msgid "That backup is no longer available."
+msgstr "That backup is no longer available."
+
+#: includes/class-backups.php:566
+msgid "Choose a settings section and confirm its reset."
+msgstr "Choose a settings section and confirm its reset."
+
+#: includes/class-backups.php:578
+msgid "Before resetting a section"
+msgstr "Before resetting a section"
+
+#: includes/class-backups.php:601
+msgid "Before restoring all defaults"
+msgstr "Before restoring all defaults"
+
+#: includes/class-backups.php:627 includes/class-backups.php:631
+msgid "Reset this section"
+msgstr "Reset this section"
+
+#: includes/class-backups.php:630
+msgid ""
+"Reset this section to its defaults. Other sections and extension settings "
+"are retained. A backup will be created first."
+msgstr ""
+"Reset this section to its defaults. Other sections and extension settings "
+"are retained. A backup will be created first."
+
+#: includes/class-backups.php:647
+msgid ""
+"Your settings have been applied. The previous configuration is available "
+"below."
+msgstr ""
+"Your settings have been applied. The previous configuration is available "
+"below."
+
+#: includes/class-backups.php:649
+msgid "Export settings"
+msgstr "Export settings"
+
+#: includes/class-backups.php:649
+msgid ""
+"Download this site’s Aquila settings. User preferences, passwords and other "
+"plugins’ settings are excluded."
+msgstr ""
+"Download this site’s Aquila settings. User preferences, passwords and other "
+"plugins’ settings are excluded."
+
+#: includes/class-backups.php:649
+msgid "Download JSON export"
+msgstr "Download JSON export"
+
+#: includes/class-backups.php:649
+msgid "Import settings"
+msgstr "Import settings"
+
+#: includes/class-backups.php:651
+msgid "Aquila JSON export (up to 2 MB)"
+msgstr "Aquila JSON export (up to 2 MB)"
+
+#: includes/class-backups.php:652
+msgid "Preview import"
+msgstr "Preview import"
+
+#: includes/class-backups.php:653
+msgid "Settings backups"
+msgstr "Settings backups"
+
+#: includes/class-backups.php:653
+msgid ""
+"The ten most recent configurations are retained for this site. Restoring "
+"creates another backup first. These backups cover Aquila settings only, not "
+"the WordPress database or site files."
+msgstr ""
+"The ten most recent configurations are retained for this site. Restoring "
+"creates another backup first. These backups cover Aquila settings only, not "
+"the WordPress database or site files."
+
+#: includes/class-backups.php:657
+msgid "A backup will appear here when Aquila settings are next changed."
+msgstr "A backup will appear here when Aquila settings are next changed."
+
+#: includes/class-backups.php:663
+msgid "Restore this configuration"
+msgstr "Restore this configuration"
+
+#: includes/class-backups.php:666
+msgid "Restore all defaults"
+msgstr "Restore all defaults"
+
+#: includes/class-backups.php:666
+msgid ""
+"Start again with Aquila’s factory settings for this site, including colours, "
+"branding, layout, behaviour and custom CSS. A backup of the complete current "
+"configuration is saved before anything changes. If the backup cannot be "
+"saved, the reset will not run."
+msgstr ""
+"Start again with Aquila’s factory settings for this site, including colours, "
+"branding, layout, behaviour and custom CSS. A backup of the complete current "
+"configuration is saved before anything changes. If the backup cannot be "
+"saved, the reset will not run."
+
+#: includes/class-backups.php:666
+msgid ""
+"Your backup history and personal workspace preferences are retained. Network "
+"policies still apply."
+msgstr ""
+"Your backup history and personal workspace preferences are retained. Network "
+"policies still apply."
+
+#: includes/class-backups.php:669
+msgid "I want to restore all Aquila site settings to their defaults."
+msgstr "I want to restore all Aquila site settings to their defaults."
+
+#: includes/class-backups.php:670
+msgid "Back up and restore all defaults"
+msgstr "Back up and restore all defaults"
+
+#: includes/class-compatibility.php:50 includes/class-dashboard.php:123
+#: includes/class-settings.php:77
+msgid "Dashboard"
+msgstr "Dashboard"
+
+#: includes/class-compatibility.php:51
+msgid "Posts list"
+msgstr "Posts list"
+
+#: includes/class-compatibility.php:52
+msgid "Pages list"
+msgstr "Pages list"
+
+#: includes/class-compatibility.php:53
+msgid "Post editor"
+msgstr "Post editor"
+
+#: includes/class-compatibility.php:54
+msgid "Page editor"
+msgstr "Page editor"
+
+#: includes/class-compatibility.php:55
+msgid "Media Library"
+msgstr "Media Library"
+
+#: includes/class-compatibility.php:56
+msgid "Plugins"
+msgstr "Plugins"
+
+#: includes/class-compatibility.php:57
+msgid "Themes"
+msgstr "Themes"
+
+#: includes/class-compatibility.php:58
+msgid "Profile"
+msgstr "Profile"
+
+#: includes/class-compatibility.php:59
+msgid "Site Health"
+msgstr "Site Health"
+
+#: includes/class-compatibility.php:60
+msgid "General settings"
+msgstr "General settings"
+
+#: includes/class-compatibility.php:61
+msgid "Writing settings"
+msgstr "Writing settings"
+
+#: includes/class-compatibility.php:62
+msgid "Discussion settings"
+msgstr "Discussion settings"
+
+#: includes/class-compatibility.php:63
+msgid "Products list"
+msgstr "Products list"
+
+#: includes/class-compatibility.php:227
+msgid "Import history"
+msgstr "Import history"
+
+#: includes/class-compatibility.php:228
+msgid "Choose menu icon"
+msgstr "Choose menu icon"
+
+#: includes/class-dashboard.php:74
+msgid "Plugin support"
+msgstr "Plugin support"
+
+#. translators: %s: site name.
+#: includes/class-dashboard.php:162
+#, php-format
+msgid "Welcome to %s!"
+msgstr "Welcome to %s!"
+
+#. translators: %s: WordPress version.
+#: includes/class-dashboard.php:167
+#, php-format
+msgid "Your site is running WordPress %s. Here’s what’s happening today."
+msgstr "Your site is running WordPress %s. Here’s what’s happening today."
+
+#: includes/class-dashboard.php:171
+msgid "MAKE YOURSELF AT HOME"
+msgstr "MAKE YOURSELF AT HOME"
+
+#: includes/class-dashboard.php:175
+msgid "Edit your site"
+msgstr "Edit your site"
+
+#: includes/class-dashboard.php:176
+msgid "Visit site"
+msgstr "Visit site"
+
+#: includes/class-dashboard.php:180
+msgid "Make it yours"
+msgstr "Make it yours"
+
+#: includes/class-dashboard.php:182
+msgid "Create something new"
+msgstr "Create something new"
+
+#: includes/class-dashboard.php:183
+msgid "Customise your site"
+msgstr "Customise your site"
+
+#: includes/class-dashboard.php:184
+msgid "Personalise your workspace"
+msgstr "Personalise your workspace"
+
+#: includes/class-dashboard.php:186
+msgid "Update your profile"
+msgstr "Update your profile"
+
+#: includes/class-dashboard.php:220
+msgid "Site at a glance"
+msgstr "Site at a glance"
+
+#: includes/class-dashboard.php:228
+msgid "Published"
+msgstr "Published"
+
+#: includes/class-dashboard.php:234
+msgid "Media"
+msgstr "Media"
+
+#: includes/class-dashboard.php:234
+msgid "Library items"
+msgstr "Library items"
+
+#. translators: %s: number of comments awaiting moderation.
+#: includes/class-dashboard.php:239
+msgid "Comments"
+msgstr "Comments"
+
+#. translators: %s: number of comments awaiting moderation.
+#: includes/class-dashboard.php:239
+#, php-format
+msgid "%s awaiting review"
+msgstr "%s awaiting review"
+
+#: includes/class-dashboard.php:244
+msgid "Products"
+msgstr "Products"
+
+#: includes/class-dashboard.php:244
+msgid "Published products"
+msgstr "Published products"
+
+#: includes/class-dashboard.php:248
+msgid "People"
+msgstr "People"
+
+#: includes/class-dashboard.php:248
+msgid "Site members"
+msgstr "Site members"
+
+#: includes/class-dashboard.php:295
+msgid "Last 14 days"
+msgstr "Last 14 days"
+
+#: includes/class-dashboard.php:296
+msgid "Posts published"
+msgstr "Posts published"
+
+#: includes/class-dashboard.php:296
+msgid "From your site"
+msgstr "From your site"
+
+#: includes/class-dashboard.php:297
+msgid ""
+"Daily published posts over the last fourteen days. Exact values follow in "
+"the accessible data table."
+msgstr ""
+"Daily published posts over the last fourteen days. Exact values follow in "
+"the accessible data table."
+
+#: includes/class-dashboard.php:312
+msgid "View daily totals"
+msgstr "View daily totals"
+
+#: includes/class-dashboard.php:312
+msgid "Daily published posts"
+msgstr "Daily published posts"
+
+#: includes/class-dashboard.php:312
+msgid "Date"
+msgstr "Date"
+
+#: includes/class-dashboard.php:312
+msgid "Posts"
+msgstr "Posts"
+
+#: includes/class-dashboard.php:366 includes/class-workspace.php:48
+msgid "WooCommerce overview"
+msgstr "WooCommerce overview"
+
+#: includes/class-dashboard.php:366
+msgid "Last 30 days"
+msgstr "Last 30 days"
+
+#: includes/class-dashboard.php:368
+msgid "Paid orders"
+msgstr "Paid orders"
+
+#: includes/class-dashboard.php:369
+msgid "Order value after refunds"
+msgstr "Order value after refunds"
+
+#: includes/class-dashboard.php:370
+msgid ""
+"Paid in the last 30 days. Includes tax and shipping; refreshed every five "
+"minutes."
+msgstr ""
+"Paid in the last 30 days. Includes tax and shipping; refreshed every five "
+"minutes."
+
+#: includes/class-dashboard.php:370
+msgid ""
+"Open Analytics for complete revenue totals on high-volume or multi-currency "
+"stores."
+msgstr ""
+"Open Analytics for complete revenue totals on high-volume or multi-currency "
+"stores."
+
+#: includes/class-dashboard.php:374
+msgid ""
+"Store data is temporarily unavailable. You can still open your reports below."
+msgstr ""
+"Store data is temporarily unavailable. You can still open your reports below."
+
+#: includes/class-dashboard.php:375
+msgid "Open store analytics"
+msgstr "Open store analytics"
+
+#: includes/class-dashboard.php:410
+msgid "Choose your favourite destinations"
+msgstr "Choose your favourite destinations"
+
+#: includes/class-dashboard.php:421
+msgid "Help for the plugins that power your site."
+msgstr "Help for the plugins that power your site."
+
+#: includes/class-dashboard.php:425
+msgid "Version unavailable"
+msgstr "Version unavailable"
+
+#: includes/class-experience.php:42
+msgid "Information and offers"
+msgstr "Information and offers"
+
+#. translators: %s: localised count of selected list items.
+#: includes/class-experience.php:44
+#, php-format
+msgid "Items selected: %s"
+msgstr "Items selected: %s"
+
+#: includes/class-experience.php:45 includes/class-plugin.php:267
+msgid "Scrollable table"
+msgstr "Scrollable table"
+
+#: includes/class-experience.php:46 includes/class-plugin.php:268
+msgid "More columns are available. Scroll within the table to view them."
+msgstr "More columns are available. Scroll within the table to view them."
+
+#: includes/class-experience.php:47 includes/class-plugin.php:263
+msgid "You have unsaved changes."
+msgstr "You have unsaved changes."
+
+#: includes/class-experience.php:48 includes/class-plugin.php:264
+msgid "No unsaved changes."
+msgstr "No unsaved changes."
+
+#: includes/class-experience.php:49 includes/class-plugin.php:262
+msgid "On this page"
+msgstr "On this page"
+
+#: includes/class-experience.php:50 includes/class-plugin.php:265
+msgid "Check these fields before saving."
+msgstr "Check these fields before saving."
+
+#: includes/class-experience.php:51 includes/class-plugin.php:266
+msgid "The order has changed. Save to keep this order."
+msgstr "The order has changed. Save to keep this order."
+
+#: includes/class-experience.php:74
+msgid ""
+"WordPress manages the update process. Keep this page open until it finishes, "
+"and review any failure messages before retrying. Aquila settings backups do "
+"not replace a full site backup."
+msgstr ""
+"WordPress manages the update process. Keep this page open until it finishes, "
+"and review any failure messages before retrying. Aquila settings backups do "
+"not replace a full site backup."
+
+#: includes/class-experience.php:74
+msgid "Open Site Health"
+msgstr "Open Site Health"
+
+#: includes/class-experience.php:74
+msgid "Aquila settings backups"
+msgstr "Aquila settings backups"
+
+#: includes/class-network.php:126
+msgid "Choose a valid network configuration."
+msgstr "Choose a valid network configuration."
+
+#: includes/class-network.php:135
+msgid "A network section is invalid. No settings were changed."
+msgstr "A network section is invalid. No settings were changed."
+
+#: includes/class-network.php:140 includes/class-network.php:160
+msgid "You cannot edit custom CSS."
+msgstr "You cannot edit custom CSS."
+
+#: includes/class-network.php:153
+msgid "A network setting is invalid. No settings were changed."
+msgstr "A network setting is invalid. No settings were changed."
+
+#: includes/class-network.php:197 includes/class-network.php:255
+msgid "You cannot manage network settings."
+msgstr "You cannot manage network settings."
+
+#: includes/class-network.php:202
+msgid "Network settings changed. Reload and review them before saving."
+msgstr "Network settings changed. Reload and review them before saving."
+
+#: includes/class-network.php:225
+msgid "The network backup could not be saved. No settings were changed."
+msgstr "The network backup could not be saved. No settings were changed."
+
+#: includes/class-network.php:242
+msgid ""
+"Network settings could not be saved. The previous configuration is available "
+"in network backups."
+msgstr ""
+"Network settings could not be saved. The previous configuration is available "
+"in network backups."
+
+#: includes/class-network.php:246
+msgid ""
+"Network settings could not be saved. Check the network backups before "
+"retrying."
+msgstr ""
+"Network settings could not be saved. Check the network backups before "
+"retrying."
+
+#: includes/class-network.php:287
+msgid ""
+"The network form was incomplete. No settings were changed. Reload and try "
+"again."
+msgstr ""
+"The network form was incomplete. No settings were changed. Reload and try "
+"again."
+
+#: includes/class-network.php:375 includes/class-network.php:423
+msgid "This network preview has expired. Preview the file again."
+msgstr "This network preview has expired. Preview the file again."
+
+#: includes/class-network.php:403
+msgid "Choose a network JSON export."
+msgstr "Choose a network JSON export."
+
+#: includes/class-network.php:408
+msgid "Choose a network JSON export no larger than 2 MB."
+msgstr "Choose a network JSON export no larger than 2 MB."
+
+#: includes/class-network.php:476
+msgid "That network backup is no longer available."
+msgstr "That network backup is no longer available."
+
+#: includes/class-network.php:488
+msgid "Confirm the network reset first."
+msgstr "Confirm the network reset first."
+
+#: includes/class-network.php:505 includes/class-network.php:568
+msgid "Aquila network settings"
+msgstr "Aquila network settings"
+
+#: includes/class-network.php:505 includes/class-settings.php:540
+msgid "Aquila"
+msgstr "Aquila"
+
+#: includes/class-network.php:526
+msgid "Use the site’s choice"
+msgstr "Use the site’s choice"
+
+#: includes/class-network.php:530 includes/class-network.php:547
+msgid "Enabled"
+msgstr "Enabled"
+
+#: includes/class-network.php:530 includes/class-network.php:547
+msgid "Disabled"
+msgstr "Disabled"
+
+#: includes/class-network.php:536
+msgid "Blank"
+msgstr "Blank"
+
+#: includes/class-network.php:536
+msgid "Locked"
+msgstr "Locked"
+
+#: includes/class-network.php:536
+msgid "Default; site choices allowed"
+msgstr "Default; site choices allowed"
+
+#: includes/class-network.php:547
+msgid "Network defaults and locks"
+msgstr "Network defaults and locks"
+
+#: includes/class-network.php:568
+msgid ""
+"Network defaults apply only where a site has no saved choice. Locked values "
+"override site and personal choices without deleting them. Disabling network "
+"defaults restores each site’s saved choices."
+msgstr ""
+"Network defaults apply only where a site has no saved choice. Locked values "
+"override site and personal choices without deleting them. Disabling network "
+"defaults restores each site’s saved choices."
+
+#: includes/class-network.php:571
+msgid "Network settings saved. Site settings were retained."
+msgstr "Network settings saved. Site settings were retained."
+
+#: includes/class-network.php:580
+msgid "Review network import"
+msgstr "Review network import"
+
+#: includes/class-network.php:580
+msgid ""
+"Only this network policy will change. Site settings are retained. Review the "
+"values and locks below before applying."
+msgstr ""
+"Only this network policy will change. Site settings are retained. Review the "
+"values and locks below before applying."
+
+#: includes/class-network.php:584
+msgid "Apply reviewed network import"
+msgstr "Apply reviewed network import"
+
+#: includes/class-network.php:590
+msgid "Enable network defaults and locks"
+msgstr "Enable network defaults and locks"
+
+#: includes/class-network.php:600
+msgid "Use network value"
+msgstr "Use network value"
+
+#: includes/class-network.php:600
+msgid "Lock on all sites"
+msgstr "Lock on all sites"
+
+#: includes/class-network.php:606
+msgid "Save network settings"
+msgstr "Save network settings"
+
+#: includes/class-network.php:608
+msgid "Network export and import"
+msgstr "Network export and import"
+
+#: includes/class-network.php:608
+msgid "Export network JSON"
+msgstr "Export network JSON"
+
+#: includes/class-network.php:610
+msgid "Network JSON export (up to 2 MB)"
+msgstr "Network JSON export (up to 2 MB)"
+
+#: includes/class-network.php:611
+msgid "Preview network import"
+msgstr "Preview network import"
+
+#: includes/class-network.php:612
+msgid "Network backups"
+msgstr "Network backups"
+
+#: includes/class-network.php:616
+msgid "Restore this network configuration"
+msgstr "Restore this network configuration"
+
+#: includes/class-network.php:620
+msgid ""
+"Remove network defaults and locks. Existing site choices are retained. A "
+"network backup is created first."
+msgstr ""
+"Remove network defaults and locks. Existing site choices are retained. A "
+"network backup is created first."
+
+#: includes/class-network.php:621
+msgid "Reset network configuration"
+msgstr "Reset network configuration"
+
+#: includes/class-plugin.php:117
 msgid "Settings"
 msgstr "Settings"
 
-#: admin/options/registerSettings.php:105
-msgid "Show <strong>Adminbar</strong> links?"
-msgstr "Show <strong>Adminbar</strong> links?"
+#: includes/class-plugin.php:280
+msgid "Choose a brand image"
+msgstr "Choose a brand image"
 
-#: admin/options/registerSettings.php:112
-msgid "Show <strong>Full Adminbar</strong> by default on front-end?"
-msgstr "Show <strong>Full Adminbar</strong> by default on front-end?"
+#: includes/class-plugin.php:281
+msgid "Use this image"
+msgstr "Use this image"
 
-#: admin/options/registerSettings.php:96
-msgid "Show <strong>WordPress Update</strong> notices."
-msgstr "Show <strong>WordPress Update</strong> notices."
-
-#: admin/options/registerSettings.php:75
-msgid "Show all other <strong>Dashboard metaboxes</strong>?"
-msgstr "Show all other <strong>Dashboard metaboxes</strong>?"
-
-#: admin/options/registerSettings.php:68
-msgid "Show Editors <strong>Plugins Support</strong> metabox?"
-msgstr "Show Editors <strong>Plugins Support</strong> metabox?"
-
-#: admin/options/help.php:38
-msgid "Similar to GitHub."
-msgstr "Similar to GitHub."
-
-#: admin/options/help.php:18
-msgid "Something not working? Let me know."
-msgstr "Something not working? Let me know."
-
-#. Description of the plugin
-msgid "The Aquila Admin Theme"
-msgstr "The Aquila Admin Theme"
-
-#: admin/options/help.php:63
-msgid "This full-version is free to use, but every little helps!"
-msgstr "This full-version is free to use, but every little helps!"
-
-#: admin/options/help.php:27
-msgid "Translate into your language"
-msgstr "Translate into your language"
-
-#: admin/options/helpers.php:30
-msgid "Upload logo"
-msgstr "Upload logo"
-
-#: admin/functions/postToBlog.php:33
-msgid "View Blog Post"
-msgstr "View Blog Post"
-
-#: admin/options/help.php:42
-msgid "View the development log"
-msgstr "View the development log"
-
-#: admin/options/help.php:52
-msgid "View the plugin's web page"
-msgstr "View the plugin's web page"
-
-#: admin/options/help.php:32
-msgid "View the source code on GitHub"
-msgstr "View the source code on GitHub"
-
-#: admin/options/help.php:37
-msgid "View the source code on WP Trac"
-msgstr "View the source code on WP Trac"
-
-#: admin/options/help.php:12
-msgid "View the support forum"
-msgstr "View the support forum"
-
-#: admin/options/help.php:7
-msgid "View this plugin on WordPress.org"
-msgstr "View this plugin on WordPress.org"
-
-#: admin/widgets/pluginWidget.php:33
+#. translators: %s: selected colour preset name.
+#: includes/class-plugin.php:292
 #, php-format
-msgid "Visible to <a href=\"%s\"><strong>Administrators</strong></a> only"
-msgstr "Visible to <a href=\"%s\"><strong>Administrators</strong></a> only"
+msgid "Selected preset: %s"
+msgstr "Selected preset: %s"
 
-#: admin/widgets/welcomeWidget.php:39
-msgid "WordPress"
-msgstr "WordPress"
+#: includes/class-plugin.php:293
+msgid "Custom colours"
+msgstr "Custom colours"
 
-#: admin/adminBar/adminBarLinks.php:47
-msgid "WordPress Lessons"
-msgstr "WordPress Lessons"
+#: includes/class-plugin.php:294
+msgid "No matching settings."
+msgstr "No matching settings."
 
-#: admin/adminBar/adminBarLinks.php:58
-msgid "WordPress User Guide"
-msgstr "WordPress User Guide"
+#. translators: %s: number of matching settings.
+#: includes/class-plugin.php:296
+#, php-format
+msgid "Matching settings: %s"
+msgstr "Matching settings: %s"
+
+#: includes/class-plugin.php:297
+msgid "Report copied."
+msgstr "Report copied."
+
+#: includes/class-plugin.php:298
+msgid "Select and copy the report below using your keyboard."
+msgstr "Select and copy the report below using your keyboard."
+
+#: includes/class-plugin.php:300
+msgid "Contrast checks"
+msgstr "Contrast checks"
+
+#: includes/class-plugin.php:303
+msgid "Main text on cards"
+msgstr "Main text on cards"
+
+#: includes/class-plugin.php:308
+msgid "Secondary text on cards"
+msgstr "Secondary text on cards"
+
+#: includes/class-plugin.php:313
+msgid "Links on cards"
+msgstr "Links on cards"
+
+#: includes/class-plugin.php:318
+msgid "Text on primary buttons"
+msgstr "Text on primary buttons"
+
+#: includes/class-plugin.php:323 includes/class-settings.php:99
+msgid "Sidebar text"
+msgstr "Sidebar text"
+
+#: includes/class-plugin.php:328
+msgid "Primary button icons"
+msgstr "Primary button icons"
+
+#: includes/class-plugin.php:333
+msgid "Sidebar icons"
+msgstr "Sidebar icons"
+
+#: includes/class-plugin.php:338
+msgid "Sidebar hover icons"
+msgstr "Sidebar hover icons"
+
+#: includes/class-plugin.php:343 includes/class-settings.php:107
+msgid "Toolbar text"
+msgstr "Toolbar text"
+
+#: includes/class-plugin.php:348
+msgid "Meets the recommended contrast"
+msgstr "Meets the recommended contrast"
+
+#: includes/class-plugin.php:349
+msgid "Low contrast: consider a different colour pair"
+msgstr "Low contrast: consider a different colour pair"
+
+#: includes/class-plugin.php:627
+msgid "Toggle admin toolbar"
+msgstr "Toggle admin toolbar"
+
+#: includes/class-plugin.php:708 includes/class-plugin.php:709
+msgid "Blog"
+msgstr "Blog"
+
+#: includes/class-plugin.php:710
+msgid "All Blog Posts"
+msgstr "All Blog Posts"
+
+#: includes/class-plugin.php:711 includes/class-plugin.php:714
+msgid "Blog Post"
+msgstr "Blog Post"
+
+#: includes/class-plugin.php:712
+msgid "Add Blog Post"
+msgstr "Add Blog Post"
+
+#: includes/class-plugin.php:713
+msgid "Edit Blog Post"
+msgstr "Edit Blog Post"
+
+#: includes/class-settings.php:58
+msgid "Show plugin support to Editors"
+msgstr "Show plugin support to Editors"
+
+#: includes/class-settings.php:59
+msgid "Keep standard dashboard widgets"
+msgstr "Keep standard dashboard widgets"
+
+#: includes/class-settings.php:60
+msgid "Keep the name “Posts” (otherwise use “Blog”)"
+msgstr "Keep the name “Posts” (otherwise use “Blog”)"
+
+#: includes/class-settings.php:61
+msgid "Hide the footer credit"
+msgstr "Hide the footer credit"
+
+#: includes/class-settings.php:62
+msgid "Show WordPress update notices to all users"
+msgstr "Show WordPress update notices to all users"
+
+#: includes/class-settings.php:63
+msgid "Keep all toolbar links"
+msgstr "Keep all toolbar links"
+
+#: includes/class-settings.php:64
+msgid "Show the full toolbar on the public site"
+msgstr "Show the full toolbar on the public site"
+
+#: includes/class-settings.php:65
+msgid "Hide the public toolbar logo dropdown"
+msgstr "Hide the public toolbar logo dropdown"
+
+#: includes/class-settings.php:66
+msgid "Disable Aquila login styling"
+msgstr "Disable Aquila login styling"
+
+#: includes/class-settings.php:69
+msgid "Brand logo"
+msgstr "Brand logo"
+
+#: includes/class-settings.php:70
+msgid "Compact logo"
+msgstr "Compact logo"
+
+#: includes/class-settings.php:74 includes/class-settings.php:676
+msgid "Public toolbar logo link"
+msgstr "Public toolbar logo link"
+
+#: includes/class-settings.php:76
+msgid "WordPress default"
+msgstr "WordPress default"
+
+#: includes/class-settings.php:78
+msgid "Public site"
+msgstr "Public site"
+
+#: includes/class-settings.php:79
+msgid "Custom address"
+msgstr "Custom address"
+
+#: includes/class-settings.php:80
+msgid "No link"
+msgstr "No link"
+
+#: includes/class-settings.php:83
+msgid "Custom public toolbar logo address"
+msgstr "Custom public toolbar logo address"
+
+#: includes/class-settings.php:84
+msgid "Login logo address (blank uses the public site)"
+msgstr "Login logo address (blank uses the public site)"
+
+#: includes/class-settings.php:85
+msgid "Login logo accessible name (blank uses the site name)"
+msgstr "Login logo accessible name (blank uses the site name)"
+
+#: includes/class-settings.php:86
+msgid "Login background image"
+msgstr "Login background image"
+
+#: includes/class-settings.php:89
+msgid "Primary accent"
+msgstr "Primary accent"
+
+#: includes/class-settings.php:90
+msgid "Secondary accent"
+msgstr "Secondary accent"
+
+#: includes/class-settings.php:91
+msgid "Links"
+msgstr "Links"
+
+#: includes/class-settings.php:92
+msgid "Use custom page colours"
+msgstr "Use custom page colours"
+
+#: includes/class-settings.php:93
+msgid "Page background"
+msgstr "Page background"
+
+#: includes/class-settings.php:94
+msgid "Main text"
+msgstr "Main text"
+
+#: includes/class-settings.php:95
+msgid "Secondary text"
+msgstr "Secondary text"
+
+#: includes/class-settings.php:96
+msgid "Card and input background"
+msgstr "Card and input background"
+
+#: includes/class-settings.php:97
+msgid "Borders"
+msgstr "Borders"
+
+#: includes/class-settings.php:98
+msgid "Sidebar background"
+msgstr "Sidebar background"
+
+#: includes/class-settings.php:100
+msgid "Sidebar hover and submenu background"
+msgstr "Sidebar hover and submenu background"
+
+#: includes/class-settings.php:101
+msgid "Sidebar icons (blank follows sidebar text)"
+msgstr "Sidebar icons (blank follows sidebar text)"
+
+#: includes/class-settings.php:102
+msgid "Sidebar hover icons (blank follows sidebar text)"
+msgstr "Sidebar hover icons (blank follows sidebar text)"
+
+#: includes/class-settings.php:103
+msgid "Selected sidebar icons (blank follows selected text)"
+msgstr "Selected sidebar icons (blank follows selected text)"
+
+#: includes/class-settings.php:104
+msgid "Primary button icons (blank follows selected text)"
+msgstr "Primary button icons (blank follows selected text)"
+
+#: includes/class-settings.php:105
+msgid "Selected menu and button text"
+msgstr "Selected menu and button text"
+
+#: includes/class-settings.php:106
+msgid "Toolbar background"
+msgstr "Toolbar background"
+
+#: includes/class-settings.php:108
+msgid "Success"
+msgstr "Success"
+
+#: includes/class-settings.php:109
+msgid "Warning"
+msgstr "Warning"
+
+#: includes/class-settings.php:110
+msgid "Error"
+msgstr "Error"
+
+#: includes/class-settings.php:116
+msgid "Compact mode"
+msgstr "Compact mode"
+
+#: includes/class-settings.php:118 includes/class-settingstools.php:78
+#: includes/class-workspace.php:439
+msgid "Comfortable"
+msgstr "Comfortable"
+
+#: includes/class-settings.php:119 includes/class-settingstools.php:79
+#: includes/class-workspace.php:440
+msgid "Compact"
+msgstr "Compact"
+
+#: includes/class-settings.php:122
+msgid "Default text size (13–18 px)"
+msgstr "Default text size (13–18 px)"
+
+#: includes/class-settings.php:123
+msgid "Allow personal display preferences"
+msgstr "Allow personal display preferences"
+
+#: includes/class-settings.php:124
+msgid "Default pinned toolbar shortcuts"
+msgstr "Default pinned toolbar shortcuts"
+
+#: includes/class-settings.php:125
+msgid "Hide these toolbar shortcuts"
+msgstr "Hide these toolbar shortcuts"
+
+#: includes/class-settings.php:126
+msgid "Keep these toolbar shortcuts in More"
+msgstr "Keep these toolbar shortcuts in More"
+
+#: includes/class-settings.php:127
+msgid "Show the WordPress environment in the toolbar"
+msgstr "Show the WordPress environment in the toolbar"
+
+#: includes/class-settings.php:128
+msgid ""
+"Use the native toolbar height on the public site (for fixed-header theme "
+"compatibility)"
+msgstr ""
+"Use the native toolbar height on the public site (for fixed-header theme "
+"compatibility)"
+
+#: includes/class-settings.php:129
+msgid "Group supported informational and promotional notices"
+msgstr "Group supported informational and promotional notices"
+
+#: includes/class-settings.php:130
+msgid "Keep list headings visible while scrolling"
+msgstr "Keep list headings visible while scrolling"
+
+#: includes/class-settings.php:131
+msgid "Warn about unsaved changes in supported settings forms"
+msgstr "Warn about unsaved changes in supported settings forms"
+
+#: includes/class-settings.php:132
+msgid "Use native WordPress styling on these screens"
+msgstr "Use native WordPress styling on these screens"
+
+#: includes/class-settings.php:133
+msgid "Dashboard analytics source"
+msgstr "Dashboard analytics source"
+
+#: includes/class-settings.php:133
+msgid "No analytics panel"
+msgstr "No analytics panel"
+
+#: includes/class-settings.php:136
+msgid "Enable the admin theme"
+msgstr "Enable the admin theme"
+
+#: includes/class-settings.php:137
+msgid "Enable the dashboard overview"
+msgstr "Enable the dashboard overview"
+
+#: includes/class-settings.php:138 includes/class-workspace.php:45
+msgid "Welcome banner"
+msgstr "Welcome banner"
+
+#: includes/class-settings.php:139 includes/class-workspace.php:46
+msgid "Site totals"
+msgstr "Site totals"
+
+#: includes/class-settings.php:140
+msgid "Publishing activity chart"
+msgstr "Publishing activity chart"
+
+#: includes/class-settings.php:141
+msgid "WooCommerce overview (when available)"
+msgstr "WooCommerce overview (when available)"
+
+#: includes/class-settings.php:142 includes/class-workspace.php:49
+#: includes/class-workspace.php:479
+msgid "Quick actions"
+msgstr "Quick actions"
+
+#: includes/class-settings.php:143
+msgid "Quick Draft widget"
+msgstr "Quick Draft widget"
+
+#: includes/class-settings.php:144
+msgid "Site Health widget"
+msgstr "Site Health widget"
+
+#: includes/class-settings.php:145
+msgid "Recent Activity widget"
+msgstr "Recent Activity widget"
+
+#: includes/class-settings.php:146
+msgid "WordPress Events and News widget"
+msgstr "WordPress Events and News widget"
+
+#: includes/class-settings.php:147
+msgid "Plugin support widget"
+msgstr "Plugin support widget"
+
+#: includes/class-settings.php:148
+msgid "Use the account name without “Howdy”"
+msgstr "Use the account name without “Howdy”"
+
+#: includes/class-settings.php:149
+msgid "Decorative gradients"
+msgstr "Decorative gradients"
+
+#: includes/class-settings.php:150
+msgid "Card shadows"
+msgstr "Card shadows"
+
+#: includes/class-settings.php:151
+msgid "Sidebar width (200–300 px)"
+msgstr "Sidebar width (200–300 px)"
+
+#: includes/class-settings.php:152
+msgid "Sidebar brand name"
+msgstr "Sidebar brand name"
+
+#: includes/class-settings.php:153
+msgid "Footer text (blank keeps the WordPress default)"
+msgstr "Footer text (blank keeps the WordPress default)"
+
+#: includes/class-settings.php:154
+msgid "Welcome heading (blank uses the site name)"
+msgstr "Welcome heading (blank uses the site name)"
+
+#: includes/class-settings.php:155
+msgid "Welcome message (blank uses the default)"
+msgstr "Welcome message (blank uses the default)"
+
+#: includes/class-settings.php:156
+msgid "Show extra branding and welcome text above the login form"
+msgstr "Show extra branding and welcome text above the login form"
+
+#: includes/class-settings.php:157
+msgid "Your workspace awaits."
+msgstr "Your workspace awaits."
+
+#: includes/class-settings.php:157
+msgid "Login heading"
+msgstr "Login heading"
+
+#: includes/class-settings.php:158
+msgid "A little focus. A lot of possibility."
+msgstr "A little focus. A lot of possibility."
+
+#: includes/class-settings.php:158
+msgid "Login welcome message"
+msgstr "Login welcome message"
+
+#: includes/class-settings.php:161
+msgid "Admin CSS"
+msgstr "Admin CSS"
+
+#: includes/class-settings.php:162
+msgid "Login CSS"
+msgstr "Login CSS"
+
+#: includes/class-settings.php:163
+msgid "Authenticated public toolbar CSS"
+msgstr "Authenticated public toolbar CSS"
+
+#: includes/class-settings.php:340
+msgid "Submit this form using POST."
+msgstr "Submit this form using POST."
+
+#: includes/class-settings.php:407
+msgid "Choose a valid list of items."
+msgstr "Choose a valid list of items."
+
+#: includes/class-settings.php:410
+msgid "Enter a valid setting. The previous value was retained."
+msgstr "Enter a valid setting. The previous value was retained."
+
+#. translators: %s: setting label.
+#: includes/class-settings.php:457
+#, php-format
+msgid "Invalid value for %s. The previous value was retained."
+msgstr "Invalid value for %s. The previous value was retained."
+
+#: includes/class-settings.php:486
+msgid "You cannot edit custom CSS. The previous value was retained."
+msgstr "You cannot edit custom CSS. The previous value was retained."
+
+#: includes/class-settings.php:526 includes/class-settings.php:552
+msgid "Behaviour"
+msgstr "Behaviour"
+
+#: includes/class-settings.php:527 includes/class-settings.php:550
+msgid "Logos & login images"
+msgstr "Logos & login images"
+
+#: includes/class-settings.php:528 includes/class-settings.php:549
+msgid "Colours"
+msgstr "Colours"
+
+#: includes/class-settings.php:529
+msgid "Design and layout"
+msgstr "Design and layout"
+
+#: includes/class-settings.php:530 includes/class-settings.php:551
+msgid "Workspace defaults"
+msgstr "Workspace defaults"
+
+#: includes/class-settings.php:531 includes/class-settings.php:553
+msgid "Custom CSS"
+msgstr "Custom CSS"
+
+#: includes/class-settings.php:540
+msgid "Aquila Settings"
+msgstr "Aquila Settings"
+
+#: includes/class-settings.php:548
+msgid "Design & layout"
+msgstr "Design & layout"
+
+#: includes/class-settings.php:554
+msgid "Backups & import"
+msgstr "Backups & import"
+
+#: includes/class-settings.php:555
+msgid "Help & diagnostics"
+msgstr "Help & diagnostics"
+
+#: includes/class-settings.php:578
+msgid "Your workspace, your way."
+msgstr "Your workspace, your way."
+
+#: includes/class-settings.php:579
+msgid "Tune the colours, branding and everyday details of your admin area."
+msgstr "Tune the colours, branding and everyday details of your admin area."
+
+#: includes/class-settings.php:620
+msgid ""
+"Existing Aquila preferences are kept during upgrades. Standard widgets must "
+"be enabled here for the individual dashboard widget switches to take effect."
+msgstr ""
+"Existing Aquila preferences are kept during upgrades. Standard widgets must "
+"be enabled here for the individual dashboard widget switches to take effect."
+
+#: includes/class-settings.php:643
+msgid ""
+"Managed by your network administrator. Your saved site choice is retained."
+msgstr ""
+"Managed by your network administrator. Your saved site choice is retained."
+
+#: includes/class-settings.php:652
+msgid ""
+"Changes apply to this site. Disabling or removing Aquila keeps its saved "
+"settings. Dashboard actions always follow the user’s WordPress permissions."
+msgstr ""
+"Changes apply to this site. Disabling or removing Aquila keeps its saved "
+"settings. Dashboard actions always follow the user’s WordPress permissions."
+
+#: includes/class-settings.php:666
+msgid "Theme and layout"
+msgstr "Theme and layout"
+
+#: includes/class-settings.php:667
+msgid "Site identity"
+msgstr "Site identity"
+
+#: includes/class-settings.php:668
+msgid "Dashboard overview and welcome"
+msgstr "Dashboard overview and welcome"
+
+#: includes/class-settings.php:669
+msgid "Overview panels"
+msgstr "Overview panels"
+
+#: includes/class-settings.php:670
+msgid "Standard WordPress widgets"
+msgstr "Standard WordPress widgets"
+
+#: includes/class-settings.php:671 includes/class-settings.php:689
+#: includes/class-workspace.php:468
+msgid "Toolbar"
+msgstr "Toolbar"
+
+#: includes/class-settings.php:672
+msgid "Login welcome"
+msgstr "Login welcome"
+
+#: includes/class-settings.php:675
+msgid "Brand images"
+msgstr "Brand images"
+
+#: includes/class-settings.php:677
+msgid "Login screen"
+msgstr "Login screen"
+
+#: includes/class-settings.php:680
+msgid "Dashboard widgets and support"
+msgstr "Dashboard widgets and support"
+
+#: includes/class-settings.php:681
+msgid "Labels, footer and notices"
+msgstr "Labels, footer and notices"
+
+#: includes/class-settings.php:682
+msgid "Toolbar visibility"
+msgstr "Toolbar visibility"
+
+#: includes/class-settings.php:683
+msgid "Login styling"
+msgstr "Login styling"
+
+#: includes/class-settings.php:686
+msgid "Accents"
+msgstr "Accents"
+
+#: includes/class-settings.php:687
+msgid "Page and surfaces"
+msgstr "Page and surfaces"
+
+#: includes/class-settings.php:690
+msgid "Status"
+msgstr "Status"
+
+#: includes/class-settings.php:693
+msgid "Spacing and text"
+msgstr "Spacing and text"
+
+#: includes/class-settings.php:694
+msgid "Toolbar shortcuts"
+msgstr "Toolbar shortcuts"
+
+#: includes/class-settings.php:695
+msgid "Notices and forms"
+msgstr "Notices and forms"
+
+#: includes/class-settings.php:696
+msgid "Compatibility and data"
+msgstr "Compatibility and data"
+
+#: includes/class-settings.php:725
+msgid ""
+"Use the standard 32 px WordPress toolbar and 160 px sidebar, and reduce "
+"spacing in the dashboard, admin lists and settings forms. Users can override "
+"this in My workspace when personal display preferences are allowed."
+msgstr ""
+"Use the standard 32 px WordPress toolbar and 160 px sidebar, and reduce "
+"spacing in the dashboard, admin lists and settings forms. Users can override "
+"this in My workspace when personal display preferences are allowed."
+
+#: includes/class-settings.php:728
+msgid ""
+"Apply the page and surface colours below across the admin area. Switch off "
+"to use WordPress page colours. Your custom colours are kept and become "
+"editable again when you switch this on."
+msgstr ""
+"Apply the page and surface colours below across the admin area. Switch off "
+"to use WordPress page colours. Your custom colours are kept and become "
+"editable again when you switch this on."
+
+#: includes/class-settings.php:740
+msgid ""
+"CSS only, up to 64 KB. HTML is not accepted. Disable overrides temporarily "
+"with AQUILA_DISABLE_CUSTOM_CSS in wp-config.php."
+msgstr ""
+"CSS only, up to 64 KB. HTML is not accepted. Disable overrides temporarily "
+"with AQUILA_DISABLE_CUSTOM_CSS in wp-config.php."
+
+#: includes/class-settings.php:742
+msgid "Choose image"
+msgstr "Choose image"
+
+#: includes/class-settings.php:742
+msgid "Remove"
+msgstr "Remove"
+
+#: includes/class-settingstools.php:26
+msgid "Source: locked network value. Your saved site choice is retained."
+msgstr "Source: locked network value. Your saved site choice is retained."
+
+#: includes/class-settingstools.php:29
+msgid "Source: network default."
+msgstr "Source: network default."
+
+#: includes/class-settingstools.php:32
+msgid "Source: matching text colour, unless a network colour is set."
+msgstr "Source: matching text colour, unless a network colour is set."
+
+#: includes/class-settingstools.php:37
+msgid "Source: saved site choice is invalid; a safe fallback is displayed."
+msgstr "Source: saved site choice is invalid; a safe fallback is displayed."
+
+#: includes/class-settingstools.php:39
+msgid "Source: saved site choice."
+msgstr "Source: saved site choice."
+
+#: includes/class-settingstools.php:41
+msgid "Source: plugin default for this installation."
+msgstr "Source: plugin default for this installation."
+
+#: includes/class-settingstools.php:57
+msgid "Source: your personal preference."
+msgstr "Source: your personal preference."
+
+#: includes/class-settingstools.php:67
+msgid "Your effective display choices"
+msgstr "Your effective display choices"
+
+#: includes/class-settingstools.php:67
+msgid "Effective value"
+msgstr "Effective value"
+
+#: includes/class-settingstools.php:69 includes/class-workspace.php:436
+msgid "Spacing"
+msgstr "Spacing"
+
+#: includes/class-settingstools.php:70 includes/class-workspace.php:445
+msgid "Text size"
+msgstr "Text size"
+
+#: includes/class-settingstools.php:74
+msgid "Saved brand colours"
+msgstr "Saved brand colours"
+
+#: includes/class-settingstools.php:75
+msgid "Light"
+msgstr "Light"
+
+#: includes/class-settingstools.php:77
+msgid "Follow the device"
+msgstr "Follow the device"
+
+#: includes/class-settingstools.php:97
+msgid ""
+"Requires “Keep standard dashboard widgets” in Behaviour. Screen Options also "
+"controls visibility for each user."
+msgstr ""
+"Requires “Keep standard dashboard widgets” in Behaviour. Screen Options also "
+"controls visibility for each user."
+
+#: includes/class-settingstools.php:100
+msgid ""
+"Displayed only when extra login text is enabled and Aquila login styling is "
+"active."
+msgstr ""
+"Displayed only when extra login text is enabled and Aquila login styling is "
+"active."
+
+#: includes/class-settingstools.php:112
+msgid "Find a setting"
+msgstr "Find a setting"
+
+#: includes/class-settingstools.php:112
+msgid ""
+"Search all settings tabs. Choosing a result opens its field; save any "
+"changes before leaving this tab."
+msgstr ""
+"Search all settings tabs. Choosing a result opens its field; save any "
+"changes before leaving this tab."
+
+#: includes/class-settingstools.php:158
+msgid "Troubleshooting"
+msgstr "Troubleshooting"
+
+#: includes/class-settingstools.php:158
+msgid ""
+"Preview the report before copying it. It contains software versions and "
+"display choices, but no passwords, tokens, site addresses, saved CSS or "
+"branding text. Nothing is sent automatically."
+msgstr ""
+"Preview the report before copying it. It contains software versions and "
+"display choices, but no passwords, tokens, site addresses, saved CSS or "
+"branding text. Nothing is sent automatically."
+
+#: includes/class-settingstools.php:159
+msgid "Screen to troubleshoot"
+msgstr "Screen to troubleshoot"
+
+#: includes/class-settingstools.php:159
+msgid "Not specified"
+msgstr "Not specified"
+
+#: includes/class-settingstools.php:167
+msgid "Report preview"
+msgstr "Report preview"
+
+#: includes/class-settingstools.php:167
+msgid "Copy report"
+msgstr "Copy report"
+
+#: includes/class-settingstools.php:168
+msgid "Your effective display"
+msgstr "Your effective display"
+
+#: includes/class-settingstools.php:168
+msgid ""
+"My workspace can override spacing and text size when personal preferences "
+"are allowed. Colours are shared across this site. A network lock takes "
+"precedence."
+msgstr ""
+"My workspace can override spacing and text size when personal preferences "
+"are allowed. Colours are shared across this site. A network lock takes "
+"precedence."
+
+#: includes/class-settingstools.php:170
+msgid "Open My workspace"
+msgstr "Open My workspace"
+
+#: includes/class-settingstools.php:170
+msgid "Open native recovery view"
+msgstr "Open native recovery view"
+
+#: includes/class-settingstools.php:171
+msgid "Compatibility scope"
+msgstr "Compatibility scope"
+
+#: includes/class-settingstools.php:171
+msgid ""
+"An active adapter is not proof that every feature of that plugin has been "
+"tested. Public integration tests cover specific recorded workflows. "
+"Commercial integrations, connected services and manual screen-reader testing "
+"require separate verification. A native-style screen exclusion is a "
+"workaround, not a compatibility guarantee."
+msgstr ""
+"An active adapter is not proof that every feature of that plugin has been "
+"tested. Public integration tests cover specific recorded workflows. "
+"Commercial integrations, connected services and manual screen-reader testing "
+"require separate verification. A native-style screen exclusion is a "
+"workaround, not a compatibility guarantee."
+
+#: includes/class-toolbar.php:54
+msgid "Plugin shortcut"
+msgstr "Plugin shortcut"
+
+#: includes/class-toolbar.php:78
+msgid "More"
+msgstr "More"
+
+#: includes/class-toolbar.php:80
+msgid "More toolbar actions"
+msgstr "More toolbar actions"
+
+#: includes/class-toolbar.php:182
+msgid "Local"
+msgstr "Local"
+
+#: includes/class-toolbar.php:183
+msgid "Development"
+msgstr "Development"
+
+#: includes/class-toolbar.php:184
+msgid "Staging"
+msgstr "Staging"
+
+#: includes/class-toolbar.php:185
+msgid "Production"
+msgstr "Production"
+
+#: includes/class-toolbar.php:206
+msgid "Open my workspace preferences"
+msgstr "Open my workspace preferences"
+
+#: includes/class-toolbar.php:215
+msgid "Change Aquila appearance"
+msgstr "Change Aquila appearance"
+
+#: includes/class-toolbar.php:220
+msgid "Open Aquila settings backups"
+msgstr "Open Aquila settings backups"
+
+#: includes/class-workspace.php:47
+msgid "Publishing activity"
+msgstr "Publishing activity"
+
+#: includes/class-workspace.php:51
+msgid "Favourites"
+msgstr "Favourites"
+
+#: includes/class-workspace.php:168 includes/class-workspace.php:182
+#: includes/class-workspace.php:303 includes/class-workspace.php:424
+msgid "My workspace"
+msgstr "My workspace"
+
+#: includes/class-workspace.php:195
+msgid "You cannot change these preferences."
+msgstr "You cannot change these preferences."
+
+#: includes/class-workspace.php:236
+msgid "Your preferences could not be saved. Try again shortly."
+msgstr "Your preferences could not be saved. Try again shortly."
+
+#: includes/class-workspace.php:245
+msgid "New post"
+msgstr "New post"
+
+#: includes/class-workspace.php:246
+msgid "New page"
+msgstr "New page"
+
+#: includes/class-workspace.php:247
+msgid "Add product"
+msgstr "Add product"
+
+#: includes/class-workspace.php:263
+msgid "Customise"
+msgstr "Customise"
+
+#: includes/class-workspace.php:271
+msgid "Add plugin"
+msgstr "Add plugin"
+
+#: includes/class-workspace.php:279
+msgid "Check updates"
+msgstr "Check updates"
+
+#: includes/class-workspace.php:287
+msgid "Upload media"
+msgstr "Upload media"
+
+#: includes/class-workspace.php:295
+msgid "My profile"
+msgstr "My profile"
+
+#. translators: %s: shortcut or panel name.
+#: includes/class-workspace.php:389
+#, php-format
+msgid "Move %s up"
+msgstr "Move %s up"
+
+#. translators: %s: shortcut or panel name.
+#: includes/class-workspace.php:389
+#, php-format
+msgid "Move %s down"
+msgstr "Move %s down"
+
+#: includes/class-workspace.php:398
+msgid ""
+"Visit an admin screen with toolbar shortcuts, then return here. Saved "
+"unavailable choices are retained."
+msgstr ""
+"Visit an admin screen with toolbar shortcuts, then return here. Saved "
+"unavailable choices are retained."
+
+#: includes/class-workspace.php:424
+msgid ""
+"Personal preferences apply only to your account on this site. Site branding "
+"and access permissions stay under administrator control."
+msgstr ""
+"Personal preferences apply only to your account on this site. Site branding "
+"and access permissions stay under administrator control."
+
+#: includes/class-workspace.php:427
+msgid "Your workspace preferences have been saved."
+msgstr "Your workspace preferences have been saved."
+
+#: includes/class-workspace.php:432
+msgid "Display"
+msgstr "Display"
+
+#: includes/class-workspace.php:438 includes/class-workspace.php:447
+#: includes/class-workspace.php:463
+msgid "Site default"
+msgstr "Site default"
+
+#: includes/class-workspace.php:457
+msgid "Your administrator manages display preferences for this site."
+msgstr "Your administrator manages display preferences for this site."
+
+#: includes/class-workspace.php:461
+msgid "Supported informational notices"
+msgstr "Supported informational notices"
+
+#: includes/class-workspace.php:464
+msgid "Group into a notices panel"
+msgstr "Group into a notices panel"
+
+#: includes/class-workspace.php:465
+msgid "Show in their original positions"
+msgstr "Show in their original positions"
+
+#: includes/class-workspace.php:468
+msgid "Use my own toolbar choices"
+msgstr "Use my own toolbar choices"
+
+#: includes/class-workspace.php:468
+msgid ""
+"Pinned shortcuts appear when space allows. They remain available in More on "
+"smaller screens. Unavailable items stay saved without becoming accessible."
+msgstr ""
+"Pinned shortcuts appear when space allows. They remain available in More on "
+"smaller screens. Unavailable items stay saved without becoming accessible."
+
+#: includes/class-workspace.php:468
+msgid "Pinned shortcuts"
+msgstr "Pinned shortcuts"
+
+#: includes/class-workspace.php:470
+msgid "Shortcut order"
+msgstr "Shortcut order"
+
+#: includes/class-workspace.php:472
+msgid "Hidden shortcuts"
+msgstr "Hidden shortcuts"
+
+#: includes/class-workspace.php:472
+msgid ""
+"Hide selected optional actions. This changes presentation, not access "
+"permissions. Unpinned actions remain in More unless hidden here."
+msgstr ""
+"Hide selected optional actions. This changes presentation, not access "
+"permissions. Unpinned actions remain in More unless hidden here."
+
+#: includes/class-workspace.php:474
+msgid "Always keep in More"
+msgstr "Always keep in More"
+
+#: includes/class-workspace.php:477
+msgid "Dashboard panel order"
+msgstr "Dashboard panel order"
+
+#: includes/class-workspace.php:478
+msgid "Hide these dashboard panels"
+msgstr "Hide these dashboard panels"
+
+#: includes/class-workspace.php:480
+msgid "Favourite destinations"
+msgstr "Favourite destinations"
+
+#: includes/class-workspace.php:485
+msgid ""
+"Arrange Publishing activity, Quick actions and Favourites on the Dashboard "
+"by dragging their widget headers. WordPress saves their positions for your "
+"account."
+msgstr ""
+"Arrange Publishing activity, Quick actions and Favourites on the Dashboard "
+"by dragging their widget headers. WordPress saves their positions for your "
+"account."
+
+#: includes/class-workspace.php:488
+msgid ""
+"Standard WordPress dashboard widgets can still be arranged and hidden using "
+"their own controls and Screen Options."
+msgstr ""
+"Standard WordPress dashboard widgets can still be arranged and hidden using "
+"their own controls and Screen Options."
+
+#: includes/class-workspace.php:489
+msgid "Save my workspace"
+msgstr "Save my workspace"
+
+#: includes/class-workspace.php:492
+msgid "Use site defaults for my workspace"
+msgstr "Use site defaults for my workspace"

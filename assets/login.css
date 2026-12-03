@@ -1,0 +1,285 @@
+body.login {
+    background: var(--aq-background);
+    color: var(--aq-text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+body.login::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: var(
+        --aq-login-fill,
+        radial-gradient(
+            ellipse at top left,
+            color-mix(in srgb, var(--aq-primary) 12%, transparent),
+            transparent 60%
+        )
+    );
+}
+.login #login {
+    position: relative;
+    width: min(360px, calc(100% - 40px));
+    padding-top: 7vh;
+}
+.login form {
+    background: var(--aq-surface);
+    border: 1px solid var(--aq-border);
+    border-radius: var(--aq-radius);
+    box-shadow: var(--aq-shadow, 0 8px 40px color-mix(in srgb, var(--aq-primary) 6%, transparent));
+    padding: 28px;
+}
+.login label {
+    color: var(--aq-muted);
+}
+.login form .input {
+    background: var(--aq-background);
+    border-color: var(--aq-border);
+    border-radius: 8px;
+    color: var(--aq-text);
+    font-size: 20px;
+    padding: 7px;
+}
+.login .button-primary {
+    background: var(--aq-primary);
+    border-color: var(--aq-primary);
+    color: var(--aq-active-text);
+    border-radius: 7px;
+}
+.login .button-primary:hover {
+    background: var(--aq-secondary);
+    border-color: var(--aq-secondary);
+    color: var(--aq-active-text);
+}
+.login #nav a,
+.login #backtoblog a,
+.login a {
+    color: var(--aq-link);
+}
+.login .privacy-policy-page-link {
+    color: var(--aq-muted);
+}
+.login .message,
+.login .notice {
+    background: var(--aq-surface);
+    border-left-color: var(--aq-primary);
+    color: var(--aq-text);
+    border-radius: 5px;
+}
+.login #login_error {
+    border-left-color: var(--aq-error);
+}
+.login input:focus {
+    border-color: var(--aq-primary);
+    box-shadow: 0 0 0 1px var(--aq-primary);
+}
+
+.login .button.wp-hide-pw {
+    color: var(--aq-link);
+}
+/* Login, lost-password, reset, registration and interim authentication share a shell. */
+body.login {
+    min-height: 100vh;
+    background-color: var(--aq-background);
+}
+.login #login {
+    box-sizing: border-box;
+    width: min(440px, calc(100% - 32px));
+    padding: clamp(24px, 7vh, 72px) 0 32px;
+}
+.login h1 a {
+    margin-bottom: 20px;
+}
+.aq-login-heading {
+    text-align: center;
+    margin: 0 16px 26px;
+}
+.aq-login-heading > span {
+    display: inline-block;
+    color: var(--aq-link);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+}
+.aq-login-heading h2 {
+    margin: 12px 0;
+    font-size: clamp(25px, 4vw, 32px);
+    line-height: 1.2;
+    letter-spacing: -0.8px;
+    font-weight: 650;
+    color: var(--aq-text);
+    overflow-wrap: anywhere;
+}
+.aq-login-heading p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--aq-muted);
+}
+.login form {
+    margin-top: 0;
+    padding: 32px;
+    box-shadow: var(--aq-shadow);
+}
+.login form .input {
+    box-sizing: border-box;
+    max-width: 100%;
+    font-size: 18px;
+    padding: 10px 12px;
+}
+.login form .forgetmenot {
+    margin-top: 10px;
+}
+.login .button-primary {
+    min-height: 40px;
+    padding-inline: 18px;
+    background: var(--aq-accent-fill);
+    box-shadow: var(--aq-shadow);
+}
+.login .button-primary:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+.login .button.wp-hide-pw {
+    min-height: 46px;
+}
+.login #nav,
+.login #backtoblog {
+    padding-inline: 10px;
+    text-align: center;
+    line-height: 1.7;
+}
+.login .language-switcher {
+    padding: 0 16px 24px;
+}
+.login .language-switcher select {
+    max-width: 60vw;
+    border-color: var(--aq-border);
+    background-color: var(--aq-surface);
+    color: var(--aq-text);
+    border-radius: 7px;
+}
+.login .language-switcher .button {
+    border-color: var(--aq-border);
+    background: var(--aq-surface);
+    color: var(--aq-text);
+    border-radius: 7px;
+}
+.login #login_error,
+.login .message,
+.login .success {
+    background: var(--aq-surface);
+    color: var(--aq-text);
+    border-radius: 8px;
+    border-inline-start-color: var(--aq-primary);
+    box-shadow: var(--aq-shadow);
+    overflow-wrap: anywhere;
+}
+.login #login_error {
+    border-inline-start-color: var(--aq-error);
+}
+.login .success {
+    border-inline-start-color: var(--aq-success);
+}
+.login #pass-strength-result {
+    border-radius: 7px;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+.login #pass-strength-result.bad {
+    border-color: var(--aq-warning);
+    background: var(--aq-surface);
+    color: var(--aq-warning);
+}
+.login #pass-strength-result.short {
+    border-color: var(--aq-error);
+    background: var(--aq-surface);
+    color: var(--aq-error);
+}
+.login #pass-strength-result.good,
+.login #pass-strength-result.strong {
+    border-color: var(--aq-success);
+    background: var(--aq-surface);
+    color: var(--aq-success);
+}
+.login :is(a, button, input, select):focus-visible {
+    outline: 2px solid var(--aq-primary);
+    outline-offset: 3px;
+}
+.login.interim-login #login {
+    width: min(360px, calc(100% - 24px));
+    padding-top: 16px;
+}
+.login.interim-login .aq-login-heading {
+    display: none;
+}
+.login.interim-login form {
+    padding: 20px;
+}
+.login.interim-login-success #login {
+    width: min(440px, calc(100% - 24px));
+}
+.login.rtl .forgetmenot {
+    float: right;
+}
+.login.rtl .submit .button-primary {
+    float: left;
+}
+@media (max-width: 480px) {
+    .login form {
+        padding: 24px;
+    }
+    .login #login {
+        padding-top: 28px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .login * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+@media (forced-colors: active) {
+    .login form {
+        border: 1px solid CanvasText;
+    }
+}
+/* Language selectors, recovery notices and authentication extensions can wrap naturally. */
+.login #language-switcher {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+}
+.login #language-switcher select {
+    max-width: min(100%, 240px);
+}
+.login :is(#login_error, .message, .success, .notice) {
+    overflow-wrap: anywhere;
+}
+.login #login form :is(fieldset, .two-factor-prompt, .two-factor-methods) {
+    min-width: 0;
+    max-width: 100%;
+}
+.login #login form input[autocomplete='one-time-code'] {
+    max-width: 100%;
+    box-sizing: border-box;
+    font-size: 18px;
+    letter-spacing: 0.12em;
+}
+@media (max-width: 480px) {
+    .login
+        #login
+        form
+        input:not([type='checkbox']):not([type='radio']):not([type='submit']):not(
+            [type='button']
+        ):not([type='hidden']) {
+        max-width: 100%;
+        box-sizing: border-box;
+        font-size: max(16px, 1em);
+    }
+}
