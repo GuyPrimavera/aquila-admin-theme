@@ -61,6 +61,17 @@ try {
 	try {
 		$assert( ! Plugin::legacy( 'abLogoMenuHide' ), 'Absent legacy logo preference must default to false.' );
 		$assert( ! array_key_exists( 'aquilaHideLogoMenu', $GLOBALS ), 'Reading defaults must not create a logo global.' );
+
+		// Block editor meta box saves can reach adminmenu without WordPress loading the toolbar class.
+		$assert( Plugin::active() && ! class_exists( 'WP_Admin_Bar', false ), 'The branding regression requires active Aquila styling and an unloaded toolbar class.' );
+		ob_start();
+		try {
+			Plugin::brand();
+			$assert( '' === ob_get_contents(), 'Sidebar branding must be skipped when WordPress has not loaded the toolbar class.' );
+		} finally {
+			ob_end_clean();
+		}
+
 		require_once ABSPATH . WPINC . '/class-wp-admin-bar.php';
 		$bar = new WP_Admin_Bar();
 		$bar->add_node(
@@ -139,4 +150,4 @@ try {
 	wp_set_current_user( $old_user );
 }
 
-WP_CLI::success( $checks . ' issue #13 and #20 regressions passed.' );
+WP_CLI::success( $checks . ' issue regression checks passed.' );

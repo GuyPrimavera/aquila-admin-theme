@@ -228,6 +228,22 @@ if (
                     }
                 }
             );
+            await check(mode + ': toolbar hover keeps the rounded link corners clear', async () => {
+                await go('index.php');
+                const link = page.locator('#wp-admin-bar-site-name > .ab-item');
+                const dropdown = page.locator('#wp-admin-bar-site-name > .ab-sub-wrapper');
+                await link.hover();
+                await dropdown.waitFor({ state: 'visible' });
+                assert.equal(
+                    await link.evaluate((el) => getComputedStyle(el.parentElement).backgroundColor),
+                    'rgba(0, 0, 0, 0)'
+                );
+                assert.equal(
+                    await link.evaluate((el) => getComputedStyle(el).backgroundColor),
+                    await dropdown.evaluate((el) => getComputedStyle(el).backgroundColor)
+                );
+                await ratio('#wp-admin-bar-site-name > .ab-item');
+            });
             await check(
                 mode + ': folded current sidebar flyouts retain palette colours',
                 async () => {
