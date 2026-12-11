@@ -363,24 +363,43 @@ if (
                     if (wp.element.createRoot) wp.element.createRoot(mount).render(control);
                     else wp.element.render(control, mount);
                 });
-                await page.locator('#aq-react-control-probe svg').waitFor();
+                await page.locator('#aq-react-control-probe svg path').waitFor();
                 const contrast = await page.locator('#aq-react-control-probe').evaluate((el) => {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = canvas.height = 1;
+                    const context = canvas.getContext('2d');
                     function luminance(colour) {
-                        return colour
-                            .match(/[\d.]+/g)
+                        if (!CSS.supports('color', colour)) {
+                            throw new Error('Expected a checkbox paint colour, got ' + colour);
+                        }
+                        context.clearRect(0, 0, 1, 1);
+                        context.fillStyle = colour;
+                        context.fillRect(0, 0, 1, 1);
+                        const rgba = Array.from(context.getImageData(0, 0, 1, 1).data);
+                        if (rgba[3] !== 255) {
+                            throw new Error('Expected opaque checkbox paint, got ' + colour);
+                        }
+                        return rgba
                             .slice(0, 3)
-                            .map(Number)
                             .map((v) => {
                                 v /= 255;
                                 return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
                             })
                             .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
                     }
-                    const a = luminance(getComputedStyle(el.querySelector('svg')).fill),
-                        b = luminance(getComputedStyle(el.querySelector('input')).backgroundColor);
-                    return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+                    const mark = getComputedStyle(el.querySelector('svg path'));
+                    const paint = mark.fill === 'none' ? mark.stroke : mark.fill;
+                    const foreground = paint === 'currentcolor' ? mark.color : paint;
+                    const background = getComputedStyle(el.querySelector('input')).backgroundColor;
+                    const a = luminance(foreground);
+                    const b = luminance(background);
+                    const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+                    return { foreground, background, ratio };
                 });
-                assert.ok(contrast >= 4.5, 'Dark React checkbox contrast ' + contrast);
+                assert.ok(
+                    contrast.ratio >= 4.5,
+                    'Dark React checkbox contrast ' + JSON.stringify(contrast)
+                );
             } finally {
                 await context.setExtraHTTPHeaders({});
             }
