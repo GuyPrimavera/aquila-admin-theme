@@ -416,7 +416,7 @@ final class Plugin {
 		if ( ! class_exists( 'WP_Admin_Bar', false ) || ! self::active() ) {
 			return;
 		}
-		
+
 		$logo    = Settings::get( 'aquilaLogoSettings', 'aquila_new_logo' );
 		$compact = Settings::get( 'aquilaLogoSettings', 'aquila_new_logo_sqr' );
 		$name    = Settings::on( 'brand_name' );
