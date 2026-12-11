@@ -80,15 +80,15 @@ fs.mkdirSync(directory, { recursive: true });
         }
     }
     async function go(url) {
+        const isDashboard = url.startsWith('index.php');
+        // WordPress prefetches editor styles on the dashboard and post lists.
+        const waitForPrefetch = engine === 'webkit' && (isDashboard || url.startsWith('edit.php'));
         const response = await page.goto(base + '/wp-admin/' + url, {
-            waitUntil:
-                engine === 'firefox' || (engine === 'webkit' && url.startsWith('index.php'))
-                    ? 'networkidle'
-                    : 'domcontentloaded'
+            waitUntil: engine === 'firefox' || waitForPrefetch ? 'networkidle' : 'domcontentloaded'
         });
         if (engine === 'webkit') {
             await page.waitForTimeout(180);
-            if (url.startsWith('index.php'))
+            if (isDashboard)
                 await page
                     .waitForFunction(() => !window.jQuery || jQuery.active === 0, null, {
                         timeout: 10000
