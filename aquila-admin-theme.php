@@ -5,7 +5,7 @@
  * Description: A configurable, accessible WordPress admin workspace.
  * Author: Guy Primavera
  * Author URI: https://guyprimavera.com/
- * Version: 4.0.0
+ * Version: 4.0.2
  * Requires at least: 6.4
  * Requires PHP: 7.4
  * Text Domain: aquila-admin-theme
@@ -24,7 +24,7 @@ if ( defined( 'AQUILA_ADMIN_THEME_FILE' ) ) {
 }
 
 define( 'AQUILA_ADMIN_THEME_FILE', __FILE__ );
-define( 'AQUILA_ADMIN_THEME_VERSION', '4.0.0' );
+define( 'AQUILA_ADMIN_THEME_VERSION', '4.0.2' );
 
 // Log unsupported PHP runtimes before the requirements guard returns.
 if ( version_compare( PHP_VERSION, '7.4', '<' ) ) {

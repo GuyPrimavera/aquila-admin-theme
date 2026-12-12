@@ -72,7 +72,7 @@ try {
 	remove_filter( 'get_user_metadata', $personal_filter, 99 );
 	$check( '' === SettingsTools::display_source( 'unknown' ), 'Unknown display choice handled' );
 	$report = SettingsTools::report();
-	$check( '4.0.0' === $report['aquila'], 'Version reported' );
+	$check( '4.0.2' === $report['aquila'], 'Version reported' );
 	$check( 12 === count( $report ), 'Report has only the documented keys' );
 	$check( false === strpos( wp_json_encode( $report ), 'secret-private-brand' ), 'Branding excluded' );
 	$check( false === strpos( wp_json_encode( $report ), home_url() ), 'Site address excluded' );

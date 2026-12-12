@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: admin theme, dashboard, custom colors, login, white label
 Requires at least: 6.4
 Requires PHP: 7.4
-Stable tag: 4.0.0
+Stable tag: 4.0.2
 Tested up to: 7.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -112,6 +112,17 @@ Use the [support forum](https://wordpress.org/support/plugin/aquila-admin-theme/
 
 == Changelog ==
 
+= 4.0.2 =
+
+* Correct release version metadata so WordPress identifies this maintenance update as 4.0.2.
+
+= 4.0.1 =
+
+* Prevent fatal errors when block-editor meta-box saves run without the WordPress admin bar class.
+* Keep hovered admin bar links clear at their rounded corners in light colour schemes.
+* Improve checkmark contrast in newer block-editor controls.
+* Centre native sidebar collapse icons and preserve their direction in folded and RTL layouts.
+
 = 4.0.0 =
 
 * Rebuild the admin workspace while preserving native navigation, permissions and editor controls.
@@ -130,6 +141,9 @@ Use the [support forum](https://wordpress.org/support/plugin/aquila-admin-theme/
 Detailed changes, earlier releases and their upgrade notices are included in changelog.txt in the plugin folder.
 
 == Upgrade Notice ==
+
+= 4.0.2 =
+Corrects release version metadata and includes the 4.0.1 block-editor save and admin styling fixes. Existing settings are retained.
 
 = 4.0.0 =
 Requires WordPress 6.4+ and PHP 7.4+. Back up files and database before upgrading. Existing colours, logos and preferences are retained; do not factory reset during an upgrade.

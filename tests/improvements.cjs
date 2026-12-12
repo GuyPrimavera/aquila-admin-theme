@@ -80,7 +80,7 @@ const { session, writeResults } = require('./helpers.cjs');
                     'integrations'
                 ].sort()
             );
-            assert.equal(report.aquila, '4.0.0');
+            assert.equal(report.aquila, '4.0.2');
             assert.doesNotMatch(
                 JSON.stringify(report),
                 /https?:|\/var\/|user_login|cookie|nonce|password|welcome_title/

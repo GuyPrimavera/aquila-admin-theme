@@ -5,6 +5,20 @@ This file retains the detailed changes and older upgrade notices.
 
 == Changelog ==
 
+= 4.0.2 =
+
+* Synchronise the plugin version header, runtime constant, stable tag, package metadata and bundled translation headers at 4.0.2.
+* Update release checks, CI package paths and the mobile settings screenshot for the new version.
+
+= 4.0.1 =
+
+* Prevent fatal errors when block-editor meta-box saves run without the WP_Admin_Bar class.
+* Keep hovered admin bar links clear at their rounded corners in light colour schemes.
+* Restore readable checkmarks in newer block-editor controls, including stroked SVG icons.
+* Centre WordPress's native sidebar collapse SVG and verify its direction alongside the older Dashicon in folded and RTL layouts.
+* Allow background editor and admin asset requests to finish before browser tests navigate away.
+* Measure antialiased collapse icons and suppress core update notices within protected visual fixtures for consistent screenshot comparisons.
+
 = 4.0.0 =
 
 * Keep plugin support names and versions on one line, truncating long names while preserving the visible version.

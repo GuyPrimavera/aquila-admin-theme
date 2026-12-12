@@ -50,7 +50,7 @@ try {
 	$assert( hash( 'sha256', maybe_serialize( array( null ) ) ) === $missing_hash, 'Absent option hash must accept null without PHP deprecations.' );
 	update_option( 'aquilaCustomCss', array() );
 	$assert( Settings::hash( 'aquilaCustomCss' ) !== $missing_hash, 'Missing and empty settings must have distinct stale-form hashes.' );
-	$assert( '4.0.0' === AQUILA_ADMIN_THEME_VERSION, 'Release version must be 4.0.0.' );
+	$assert( '4.0.2' === AQUILA_ADMIN_THEME_VERSION, 'Release version must be 4.0.2.' );
 	$assert( ! class_exists( 'lessc', false ), 'Aquila must not load the LESS compiler.' );
 	$assert( ! function_exists( 'colour_scheme_css' ), 'Aquila must not load legacy colour globals.' );
 	update_option(

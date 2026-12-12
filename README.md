@@ -4,7 +4,7 @@ Customise the WordPress administration area with colour presets, site branding, 
 
 **Requirements:** WordPress 6.4+ and PHP 7.4+. **License:** GPLv2 or later.
 
-**Release status:** 4.0.0 is a release candidate. Local verification is recorded in [the contents review](docs/release-contents-review-2026-12-02.md); remote CI and the remaining [release gates](docs/pre-release-4.0.0.md) must pass before publication.
+**Version 4.0.2.** This maintenance release includes the 4.0.1 block-editor save and admin styling fixes, with synchronised release metadata. See the [full changelog](changelog.txt).
 
 [Get started](#get-started) · [Settings](#find-the-right-setting) · [Upgrade](#upgrade-an-existing-site) · [Recovery](#recover-from-a-styling-conflict) · [Development](#development-and-release-checks)
 
@@ -31,7 +31,7 @@ python3 tests/release-package.py
 python3 bin/build-release.py
 ```
 
-The output is `build/aquila-admin-theme-4.0.0.zip`. The build validates the approved runtime inventory and bundled translations. [Development instructions](docs/development.md) cover dependencies, testing and package verification.
+The output is `build/aquila-admin-theme-4.0.2.zip`. The build validates the approved runtime inventory and bundled translations. [Development instructions](docs/development.md) cover dependencies, testing and package verification.
 
 For an initial setup:
 
@@ -125,8 +125,8 @@ python3 tests/release-package.py
 
 - [Development guide](docs/development.md): isolated fixtures, browser/PHP suites, extension points and translations.
 - [CSS ownership](docs/css-architecture.md) and [visual baselines](docs/visual-testing.md): interface implementation and review.
-- [Release checklist](docs/pre-release-4.0.0.md): current candidate, remaining gates and publication procedure.
+- The [4.0.0 release checklist](docs/pre-release-4.0.0.md) records earlier candidate verification and the publication procedure.
 - [PHPCS verification](docs/phpcs-remediation-2026-12-02.md) and [contents review](docs/release-contents-review-2026-12-02.md): local evidence and scope.
-- [Full changelog](changelog.txt): detailed 4.0.0 changes and earlier release history.
+- The [full changelog](changelog.txt) covers 4.0.2, 4.0.1 and earlier releases.
 
 Development instructions and this README stay in the source checkout. The installable ZIP contains the reviewed runtime, translations, compatibility images, license, WordPress readme and changelog.

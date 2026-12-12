@@ -57,8 +57,8 @@ jobs:
           define('DISABLE_WP_CRON', true);
           PHP
           wp core install --path=/tmp/aquila-wp --url=http://aquila.test --title=Aquila --admin_user=admin --admin_password=test-only --admin_email=admin@example.test --skip-email
-          wp plugin install /tmp/aquila-artifact/aquila-admin-theme-4.0.0.zip --activate --path=/tmp/aquila-wp
-          python3 bin/verify-package.py /tmp/aquila-artifact/aquila-admin-theme-4.0.0.zip /tmp/aquila-wp/wp-content/plugins/aquila-admin-theme
+          wp plugin install /tmp/aquila-artifact/aquila-admin-theme-4.0.2.zip --activate --path=/tmp/aquila-wp
+          python3 bin/verify-package.py /tmp/aquila-artifact/aquila-admin-theme-4.0.2.zip /tmp/aquila-wp/wp-content/plugins/aquila-admin-theme
       - if: matrix.multisite
         run: |
           wp core multisite-convert --path=/tmp/aquila-wp --title=Aquila --base=/
@@ -117,8 +117,8 @@ jobs:
           define('DISABLE_WP_CRON', true);
           PHP
           wp core install --path=/tmp/aquila-wp --url=http://127.0.0.1:8080 --title=Aquila --admin_user=admin --admin_password=test-only --admin_email=admin@example.test --skip-email
-          wp plugin install /tmp/aquila-artifact/aquila-admin-theme-4.0.0.zip --activate --path=/tmp/aquila-wp
-          python3 bin/verify-package.py /tmp/aquila-artifact/aquila-admin-theme-4.0.0.zip /tmp/aquila-wp/wp-content/plugins/aquila-admin-theme
+          wp plugin install /tmp/aquila-artifact/aquila-admin-theme-4.0.2.zip --activate --path=/tmp/aquila-wp
+          python3 bin/verify-package.py /tmp/aquila-artifact/aquila-admin-theme-4.0.2.zip /tmp/aquila-wp/wp-content/plugins/aquila-admin-theme
           nohup env PHP_CLI_SERVER_WORKERS=4 php -S 127.0.0.1:8080 -t /tmp/aquila-wp >/tmp/aquila-server.log 2>&1 &
       - name: Seed layout samples
         env: {AQUILA_TEST_SITE: '1'}
@@ -171,8 +171,8 @@ jobs:
           define('DISABLE_WP_CRON', true);
           PHP
           wp core install --path=/tmp/aquila-wp --url=http://aquila.test --title=Aquila --admin_user=admin --admin_password=test-only --admin_email=admin@example.test --skip-email
-          wp plugin install /tmp/aquila-artifact/aquila-admin-theme-4.0.0.zip --activate --path=/tmp/aquila-wp
-          python3 bin/verify-package.py /tmp/aquila-artifact/aquila-admin-theme-4.0.0.zip /tmp/aquila-wp/wp-content/plugins/aquila-admin-theme
+          wp plugin install /tmp/aquila-artifact/aquila-admin-theme-4.0.2.zip --activate --path=/tmp/aquila-wp
+          python3 bin/verify-package.py /tmp/aquila-artifact/aquila-admin-theme-4.0.2.zip /tmp/aquila-wp/wp-content/plugins/aquila-admin-theme
           wp plugin install woocommerce --activate --path=/tmp/aquila-wp
           wp option update woocommerce_custom_orders_table_enabled '${{ matrix.hpos }}' --path=/tmp/aquila-wp
       - env: {AQUILA_TEST_SITE: '1', AQUILA_HPOS: '${{ matrix.hpos }}'}
