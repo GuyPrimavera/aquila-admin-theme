@@ -254,7 +254,7 @@ body.aquila-admin #adminmenumain #adminmenu .wp-submenu a:is(:hover, :focus) {
     background: color-mix(in srgb, var(--aq-menu-text) 9%, var(--aq-menu-hover));
     text-decoration: none;
 }
-/* Keep the actual Dashicon (::after) and label in one flex row. */
+/* Keep the collapse icon and label in one flex row. */
 body.aquila-admin #adminmenumain #adminmenu #collapse-button {
     display: flex;
     align-items: center;
@@ -302,6 +302,9 @@ body.aquila-admin #adminmenumain #adminmenu #collapse-button .collapse-button-ic
     margin: 0;
     padding: 0;
     color: inherit;
+}
+body.aquila-admin #adminmenumain #adminmenu #collapse-button .collapse-button-icon > svg {
+    position: static;
 }
 body.aquila-admin #adminmenumain #adminmenu #collapse-button .collapse-button-label {
     position: static;
