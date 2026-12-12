@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Aquila Admin Theme 4.0.0\n"
+"Project-Id-Version: Aquila Admin Theme 4.0.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/aquila-admin-theme/\n"
 "POT-Creation-Date: 2026-12-02T22:47:26+00:00\n"
 "PO-Revision-Date: 2026-12-02 12:16+0000\n"

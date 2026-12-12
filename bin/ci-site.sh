@@ -12,7 +12,7 @@ define('DISABLE_WP_CRON', true);
 define('JETPACK_DEV_DEBUG', true);
 PHP
 wp core install --path="$site" --url=http://127.0.0.1:8080 --title=Aquila --admin_user=admin --admin_password=test-only --admin_email=admin@example.test --skip-email
-wp plugin install /tmp/aquila-artifact/aquila-admin-theme-4.0.0.zip --activate --path="$site"
+wp plugin install /tmp/aquila-artifact/aquila-admin-theme-4.0.2.zip --activate --path="$site"
 wp plugin install classic-editor --activate --path="$site"
 case "$profile" in
   visual) wp language core install it_IT ar --path="$site" ;;
