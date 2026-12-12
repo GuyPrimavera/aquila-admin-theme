@@ -240,6 +240,13 @@ if ( 'rtl' === $aquila_test_case ) {
 	);
 }
 if ( in_array( $aquila_test_case, array( 'visual-light', 'visual-dark', 'visual-compact' ), true ) ) {
+	// Core release notices outside the crop shift its contents onto fractional pixels.
+	add_action(
+		'admin_init',
+		static function () {
+			remove_action( 'admin_notices', 'update_nag', 3 );
+		}
+	);
 	add_filter(
 		'wp_get_update_data',
 		static function () {
