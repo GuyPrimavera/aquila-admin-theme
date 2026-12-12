@@ -32,6 +32,15 @@ const fixture = JSON.parse(fs.readFileSync(process.env.AQUILA_TEST_FIXTURE, 'utf
     page.on('pageerror', (e) => errors.push(e.message));
     page.on('dialog', (d) => d.accept());
     async function go(route) {
+        // WordPress can schedule prefetches after networkidle. Finish them before leaving.
+        if (engine === 'webkit')
+            await page.waitForFunction(() =>
+                Array.from(document.querySelectorAll('link[rel~="prefetch"][href]')).every((link) =>
+                    performance
+                        .getEntriesByName(link.href, 'resource')
+                        .some((entry) => entry.responseEnd > 0)
+                )
+            );
         const r = await page.goto(base + '/wp-admin/' + route, { waitUntil: 'networkidle' });
         assert.ok(r.status() < 400, route);
         // WooCommerce schedules its React toolbar API queue after the initial page load.
