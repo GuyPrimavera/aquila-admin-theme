@@ -1,6 +1,7 @@
 /* Real screen geometry, pointer paths and saved preferences on a disposable site. */
 const browsers = require('playwright');
 const { choosePalette } = require('./helpers.cjs');
+const { version } = require('../package.json');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -314,7 +315,12 @@ const fixture = JSON.parse(fs.readFileSync(process.env.AQUILA_TEST_FIXTURE, 'utf
         );
         await check('Settings stylesheet loads directly with a content version', async () => {
             const href = await page.locator('link#aquila-settings-css').getAttribute('href');
-            assert.match(href, /settings\.css\?ver=4\.0\.0-[a-f0-9]{12}$/);
+            assert.match(
+                href,
+                new RegExp(
+                    'settings\\.css\\?ver=' + version.replaceAll('.', '\\.') + '-[a-f0-9]{12}$'
+                )
+            );
             const response = await context.request.get(href);
             assert.equal(response.status(), 200);
             const css = await (
