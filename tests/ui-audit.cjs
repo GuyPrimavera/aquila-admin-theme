@@ -77,7 +77,7 @@ const fixture = JSON.parse(fs.readFileSync(process.env.AQUILA_TEST_FIXTURE, 'utf
     async function glyphCentre(targetPage = page) {
         const icon = targetPage.locator('#collapse-button .collapse-button-icon');
         const colour = await icon.evaluate((e) => getComputedStyle(e).color);
-        const png = (await icon.screenshot()).toString('base64');
+        const png = (await icon.screenshot({ animations: 'disabled' })).toString('base64');
         return targetPage.evaluate(
             async ({ png, colour }) => {
                 const image = new Image();
@@ -93,12 +93,23 @@ const fixture = JSON.parse(fs.readFileSync(process.env.AQUILA_TEST_FIXTURE, 'utf
                 swatch.fillStyle = colour;
                 swatch.fillRect(0, 0, 1, 1);
                 const ink = swatch.getImageData(0, 0, 1, 1).data;
+                // The corner is clear, so each pixel's colour gives its ink coverage.
+                const background = Array.from(pixels.slice(0, 3));
+                const difference = background.map((component, i) => ink[i] - component);
+                const distance = difference.reduce((sum, delta) => sum + delta * delta, 0);
+                if (!distance) return null;
                 const points = [];
+                let inkArea = 0;
                 for (let y = 0; y < c.height; y++)
                     for (let x = 0; x < c.width; x++) {
                         const i = (y * c.width + x) * 4;
-                        if ([0, 1, 2].every((k) => Math.abs(pixels[i + k] - ink[k]) < 25))
-                            points.push([x, y]);
+                        const coverage =
+                            difference.reduce(
+                                (sum, delta, k) => sum + (pixels[i + k] - background[k]) * delta,
+                                0
+                            ) / distance;
+                        inkArea += Math.max(0, Math.min(coverage, 1));
+                        if (coverage >= 0.25) points.push([x, y]);
                     }
                 if (!points.length) return null;
                 const xs = points.map((p) => p[0]),
@@ -106,7 +117,7 @@ const fixture = JSON.parse(fs.readFileSync(process.env.AQUILA_TEST_FIXTURE, 'utf
                 return {
                     dx: (Math.min(...xs) + Math.max(...xs) + 1) / 2 - c.width / 2,
                     dy: (Math.min(...ys) + Math.max(...ys) + 1) / 2 - c.height / 2,
-                    pixels: points.length
+                    inkArea: Number(inkArea.toFixed(2))
                 };
             },
             { png, colour }
@@ -142,7 +153,7 @@ const fixture = JSON.parse(fs.readFileSync(process.env.AQUILA_TEST_FIXTURE, 'utf
                                 const glyph = await glyphCentre();
                                 assert.ok(
                                     glyph &&
-                                        glyph.pixels > 20 &&
+                                        glyph.inkArea > 20 &&
                                         Math.abs(glyph.dx) <= 2 &&
                                         Math.abs(glyph.dy) <= 2,
                                     JSON.stringify(glyph)
@@ -150,7 +161,10 @@ const fixture = JSON.parse(fs.readFileSync(process.env.AQUILA_TEST_FIXTURE, 'utf
                                 const flip = await page
                                     .locator('.collapse-button-icon')
                                     .evaluate((e) => {
-                                        const t = getComputedStyle(e, '::after').transform;
+                                        const svg = e.querySelector('svg');
+                                        const t = svg
+                                            ? getComputedStyle(svg).transform
+                                            : getComputedStyle(e, '::after').transform;
                                         return t !== 'none' && new DOMMatrix(t).a < 0;
                                     });
                                 assert.equal(flip, (dir === 'rtl') !== folded);

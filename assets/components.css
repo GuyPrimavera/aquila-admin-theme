@@ -617,7 +617,7 @@ body.aquila-admin select.select2-hidden-accessible {
     max-width: 1px !important;
     width: 1px !important;
 }
-/* Light accents in dark mode need a dark React checkmark as well as a classic one. */
+/* Light accents in dark mode need a dark mark on both filled and stroked icons. */
 @media (forced-colors: none) {
     body.aquila-admin
         .components-checkbox-control__input[type='checkbox']:not(:disabled):is(
@@ -630,6 +630,7 @@ body.aquila-admin select.select2-hidden-accessible {
     body.aquila-admin
         .components-checkbox-control:not(:has(:disabled))
         svg:is(.components-checkbox-control__checked, .components-checkbox-control__indeterminate) {
+        color: var(--aq-active-text);
         fill: var(--aq-active-text);
     }
     body.aquila-admin .components-form-toggle.is-checked .components-form-toggle__thumb {

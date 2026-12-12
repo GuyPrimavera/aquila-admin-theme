@@ -284,6 +284,9 @@ html.aq-toolbar-hidden {
     color: var(--aq-link);
 }
 /* WP 7.1 colour schemes and plugin styles use stronger hover selectors than core defaults. */
+#wpadminbar #wp-toolbar .ab-top-menu > li:is(:hover, .hover) {
+    background: transparent;
+}
 #wpadminbar #wp-toolbar .ab-top-menu > li:is(:hover, .hover) > :is(.ab-item, .ab-empty-item),
 #wpadminbar #wp-toolbar .ab-top-menu > li > .ab-item:focus,
 #wpadminbar #wp-toolbar .ab-sub-wrapper,
